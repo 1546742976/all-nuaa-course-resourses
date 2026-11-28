@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<rect width="900" height="340" fill="white"/>
+<g fill="#eef6f7" stroke="#006d77" stroke-width="2"><rect x="20" y="20" width="250" height="100" rx="12"/><rect x="325" y="20" width="250" height="100" rx="12"/><rect x="630" y="20" width="250" height="100" rx="12"/><rect x="172" y="200" width="250" height="100" rx="12"/><rect x="478" y="200" width="250" height="100" rx="12"/></g>
+<g font-family="Microsoft YaHei,sans-serif" fill="#1b365d" font-size="28"><text x="48" y="63">概率与分布</text><text x="353" y="63">数字特征</text><text x="658" y="63">抽样与估计</text><text x="200" y="243">检验与更新</text><text x="506" y="243">统计应用</text></g>
+<g font-family="Microsoft YaHei,sans-serif" fill="#1b365d" font-size="20"><text x="48" y="98">事件、随机变量</text><text x="353" y="98">期望、波动、极限</text><text x="658" y="98">统计量、置信区间</text><text x="200" y="278">检验、贝叶斯</text><text x="506" y="278">方差分析、回归</text></g>
+<g stroke="#006d77" stroke-width="3" fill="none"><path d="M270 70 H315 M575 70 H620 M755 120 V160 H297 V190 M422 250 H468"/></g><g fill="#006d77"><path d="M315 64 L325 70 L315 76 Z M620 64 L630 70 L620 76 Z M291 190 L297 200 L303 190 Z M468 244 L478 250 L468 256 Z"/></g></svg>
