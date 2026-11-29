@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="180" viewBox="0 0 1200 180">
+<rect width="1200" height="180" fill="#f4f7fa"/>
+<rect x="20" y="28" width="250" height="68" rx="8" fill="#ffffff" stroke="#006d77" stroke-width="3"/>
+<text x="145" y="70" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#1b365d">事务与 ACID</text>
+<path d="M275 62 h30 m-10 -9 10 9 -10 9" fill="none" stroke="#006d77" stroke-width="3"/>
+<rect x="315" y="28" width="250" height="68" rx="8" fill="#ffffff" stroke="#006d77" stroke-width="3"/>
+<text x="440" y="70" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#1b365d">故障分类</text>
+<path d="M570 62 h30 m-10 -9 10 9 -10 9" fill="none" stroke="#006d77" stroke-width="3"/>
+<rect x="610" y="28" width="250" height="68" rx="8" fill="#ffffff" stroke="#006d77" stroke-width="3"/>
+<text x="735" y="70" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#1b365d">日志与备份</text>
+<path d="M865 62 h30 m-10 -9 10 9 -10 9" fill="none" stroke="#006d77" stroke-width="3"/>
+<rect x="905" y="28" width="250" height="68" rx="8" fill="#ffffff" stroke="#006d77" stroke-width="3"/>
+<text x="1030" y="70" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#1b365d">撤销与重做</text>
+<text x="600" y="145" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="24" fill="#1b365d">先判断故障和事务状态，再选择恢复动作。</text></svg>
