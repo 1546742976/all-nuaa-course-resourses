@@ -79,7 +79,7 @@ for i,t in enumerate(tokens):
  elif typ=='heading_close':
   if not skip_heading:
    out.append('}\n')
-   for aid in pending:out.append(r'\label{'+aid+'}\n')
+   for aid in pending:out.append(r'\hypertarget{'+aid+r'}{}\label{'+aid+'}\n')
    pending.clear()
   skip_heading=False
  elif typ=='inline':
@@ -151,20 +151,23 @@ preamble=r'''\documentclass[zihao=5,a4paper,UTF8,fontset=fandol]{ctexart}
 \ctexset{section={format=\Large\bfseries\color{navy}},subsection={format=\large\bfseries\color{tealaccent}},subsubsection={format=\normalsize\bfseries}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{gray}机械设计基础课程讲义}
-\fancyhead[R]{\small\color{gray}资料整理版 0.6}
+\fancyhead[R]{\small\color{gray}资料整理版 0.7}
 \fancyfoot[C]{\thepage}
 \emergencystretch=2em
 \allowdisplaybreaks
 \title{\textbf{机械设计基础课程讲义}\\[.4em]\large 核心知识 · 例题详解 · 习题与参考答案}
 \author{课程资料整理版}
-\date{2026年11月18日}
+\date{2026年11月26日}
 \begin{document}
 \maketitle
 \tableofcontents
 \clearpage
 '''
+preamble=preamble.replace(r'\tableofcontents',r'{\small\tableofcontents}')
+if not book:
+ body=body.replace(r'\section{八、轮系}',r'\Needspace{6cm}\section{八、轮系}')
 if book:
- preamble=preamble.replace('机械设计基础课程讲义','机械设计基础题目与解答').replace('核心知识 · 例题详解 · 习题与参考答案','自编综合题 · 原卷与参考答案').replace('2026年11月18日','2026年11月23日')
+ preamble=preamble.replace('机械设计基础课程讲义','机械设计基础题目与解答').replace('核心知识 · 例题详解 · 习题与参考答案','自编综合题 · 原卷与参考答案')
  body=body.replace(r'\section{解答与自测}',r'\clearpage\section{解答与自测}')
 (WORK/'lecture.tex').write_text(preamble+body+'\n\\end{document}\n',encoding='utf8')
 for i in range(3):
@@ -172,8 +175,31 @@ for i in range(3):
  (WORK/f'xelatex-pass{i+1}.txt').write_bytes(p.stdout)
  if p.returncode:print(p.stdout[-5000:].decode('utf8',errors='replace'));raise SystemExit(p.returncode)
 destination = WORK / (name+'-审校预览.pdf') if os.environ.get('MECH_PDF_PREVIEW') == '1' else ROOT / (name+'.pdf')
-shutil.copy2(WORK/'lecture.pdf',destination)
+if not book and os.environ.get('MECH_PDF_PREVIEW') != '1':
+ import pymupdf
+ target=ROOT/'题目与解答.pdf'
+ if not target.exists():raise FileNotFoundError('跨文件引用需要先生成题册 PDF')
+ with pymupdf.open(target) as other:
+  target_names=other.resolve_names()
+  for required in ('c-3429','k-3433'):
+   if required not in target_names:raise ValueError('题册缺少命名目标 '+required)
+ with pymupdf.open(WORK/'lecture.pdf') as doc:
+  for label,anchor in (('题目与解答','c-3429'),('题册对应部分','k-3433')):
+   hits=[(page,rect) for page in doc for rect in page.search_for(label)]
+   if len(hits)!=1:raise ValueError(f'跨文件引用 {label} 出现 {len(hits)} 次')
+   page,rect=hits[0]
+   page.insert_link({'kind':pymupdf.LINK_GOTOR,'from':rect,'file':'target.pdf','page':-1,'to':anchor})
+   page=doc.reload_page(page)
+   xref=page.get_links()[-1]['xref']
+   filename=pymupdf.get_pdf_str('题目与解答.pdf')
+   doc.xref_set_key(xref,'A/F',f'<</Type/Filespec/F {filename}/UF {filename}>>')
+  doc.save(WORK/'lecture-with-links.pdf',garbage=3,deflate=True)
+ shutil.copy2(WORK/'lecture-with-links.pdf',destination)
+else:
+ shutil.copy2(WORK/'lecture.pdf',destination)
 aux=(WORK/'lecture.aux').read_text(encoding='utf8')
 mapping={m[1]:int(m[2]) for m in re.finditer(r'\\newlabel\{([ckp]-\d+)\}\{\{[^}]*\}\{(\d+)\}',aux)}
 (WORK/'pdf_page_map.json').write_text(json.dumps(mapping,ensure_ascii=False,indent=2),encoding='utf8')
 print('PDF exported; mapped IDs:',len(mapping))
+if not book and os.environ.get('MECH_PDF_PREVIEW') != '1':
+ subprocess.run([sys.executable, str(ROOT/'附件'/'连接讲义题册.py'), str(ROOT)], check=True)

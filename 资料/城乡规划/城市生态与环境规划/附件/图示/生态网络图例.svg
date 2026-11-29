@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="330" viewBox="0 0 1100 330">
+<rect width="1100" height="330" fill="white"/>
+<rect x="12" y="12" width="1076" height="306" rx="12" fill="#f8fbfb" stroke="#1b365d" stroke-width="2"/>
+<g font-family="Microsoft YaHei,sans-serif" fill="#1b365d">
+<text x="36" y="51" font-size="27" font-weight="bold">生态网络图例：辨认图中要素</text>
+<text x="36" y="99" font-size="23">生态源</text>
+<rect x="38" y="120" width="25" height="25" fill="#a9d9c3"/><text x="73" y="141" font-size="22">水域</text>
+<rect x="186" y="120" width="25" height="25" fill="#ae94bf"/><text x="221" y="141" font-size="22">林地</text>
+<rect x="334" y="120" width="25" height="25" fill="#6d986f"/><text x="369" y="141" font-size="22">绿地</text>
+<rect x="482" y="120" width="25" height="25" fill="#e5a365"/><text x="517" y="141" font-size="22">风景名胜区</text>
+<text x="36" y="205" font-size="23">生态廊道</text><path d="M155 196 H275" stroke="#437db5" stroke-width="5"/>
+<text x="338" y="205" font-size="23">生态节点度数</text>
+<circle cx="540" cy="196" r="5" fill="#222"/><text x="558" y="204" font-size="21">2</text>
+<circle cx="620" cy="196" r="9" fill="#222"/><text x="640" y="204" font-size="21">3</text>
+<circle cx="705" cy="196" r="13" fill="#222"/><text x="727" y="204" font-size="21">4</text>
+<text x="36" y="272" font-size="21">研究区范围由边界线标出；节点之间的具体连接需查看原图。</text>
+</g></svg>

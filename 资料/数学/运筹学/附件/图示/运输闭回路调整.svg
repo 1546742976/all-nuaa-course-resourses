@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 410" role="img" aria-labelledby="title desc">
+<title id="title">运输表的闭回路调整</title><desc id="desc">初始基可行方案以24为入格，经过23、13、14并返回24，符号依次加减加减。减号格运量为1和3，调整量为1。</desc><rect width="940" height="410" fill="white"/>
+<g fill="#f4f7fa" stroke="#1b365d" stroke-width="2"><rect x="120" y="80" width="560" height="270"/></g>
+<g stroke="#1b365d" stroke-width="2"><line x1="260" y1="80" x2="260" y2="350"/><line x1="400" y1="80" x2="400" y2="350"/><line x1="540" y1="80" x2="540" y2="350"/><line x1="120" y1="170" x2="680" y2="170"/><line x1="120" y1="260" x2="680" y2="260"/></g>
+<g font-family="Microsoft YaHei,sans-serif" fill="#1b365d" font-size="21"><text x="175" y="58">B1</text><text x="315" y="58">B2</text><text x="455" y="58">B3</text><text x="595" y="58">B4</text><text x="70" y="132">A1</text><text x="70" y="222">A2</text><text x="70" y="312">A3</text>
+<text x="408" y="103">运量 4</text><text x="548" y="103">运量 3</text><text x="148" y="248">运量 3</text><text x="408" y="193">运量 1</text><text x="288" y="338">运量 6</text><text x="568" y="338">运量 3</text>
+<text x="708" y="100" fill="#006d77">从 (2,4) 入格</text><text x="708" y="142">沿同行、同列</text><text x="708" y="177">闭合并交替加减</text><text x="708" y="230">减号格量：1、3</text><text x="708" y="265" fill="#9e2a2b">调整量：1</text><text x="120" y="390">空白格运量为 0；图中显示调整前的运量。</text></g>
+<polyline points="610,215 470,215 470,125 610,125 610,215" fill="none" stroke="#006d77" stroke-width="4"/>
+<g fill="#fff" stroke="#006d77" stroke-width="3"><circle cx="610" cy="215" r="21"/><circle cx="470" cy="215" r="21"/><circle cx="470" cy="125" r="21"/><circle cx="610" cy="125" r="21"/></g>
+<g fill="#006d77" font-family="Arial,sans-serif" font-size="32" font-weight="bold"><text x="601" y="226">+</text><text x="463" y="226">−</text><text x="461" y="136">+</text><text x="603" y="136">−</text></g></svg>
