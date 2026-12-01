@@ -1,0 +1,33 @@
+\contentsline {section}{全书学习路线}{2}{section*.2}%
+\contentsline {section}{第一章 软件工程与开发过程}{2}{section*.3}%
+\contentsline {subsection}{K-60000 软件、软件危机与软件工程}{2}{subsection*.4}%
+\contentsline {subsection}{K-60001 生命周期及过程模型}{2}{subsection*.5}%
+\contentsline {subsection}{第一章复盘与核对手记}{3}{subsection*.6}%
+\contentsline {section}{第二章 可行性研究与需求分析}{3}{section*.7}%
+\contentsline {subsection}{K-60002 先问能否做，再问做什么}{4}{subsection*.8}%
+\contentsline {subsection}{K-60003 数据流图与数据字典}{4}{subsection*.9}%
+\contentsline {subsection}{第二章复盘与核对手记}{4}{subsection*.10}%
+\contentsline {section}{第三章 软件设计}{5}{section*.11}%
+\contentsline {subsection}{K-60004 从需求到设计}{5}{subsection*.12}%
+\contentsline {subsection}{K-60005 模块独立性：低耦合、高内聚}{5}{subsection*.13}%
+\contentsline {subsection}{K-60006 从数据流图到结构图}{6}{subsection*.14}%
+\contentsline {subsection}{K-60007 详细设计：顺序、选择、循环和判定表}{6}{subsection*.15}%
+\contentsline {subsection}{K-60008 常见架构风格与构件设计}{6}{subsection*.16}%
+\contentsline {subsection}{第三章复盘与核对手记}{7}{subsection*.17}%
+\contentsline {section}{第四章 面向对象与 UML}{7}{section*.18}%
+\contentsline {subsection}{K-60009 类、对象、继承、封装与多态}{7}{subsection*.19}%
+\contentsline {subsection}{K-60010 选对 UML 图}{8}{subsection*.20}%
+\contentsline {subsection}{K-60011 复用与迭代过程}{8}{subsection*.21}%
+\contentsline {subsection}{第四章复盘与核对手记}{8}{subsection*.22}%
+\contentsline {section}{第五章 测试、维护与质量}{9}{section*.23}%
+\contentsline {subsection}{K-60012 测试层次与测试用例}{9}{subsection*.24}%
+\contentsline {subsection}{K-60013 等价类与边界值}{9}{subsection*.25}%
+\contentsline {subsection}{K-60014 语句、判定、条件和路径覆盖}{9}{subsection*.26}%
+\contentsline {subsection}{K-60015 维护与简单可用性计算}{10}{subsection*.27}%
+\contentsline {subsection}{第五章复盘与核对手记}{10}{subsection*.28}%
+\contentsline {section}{第六章 项目管理、质量与工具}{11}{section*.29}%
+\contentsline {subsection}{K-60016 项目计划与进度}{11}{subsection*.30}%
+\contentsline {subsection}{K-60017 配置管理与文档}{11}{subsection*.31}%
+\contentsline {subsection}{K-60018 质量保证与容错}{11}{subsection*.32}%
+\contentsline {subsection}{K-60019 开发环境与 CASE}{11}{subsection*.33}%
+\contentsline {subsection}{第六章核对手记}{12}{subsection*.34}%
