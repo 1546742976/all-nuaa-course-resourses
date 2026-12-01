@@ -6,7 +6,7 @@ from markdown_it import MarkdownIt
 ROOT=Path(__file__).resolve().parents[1]
 book = len(sys.argv)>1 and sys.argv[1]=='--题册'
 name = '题目与解答' if book else '讲义'
-WORK = ROOT/'附件'/'题册构建临时' if book else (Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'附件'/'构建临时')
+WORK = ROOT/'临时构建'/'题册' if book else (Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'临时构建'/'讲义')
 WORK.mkdir(parents=True,exist_ok=True)
 source=(ROOT/(name+'.md')).read_text(encoding='utf8')
 raw={};math={}
@@ -60,7 +60,7 @@ def inline(tokens):
    if not name.endswith('.svg'):
     raise ValueError('Unexpected image '+name)
    import pymupdf
-   source_image=ROOT/'附件'/'图示'/name
+   source_image=ROOT/'图示'/name
    if not source_image.is_file():raise FileNotFoundError(source_image)
    target='figure-'+str(len(list(WORK.glob('figure-*.pdf')))+1).zfill(3)+'.pdf'
    with pymupdf.open(str(source_image)) as image_doc:
@@ -80,7 +80,7 @@ for i,t in enumerate(tokens):
  elif typ=='heading_open':
   hlevel=int(t.tag[1:]);skip_heading=hlevel==1
   heading_text=tokens[i+1].content if i+1<len(tokens) and tokens[i+1].type=='inline' else ''
-  reserve=25 if heading_text=='学习地图与课程要求' else 12 if book and hlevel==2 else 6
+  reserve=25 if heading_text=='学习地图与课程要求' else 14 if heading_text.startswith('本章来源对照') else 12 if book and hlevel==2 else 6
   if not skip_heading:out.append('\n\\Needspace{'+str(reserve)+'\\baselineskip}\n\\'+{2:'section',3:'subsection',4:'subsubsection'}.get(hlevel,'paragraph')+'{')
  elif typ=='heading_close':
   if not skip_heading:
@@ -92,7 +92,9 @@ for i,t in enumerate(tokens):
   if not skip_heading:out.append(inline(t.children))
  elif typ=='paragraph_open':
   current=tokens[i+1].content if i+1<len(tokens) and tokens[i+1].type=='inline' else ''
-  active_box='formulabox' if current.startswith('**定义。**') else ('typebox' if current.startswith('**步骤。**') else None)
+  core_labels=('**定义。**','**握手定理。**','**最优性原理。**')
+  method_labels=('**步骤。**','**具体做法。**','**一笔画。**')
+  active_box='formulabox' if not book and current.startswith(core_labels) else ('typebox' if not book and current.startswith(method_labels) else None)
   if active_box:out.append('\\begin{'+active_box+'}\n')
   if i+4<len(tokens) and tokens[i+1].type=='inline' and tokens[i+1].content.startswith('【') and tokens[i+3].type=='paragraph_open' and tokens[i+4].type=='inline' and any(c.type=='image' for c in (tokens[i+4].children or [])):
    out.append('\n\\Needspace{9cm}\n')
