@@ -44,11 +44,11 @@
 \contentsline {subsection}{P-60052 继承是否只有面向对象语言才有}{11}{subsection*.45}%
 \contentsline {section}{第五章 测试与维护}{11}{section*.46}%
 \contentsline {subsection}{P-60007 输入边界如何测试}{11}{subsection*.47}%
-\contentsline {subsection}{P-60008 三个连续判断的覆盖}{11}{subsection*.48}%
+\contentsline {subsection}{P-60008 三个连续判断的覆盖}{12}{subsection*.48}%
 \contentsline {subsection}{P-60009 复习题原答案疑点}{12}{subsection*.49}%
 \contentsline {subsection}{P-60010 可用性计算}{12}{subsection*.50}%
 \contentsline {subsection}{P-60012 条件覆盖不等于判定覆盖}{12}{subsection*.51}%
-\contentsline {subsection}{P-60021 测试层次如何对应问题}{12}{subsection*.52}%
+\contentsline {subsection}{P-60021 测试层次如何对应问题}{13}{subsection*.52}%
 \contentsline {subsection}{P-60031 程控电话的路径数量}{13}{subsection*.53}%
 \contentsline {subsection}{P-60037 驱动与桩如何选择}{13}{subsection*.54}%
 \contentsline {subsection}{P-60038 组合黑盒测试方法}{13}{subsection*.55}%
@@ -60,4 +60,4 @@
 \contentsline {subsection}{P-60033 基线后的需求变更}{14}{subsection*.61}%
 \contentsline {subsection}{P-60034 项目计划的内容}{14}{subsection*.62}%
 \contentsline {subsection}{P-60035 冗余手段如何选择}{14}{subsection*.63}%
-\contentsline {subsection}{P-60036 开发工具如何集成}{14}{subsection*.64}%
+\contentsline {subsection}{P-60036 开发工具如何集成}{15}{subsection*.64}%

@@ -98,7 +98,7 @@ for i,t in enumerate(tokens):
   if not skip_heading:
    if hlevel==2:out.append('\n\\Needspace{'+('7cm' if book else '8cm')+'}\n')
    elif hlevel==3:
-    need='8cm' if not book and i+3<len(tokens) and tokens[i+3].type=='table_open' else '4cm'
+    need='10cm' if book and i+1<len(tokens) and tokens[i+1].content.startswith('P-60008 ') else ('8cm' if not book and i+3<len(tokens) and tokens[i+3].type=='table_open' else '4cm')
     out.append('\n\\Needspace{'+need+'}\n')
    out.append('\n\\'+{2:'section',3:'subsection',4:'subsubsection'}.get(hlevel,'paragraph')+'{')
  elif typ=='heading_close':

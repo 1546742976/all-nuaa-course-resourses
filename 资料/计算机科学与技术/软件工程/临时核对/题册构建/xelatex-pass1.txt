@@ -221,15 +221,10 @@ Library (tcolorbox): 'tcbposter.code.tex' version '6.10.0'
 (./lecture.out) (./lecture.out) (./lecture.toc) [1] [2] [3] [4] [5]
 (d:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
 (d:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd) [6] [7] [8] [9]
-[10] [11] [12] [13] [14] (./lecture.aux)
+[10] [11] [12] [13] [14] [15] (./lecture.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
-
-Package rerunfilecheck Warning: File `lecture.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
  )
-Output written on lecture.pdf (14 pages).
+Output written on lecture.pdf (15 pages).
 Transcript written on lecture.log.

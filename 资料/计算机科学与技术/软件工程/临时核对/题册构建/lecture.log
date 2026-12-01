@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.9.18)  1 DEC 2026 12:53
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.9.18)  1 DEC 2026 12:54
 entering extended mode
  %&-line parsing enabled.
 **lecture.tex
@@ -1420,7 +1420,7 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 416
 (d:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [6] [7] [8] [9]
-[10] [11] [12] [13] [14] (./lecture.aux)
+[10] [11] [12] [13] [14] [15] (./lecture.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026/08/21>
@@ -1437,4 +1437,4 @@ Here is how much of TeX's memory you used:
  1348 hyphenation exceptions out of 8191
  102i,12n,112p,1200b,538s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on lecture.pdf (14 pages).
+Output written on lecture.pdf (15 pages).
