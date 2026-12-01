@@ -261,7 +261,7 @@ def convert(md, source, ctx):
             else:
                 skip_heading = False
                 lvl = {2: 'section', 3: 'subsection', 4: 'subsubsection'}.get(hlevel, 'paragraph')
-                out.append('\n\\Needspace{8pt plus 2pt minus 2pt}\n\\' + lvl + '{')
+                out.append('\n\\Needspace{8pt}\n\\' + lvl + '{')
         elif typ == 'heading_close':
             if not skip_heading:
                 out.append('}\n')

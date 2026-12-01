@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" role="img" aria-labelledby="title desc">
-<title id="title">集成学习知识地图</title><desc id="desc">多个模型通过并行抽样、依次修正或分层组合形成最终预测。</desc>
-<rect width="1200" height="210" rx="18" fill="#f2f8fa"/>
-<g font-family="Microsoft YaHei, sans-serif" text-anchor="middle">
-<g fill="#173a5e"><rect x="25" y="57" width="200" height="94" rx="14"/><rect x="350" y="12" width="235" height="58" rx="12"/><rect x="350" y="76" width="235" height="58" rx="12"/><rect x="350" y="140" width="235" height="58" rx="12"/><rect x="870" y="57" width="295" height="94" rx="14"/></g>
-<g fill="#fff" font-size="24"><text x="125" y="100">训练数据</text><text x="125" y="130">多个模型</text><text x="467" y="49">Bagging：并行抽样</text><text x="467" y="113">Boosting：依次改进</text><text x="467" y="177">Stacking：分层组合</text><text x="1017" y="100">投票、平均或</text><text x="1017" y="130">交给下一层模型</text></g>
-<g stroke="#128479" stroke-width="6" fill="none"><path d="M225 104 H320"/><path d="M585 41 H720 V104 H840"/><path d="M585 105 H840"/><path d="M585 169 H720 V104"/></g>
-<g fill="#128479"><path d="M320 94 l18 10 -18 10z"/><path d="M840 94 l18 10 -18 10z"/></g>
-</g></svg>

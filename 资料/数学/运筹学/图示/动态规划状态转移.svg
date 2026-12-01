@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" role="img" aria-labelledby="title desc">
-<title id="title">动态规划的单阶段状态转移</title><desc id="desc">第k阶段从状态sk出发，选择决策ak，产生阶段费用ck，并转移至下一状态s下标k加一。</desc>
-<rect width="960" height="250" fill="white"/>
-<g font-family="Microsoft YaHei, sans-serif" fill="#1b365d" font-size="25">
-<rect x="30" y="83" width="200" height="90" rx="8" fill="#f4f7fa" stroke="#1b365d" stroke-width="3"/><text x="58" y="120">当前状态</text><text x="84" y="153">sₖ</text>
-<rect x="365" y="68" width="230" height="120" rx="8" fill="#f0f7f7" stroke="#006d77" stroke-width="3"/><text x="403" y="105">第 k 阶段</text><text x="398" y="143">选择决策 aₖ</text><text x="388" y="175" font-size="21">产生费用 cₖ(sₖ, aₖ)</text>
-<rect x="730" y="83" width="200" height="90" rx="8" fill="#f4f7fa" stroke="#1b365d" stroke-width="3"/><text x="758" y="120">下一状态</text><text x="778" y="153">sₖ₊₁</text>
-</g><g stroke="#1b365d" stroke-width="3" fill="none"><line x1="230" y1="128" x2="356" y2="128"/><line x1="595" y1="128" x2="721" y2="128"/></g><g fill="#1b365d"><polygon points="356,128 343,121 343,135"/><polygon points="721,128 708,121 708,135"/></g>
-<text x="280" y="225" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#006d77">转移关系：sₖ₊₁ = Tₖ(sₖ, aₖ)</text></svg>
