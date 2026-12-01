@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" role="img" aria-labelledby="t d"><title id="t">聚类知识地图</title><desc id="d">从数据与距离出发，选择层次聚类或 K-means，检查分组结果。</desc>
+<rect width="1200" height="190" rx="18" fill="#f2f8fa"/>
+<g font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle"><g fill="#173a5e"><rect x="20" y="45" width="230" height="100" rx="14"/><rect x="340" y="10" width="270" height="75" rx="14"/><rect x="340" y="105" width="270" height="75" rx="14"/><rect x="930" y="45" width="250" height="100" rx="14"/></g>
+<g fill="white"><text x="135" y="88">数据与距离</text><text x="135" y="121">量纲影响结果</text><text x="475" y="58">层次聚类：逐步合并</text><text x="475" y="153">K-means：反复更新</text><text x="1055" y="88">检查类别</text><text x="1055" y="121">解释与应用</text></g>
+<g stroke="#128479" stroke-width="5" fill="none"><path d="M250 95 H290 V47 H325 M290 95 V142 H325 M610 47 H820 V95 H915 M610 142 H820"/></g><g fill="#128479"><path d="M320 37 l18 10 -18 10z M320 132 l18 10 -18 10z M910 85 l18 10 -18 10z"/></g></g></svg>
