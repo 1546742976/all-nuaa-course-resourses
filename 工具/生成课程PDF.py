@@ -214,7 +214,8 @@ def render_image(src, ctx):
 
 # ---------------- 表格 ----------------
 def table_widths(ncols, head_text):
-    total = 15.9
+    # 每列 p{} 两侧均有 tabcolsep，先预留列间距，避免宽表越过页边。
+    total = 17.0 - 0.43 * ncols
     w = total / ncols
     return [round(w, 2)] * ncols
 
@@ -275,7 +276,7 @@ def convert(md, source, ctx):
             else:
                 skip_heading = False
                 lvl = {2: 'section', 3: 'subsection', 4: 'subsubsection'}.get(hlevel, 'paragraph')
-                out.append('\n\\Needspace{' + ('150pt' if hlevel == 2 else '85pt') + '}\n\\' + lvl + '{')
+                out.append('\n\\Needspace{' + ('220pt' if hlevel == 2 else '85pt') + '}\n\\' + lvl + '{')
         elif typ == 'heading_close':
             if boxed_heading:
                 for aid in pending:
