@@ -243,6 +243,7 @@ def convert(md, source, ctx):
     box_kind = None
     resume_box = None
     boxed_heading = False
+    next_heading_space = None
 
     i = 0
     N = len(tokens)
@@ -253,6 +254,10 @@ def convert(md, source, ctx):
             # 提取锚点
             for m in re.finditer(r'<a\s+id="([^"]+)"\s*>\s*(?:</a>)?', t.content):
                 pending.append(m.group(1))
+            # 可选的分页提示只影响紧随其后的标题，不显示在正文。
+            space_hint = re.search(r'<!--\s*needspace:(\d{1,3})pt\s*-->', t.content)
+            if space_hint:
+                next_heading_space = max(1, min(600, int(space_hint.group(1))))
             # 忽略其余 HTML 块
             i += 1; continue
         if typ == 'heading_open':
@@ -271,12 +276,15 @@ def convert(md, source, ctx):
                 box_kind = 'knowledgebox' if heading_text.startswith('K-') else 'typebox'
                 ident = re.match(r'^[KP]-\d+', heading_text).group().lower()
                 label = esc(heading_text)
-                out.append('\n\\Needspace{' + ('170pt' if box_kind == 'knowledgebox' else '120pt') + '}\n\\pdfbookmark[2]{' + label + '}{box-' + ident + '}\n')
+                required_space = (str(next_heading_space) + 'pt') if next_heading_space is not None else ('170pt' if box_kind == 'knowledgebox' else '120pt')
+                out.append('\n\\Needspace{' + required_space + '}\n\\pdfbookmark[2]{' + label + '}{box-' + ident + '}\n')
                 out.append('\\begin{' + box_kind + '}[' + label + ']\n')
             else:
                 skip_heading = False
                 lvl = {2: 'section', 3: 'subsection', 4: 'subsubsection'}.get(hlevel, 'paragraph')
-                out.append('\n\\Needspace{' + ('220pt' if hlevel == 2 else '85pt') + '}\n\\' + lvl + '{')
+                required_space = (str(next_heading_space) + 'pt') if next_heading_space is not None else ('220pt' if hlevel == 2 else '85pt')
+                out.append('\n\\Needspace{' + required_space + '}\n\\' + lvl + '{')
+            next_heading_space = None
         elif typ == 'heading_close':
             if boxed_heading:
                 for aid in pending:
