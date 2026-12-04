@@ -4,7 +4,7 @@ const md = window.markdownit({html: false});
 // Protect TeX from Markdown escaping. Insert only KaTeX markup from local assets.
 function rich(source, inline = false) {
   const formulas = [];
-  const masked = source.replace(/`{3}[\s\S]*?`{3}|`[^`\n]*`|\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (match, block, line) => {
+  const masked = source.replace(/^( {0,3})(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\2[ \t]*(?=\n|$)|(`+)[^\n]*?\3|\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/gm, (match, indent, fence, code, block, line) => {
     if(block===undefined && line===undefined)return match;
     const i = formulas.push({tex: block ?? line, displayMode: block !== undefined}) - 1;
     return `NUAAMATHPLACEHOLDER${i}END`;
@@ -159,6 +159,7 @@ function drawQuestion(card, q) {
     }
     box.append(button("重新作答", () => { r.draft = ""; r.submitted = false; render(); }));
     card.append(box);
+    card.append(aiPanel(q, courseId, bank.title, r.draft));
   }
   for(const key of q.keys ?? [q.knowledge]){
   const note = bank.notes[key];
