@@ -1,0 +1,30 @@
+name: Verify account sync
+on:
+  push:
+    branches: [codex/verify-sync-1205b]
+permissions: {}
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify desktop answer and update it
+        shell: python
+        env:
+          TEST_PASSWORD: ${{ secrets.NUAA_SYNC_1205_B }}
+        run: |
+          import json, os, urllib.request as http
+          def call(path, method, headers, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = http.Request("https://onhwzrkgsmduggzigxaf.supabase.co"+path, data=data, method=method, headers={"Content-Type":"application/json", "apikey":"sb_publishable_Uk-w9jM8rshwufkYLQpsWw_qM91RNJn", **headers})
+              with http.urlopen(req,timeout=30) as resp:
+                  raw = resp.read()
+                  return json.loads(raw) if raw else None
+          session = call("/auth/v1/token?grant_type=password","POST",{},{"email":"yangxun0754+nuaaverify1205a@gmail.com","password":os.environ["TEST_PASSWORD"]})
+          headers = {"Authorization":"Bearer "+session["access_token"]}
+          path = "/rest/v1/learning_records?user_id=eq."+session["user"]["id"]+"&course_id=eq.acceptance-1205&item_id=eq.test-item&kind=eq.answer"
+          rows = call(path,"GET",headers)
+          assert len(rows) == 1 and rows[0]["value"] == {"mark":"A"}
+          marker = "actions-"+os.environ["GITHUB_RUN_ID"]
+          updated = call(path,"PATCH",{**headers,"Prefer":"return=representation"},{"value":{"mark":marker}})
+          assert len(updated)==1 and call(path,"GET",headers)[0]["value"]=={"mark":marker}
+          print("Read desktop A; saved and read back "+marker)
