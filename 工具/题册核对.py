@@ -1,4 +1,5 @@
 """核对正式题册的 PDF 页与网站题号，导入独立维护的补充题册。"""
+import json
 import re
 from collections import defaultdict
 import pymupdf
@@ -21,6 +22,13 @@ def add_supplements(course):
         return []
     course.files.append(path.name)
     text = path.read_text("utf-8-sig")
+    legacy = ""
+    if course.folder.name == "机械设计基础":
+        marker = re.search(r"^## 现有网页练习[ \t]*$", text, re.M)
+        if marker:
+            legacy, text = text[marker.end():], text[:marker.start()]
+            if re.search(r"^## ", legacy, re.M):
+                raise ValueError(f"{path}：现有网页练习须放在补充题组之后")
     groups, seen = [], set()
     for head, body in sections(text, GROUP):
         key, kind = head.groups()
@@ -55,6 +63,27 @@ def add_supplements(course):
         groups.append(dict(topic=key, kind=kind, questions=ids))
     if not groups or sum(len(g["questions"]) for g in groups) != len(re.findall("^### ",text,re.M)):
         raise ValueError(f"{path}：存在未识别的题目")
+    if legacy:
+        legacy_items = list(sections(legacy, re.compile(r"^### 沿用 ([A-Za-z0-9-]+)$", re.M)))
+        if not legacy_items or len(legacy_items) != len(re.findall(r"^### ", legacy, re.M)):
+            raise ValueError(f"{path}：存在未识别的沿用题")
+        for head, body in legacy_items:
+            qid = head[1]
+            first, marker, remainder = body.partition("<!-- 沿用题干 -->")
+            stem, answer_marker, analysis = remainder.partition("<!-- 沿用解析 -->")
+            meta_line = re.search(r"^元数据：(.*)$", first, re.M)
+            if qid in course.questions or not marker or not answer_marker or not meta_line:
+                raise ValueError(f"{path}：沿用题号或内容有误 {qid}")
+            meta = json.loads(meta_line[1])
+            key = meta["knowledge"]
+            if key not in course.notes or not stem.strip() or not analysis.strip():
+                raise ValueError(f"{path}：沿用题缺少知识点、题干或答案 {qid}")
+            note = course.notes[key]
+            course.questions[qid] = dict(id=qid, title=meta["title"], chapter=note["chapter"],
+                origin="original", kind=meta["kind"], knowledge=key, keys=[key],
+                source=f"{path.name} · 沿用网页题（{meta['old_source']}）", type=meta["type"],
+                options=[course.material(x) for x in meta["options"]], answer=meta["answer"],
+                stem=course.material(stem.strip()), analysis=course.material(analysis.strip()))
     return groups
 
 

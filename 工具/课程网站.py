@@ -1,9 +1,11 @@
 """从当前课程目录生成导图、大纲、讲义和练习数据。"""
 import hashlib
+import base64
 import json
 import re
 import shutil
 import subprocess
+import tempfile
 from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -43,9 +45,47 @@ class Course:
         self.files=[]
         self.refs=[]
         self.links={}
+        self.figure_cache={}
+    def embedded_figures(self, text):
+        """将本课程可编辑题图转为网页内嵌图，不保留额外附件。"""
+        if self.folder.name != '机械设计基础':
+            return text
+        def render(match):
+            block=match[1]
+            picture=re.search(r'\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}',block)
+            if not picture:
+                layout=re.sub(r'\\(?:Needspace|needspace)\{[^{}]*\}|\\(?:par|newpage|clearpage|pagebreak)\b','',block)
+                if not layout.strip():
+                    return ''
+                return match[0]
+            source=picture[0]
+            digest=hashlib.sha256(source.encode('utf8')).hexdigest()
+            if digest not in self.figure_cache:
+                import pymupdf
+                document=('\\documentclass[tikz,border=3pt]{standalone}\n'
+                          '\\usepackage{ctex}\n\\begin{document}\n'+source+
+                          '\n\\end{document}\n')
+                with tempfile.TemporaryDirectory() as tmp:
+                    folder=Path(tmp)
+                    (folder/'figure.tex').write_text(document,encoding='utf8')
+                    result=subprocess.run(['xelatex','-no-shell-escape','-halt-on-error',
+                                           '-interaction=nonstopmode','figure.tex'],
+                                          cwd=folder,stdout=subprocess.PIPE,
+                                          stderr=subprocess.STDOUT,timeout=60)
+                    if result.returncode:
+                        raise ValueError('机械设计基础题图生成失败：'+
+                                         result.stdout.decode('utf8',errors='replace')[-1200:])
+                    with pymupdf.open(folder/'figure.pdf') as doc:
+                        png=doc[0].get_pixmap(matrix=pymupdf.Matrix(2,2),alpha=False).tobytes('png')
+                self.figure_cache[digest]=base64.b64encode(png).decode('ascii')
+            return '![题图](data:image/png;base64,'+self.figure_cache[digest]+')'
+        return re.sub(r'^```(?:\{=latex\}|latex|tex)[ \t]*\r?\n([\s\S]*?)^```[ \t]*$',
+                      render,text,flags=re.M)
     def material(self,text):
         def replace(m):
             image,label,url=m.groups()
+            if image and re.fullmatch(r'data:image/png;base64,[A-Za-z0-9+/=]+',url):
+                return m[0]
             u=urlsplit(unquote(url.strip('<>')))
             if not image:
                 if u.path in ('讲义.md','题目与解答.md') and u.fragment:
@@ -68,7 +108,7 @@ class Course:
             asset=slug(path.relative_to(ROOT).as_posix())+path.suffix.lower()
             self.links[asset]=path
             return f'![{label}](data/assets/{asset})'
-        return LINK.sub(replace,ANCHOR.sub('',text)).strip()
+        return self.embedded_figures(LINK.sub(replace,ANCHOR.sub('',text))).strip()
     def lecture(self,text):
         stack=[]
         pending=[]

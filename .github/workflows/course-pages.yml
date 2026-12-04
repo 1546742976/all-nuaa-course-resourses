@@ -18,6 +18,8 @@ jobs:
           filter: blob:none
       - name: Build course library
         run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-lang-chinese
           python3 -m pip install PyMuPDF==1.26.7
           python3 工具/生成练习题库.py
       - name: Validate courses and resources

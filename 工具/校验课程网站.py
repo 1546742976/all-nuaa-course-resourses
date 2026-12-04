@@ -1,4 +1,6 @@
 """检查所有课程、题号、导图数量、站内链接及图片，失败时阻止发布。"""
+import base64
+import binascii
 import json
 import re
 from collections import Counter
@@ -44,7 +46,14 @@ def validate(c):
         for dest in re.findall(r'&ref=([A-Za-z0-9-]+)', text):
             assert dest in targets, (cid, k, "失效引用", dest)
         for asset in re.findall(r'!\[[^\]\n]*\]\(([^)\n]+)\)', text):
-            assert asset.startswith("data/assets/") and (DATA.parent / asset).is_file(), (cid, k, asset)
+            if asset.startswith("data:image/png;base64,"):
+                try:
+                    image = base64.b64decode(asset.partition(",")[2], validate=True)
+                except (ValueError, binascii.Error):
+                    raise AssertionError((cid, k, "内嵌题图编码无效"))
+                assert image.startswith(b"\x89PNG\r\n\x1a\n"), (cid, k, "内嵌题图不是 PNG")
+            else:
+                assert asset.startswith("data/assets/") and (DATA.parent / asset).is_file(), (cid, k, asset)
 
 
 if __name__ == "__main__":
