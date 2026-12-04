@@ -1,0 +1,94 @@
+"""核对正式题册的 PDF 页与网站题号，导入独立维护的补充题册。"""
+import re
+from collections import defaultdict
+import pymupdf
+
+BOOK_ID = re.compile(r"^([PC]-\d+)(?!\d)", re.I)
+GROUP = re.compile(r"^## ([^｜\n]+)｜([^\n]+)$", re.M)
+ITEM = re.compile(r"^### (S-[^\s]+)$", re.M)
+
+
+def sections(text, pattern):
+    matches = list(pattern.finditer(text))
+    for i, match in enumerate(matches):
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+        yield match, text[match.end():end].strip()
+
+
+def add_supplements(course):
+    path = course.folder / "补充题册.md"
+    if not path.exists():
+        return []
+    course.files.append(path.name)
+    text = path.read_text("utf-8-sig")
+    groups, seen = [], set()
+    for head, body in sections(text, GROUP):
+        key, kind = head.groups()
+        if key not in course.notes or (key, kind) in seen:
+            raise ValueError(f"{path}：考点不存在或题组重复 {key} {kind}")
+        seen.add((key, kind))
+        ids = []
+        for item, content in sections(body, ITEM):
+            qid = item[1]
+            stem, marker, answer = content.partition("**参考答案：**")
+            if qid in course.questions or not marker or not stem.strip() or not answer.strip():
+                raise ValueError(f"{path}：题号、题干或答案有误 {qid}")
+            note = course.notes[key]
+            course.questions[qid] = dict(id=qid, title=note["title"], chapter=note["chapter"],
+                origin="supplement", kind=kind, knowledge=key, keys=[key],
+                source=f"自编补充 · 讲义 {key}", type="short_answer", options=[], answer="",
+                stem=course.material(stem.strip()), analysis=course.material(answer.strip()))
+            if kind == "选择":
+                parts = re.split(r"([A-D])\.\s*", stem.strip())
+                labels = parts[1::2]
+                correct = re.match(r"([A-D]+)[。．、，.]", answer.strip())
+                if len(labels) < 2 or labels != list("ABCD"[:len(labels)]) or not correct or not set(correct[1]) <= set(labels):
+                    raise ValueError(f"{path}：选择题选项或答案有误 {qid}")
+                course.questions[qid].update(
+                    type="single_choice" if len(correct[1]) == 1 else "multi_choice",
+                    stem=course.material(parts[0].strip()),
+                    options=[course.material(part.strip().rstrip("；")) for part in parts[2::2]],
+                    answer=correct[1])
+            ids.append(qid)
+        if len(ids) not in (2,3):
+            raise ValueError(f"{path}：{key} {kind} 应新增 2–3 题，实际 {len(ids)}")
+        groups.append(dict(topic=key, kind=kind, questions=ids))
+    if not groups or sum(len(g["questions"]) for g in groups) != len(re.findall("^### ",text,re.M)):
+        raise ValueError(f"{path}：存在未识别的题目")
+    return groups
+
+
+def compact(text):
+    return re.sub(r"\s+", "", text).casefold()
+
+
+def pdf_index(folder, questions):
+    path = folder / "题目与解答.pdf"
+    if not path.exists():
+        return None
+    by_id, by_title = defaultdict(list), defaultdict(list)
+    for q in questions.values():
+        if q["source"] in ("期末填空与单选.md","讲义.md"):
+            continue
+        gid = BOOK_ID.match(q["id"])
+        if gid:
+            by_id[gid[1].upper()].append(q)
+        by_title[compact(q["title"])].append(q)
+    with pymupdf.open(path) as doc:
+        rows = [dict(page=i+1, headings=[], idsInText=sorted(set(re.findall(r"\b[PC]-\d+",p.get_text()))))
+                for i,p in enumerate(doc)]
+        mapped=set()
+        for level,title,page in doc.get_toc():
+            if not 1 <= page <= len(rows):
+                continue
+            gid=BOOK_ID.match(title.strip())
+            matches=by_id.get(gid[1].upper(),[]) if gid else by_title.get(compact(title),[])
+            item=dict(title=title,level=level,questions=[q["id"] for q in matches])
+            rows[page-1]["headings"].append(item)
+            for q in matches:
+                q.setdefault("pdfPage",page)
+                mapped.add(q["id"])
+        return dict(pages=rows,mappedWebQuestions=len(mapped),
+                    unmatchedWebQuestions=sorted({q["id"] for group in by_title.values() for q in group}-mapped),
+                    unmatchedNumberedHeadings=[dict(page=r["page"],title=h["title"]) for r in rows
+                        for h in r["headings"] if BOOK_ID.match(h["title"]) and not h["questions"]])

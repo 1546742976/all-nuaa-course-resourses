@@ -65,9 +65,10 @@ function selectScope(scope) {
   render();
 }
 function render() {
+  const filtered=bank.questions.filter(q=>!$("origin").value || q.origin===$("origin").value);
   const chapters = [...new Set(bank.questions.map(q => q.chapter))];
   if (![all, review, ...chapters].includes(store.scope)) store.scope = all;
-  const scopeQs = scope => bank.questions.filter(q => scope === all || (scope === review ? store.records[q.id]?.status === "wrong" : q.chapter === scope));
+  const scopeQs = scope => filtered.filter(q => scope === all || (scope === review ? store.records[q.id]?.status === "wrong" : q.chapter === scope));
   $("scopes").replaceChildren();
   for (const scope of [all, review, ...chapters]) {
     const qs = scopeQs(scope);
@@ -77,7 +78,7 @@ function render() {
     btn.setAttribute("aria-current", String(scope === store.scope));
     $("scopes").append(btn);
   }
-  list = store.scope === review ? bank.questions.filter(q => store.queue?.includes(q.id)) : scopeQs(store.scope);
+  list = store.scope === review ? filtered.filter(q => store.queue?.includes(q.id)) : scopeQs(store.scope);
   const index = Math.max(0, list.findIndex(q => q.id === store.cursor[store.scope]));
   $("jump").replaceChildren(...list.map((q, i) => new Option(String(i + 1), q.id)));
   $("prev").disabled = index === 0;
@@ -94,12 +95,13 @@ function render() {
     store.cursor[store.scope] = q.id;
     $("jump").value = q.id;
     drawQuestion(card, q);
-  } else card.append(element("p", "暂无需要重练的题目。"));
+  } else card.append(element("p", "当前范围和来源下暂无题目。"));
   save();
 }
 function drawQuestion(card, q) {
   const r = store.records[q.id] ??= {draft:"", submitted:false};
-  const source = element("p", `${q.id} · ${q.kind} · ${q.source}`);
+  const page=q.pdfPage ? " · 题册 PDF 第 "+q.pdfPage+" 页（题组起页）" : "";
+  const source = element("p", `${q.id} · ${q.kind} · ${q.source}${page}`);
   source.className = "source";
   card.append(element("h2", q.title), source, formatted(q.stem));
   const choice = q.type === "single_choice" || q.type === "multi_choice";
@@ -172,6 +174,7 @@ function drawQuestion(card, q) {
 }
 function go(id) { store.cursor[store.scope] = id; render(); }
 $("jump").onchange = e => go(e.target.value);
+$("origin").onchange = render;
 for (const [id, step] of [["prev",-1],["next",1]]) {
   $(id).onclick = () => go(list[$("jump").selectedIndex + step].id);
 }

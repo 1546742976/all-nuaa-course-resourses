@@ -17,7 +17,9 @@ jobs:
           fetch-depth: 0
           filter: blob:none
       - name: Build course library
-        run: python3 工具/生成练习题库.py
+        run: |
+          python3 -m pip install PyMuPDF==1.26.7
+          python3 工具/生成练习题库.py
       - name: Validate courses and resources
         run: python3 工具/校验课程网站.py
       - name: Package static site

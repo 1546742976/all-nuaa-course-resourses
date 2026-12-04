@@ -205,7 +205,7 @@ def generate(data, probability):
         if any(c['id']==cid for c in catalog) or not re.fullmatch('[a-z0-9-]+',cid): raise ValueError(f'{folder.name} 课程编号冲突：{cid}')
         c=Course(folder,cid,data)
         c.lecture(text)
-        books=[p for p in sorted(folder.glob('*.md')) if re.search('题目与解答|填空与单选|补充题册',p.stem)]
+        books=[p for p in sorted(folder.glob('*.md')) if re.search('题目与解答|填空与单选',p.stem)]
         if cid=='probability':
             bank=probability(folder)
             c.notes.update(bank['notes'])
@@ -217,6 +217,11 @@ def generate(data, probability):
             if not books:
                 c.embedded(text)
         c.finish()
+        from 题册核对 import add_supplements, pdf_index
+        for q in c.questions.values():
+            q['origin']='original'
+        pdf=pdf_index(folder,c.questions)
+        coverage=add_supplements(c)
         questions=list(c.questions.values())
         counts=Counter()
         for q in questions:
@@ -236,7 +241,7 @@ def generate(data, probability):
         save(data/(cid+'.json'),dict(title=folder.name,questions=questions))
         catalog.append(dict(id=cid,title=folder.name,discipline=folder.parent.name,file=cid+'.json',count=len(questions),
                             partial=bool(c.issues) or folder.name=='大学物理'))
-        audit.append(dict(course=folder.name,files=c.files,identified=len(questions)+len(c.issues),
+        audit.append(dict(course=folder.name,files=c.files,pdf=pdf, supplementGroups=coverage,identified=len(questions)+len(c.issues),
                           published=len(questions),pending=c.issues,references=c.duplicates))
     save(data/'catalog.json',catalog)
     save(data/'audit.json',audit)
