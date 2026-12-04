@@ -1,6 +1,0 @@
-\contentsline {section}{一、信息与通信系统}{3}{section*.2}%
-\contentsline {section}{通信系统}{3}{section*.3}%
-\contentsline {section}{二、信源与记忆}{3}{section*.4}%
-\contentsline {section}{三、自信息、熵与互信息}{4}{section*.5}%
-\contentsline {section}{四、信道与容量}{5}{section*.6}%
-\contentsline {section}{五、唯一可译与信源编码}{6}{section*.7}%
