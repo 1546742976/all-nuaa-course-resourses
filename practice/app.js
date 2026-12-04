@@ -1,0 +1,229 @@
+"use strict";
+const $ = id => document.getElementById(id);
+const md = window.markdownit({html: false});
+// Protect TeX from Markdown escaping. Insert only KaTeX markup from local assets.
+function rich(source, inline = false) {
+  const formulas = [];
+  const masked = source.replace(/`{3}[\s\S]*?`{3}|`[^`\n]*`|\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (match, block, line) => {
+    if(block===undefined && line===undefined)return match;
+    const i = formulas.push({tex: block ?? line, displayMode: block !== undefined}) - 1;
+    return `NUAAMATHPLACEHOLDER${i}END`;
+  });
+  const html = inline ? md.renderInline(masked) : md.render(masked);
+  const root=document.createElement("div");
+  root.innerHTML=html;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), texts=[];
+  while(walker.nextNode())texts.push(walker.currentNode);
+  for(const text of texts){
+    if(!text.data.includes("NUAAMATHPLACEHOLDER"))continue;
+    const fragment=document.createDocumentFragment();let pos=0;
+    for(const m of text.data.matchAll(/NUAAMATHPLACEHOLDER(\d+)END/g)){
+      const math=formulas[m[1]];if(!math)continue;
+      fragment.append(text.data.slice(pos,m.index));
+      const span=element("span");
+      katex.render(math.tex,span,{displayMode:math.displayMode,trust:false,throwOnError:false,strict:"ignore"});
+      fragment.append(span);pos=m.index+m[0].length;
+    }
+    fragment.append(text.data.slice(pos));text.replaceWith(fragment);
+  }
+  return root.innerHTML;
+}
+// Adapted from Exameow practice.ts (Apache-2.0, see vendor/NOTICE.md).
+function normalizeChoice(answer) {
+  return answer.trim().toUpperCase().replace(/[^A-H]/g, "").split("").sort().join("");
+}
+function element(tag, text) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function formatted(text) {
+  const el = element("div");
+  el.className = "rich";
+  el.innerHTML = rich(text);
+  return el;
+}
+function button(text, action, primary = false) {
+  const el = element("button", text);
+  el.onclick = action;
+  if (primary) el.className = "primary";
+  return el;
+}
+let bank, store, courseId, list;
+const all = "整科练习", review = "错题重练";
+function save() {
+  try { localStorage.setItem("nuaa.practice." + courseId, JSON.stringify(store)); }
+  catch { $("summary").textContent = "浏览器无法保存进度，本次仍可练习。"; }
+}
+function selectScope(scope) {
+  store.scope = scope;
+  if (scope === review) {
+    store.queue = bank.questions.filter(q => store.records[q.id]?.status === "wrong").map(q => q.id);
+    store.pendingReview = [...store.queue];
+    delete store.cursor[review];
+  }
+  render();
+}
+function render() {
+  const chapters = [...new Set(bank.questions.map(q => q.chapter))];
+  if (![all, review, ...chapters].includes(store.scope)) store.scope = all;
+  const scopeQs = scope => bank.questions.filter(q => scope === all || (scope === review ? store.records[q.id]?.status === "wrong" : q.chapter === scope));
+  $("scopes").replaceChildren();
+  for (const scope of [all, review, ...chapters]) {
+    const qs = scopeQs(scope);
+    const btn = button(scope, () => selectScope(scope));
+    const count = qs.filter(q => store.records[q.id]?.status).length;
+    btn.append(element("small", scope === review ? String(qs.length) : `${count}/${qs.length}`));
+    btn.setAttribute("aria-current", String(scope === store.scope));
+    $("scopes").append(btn);
+  }
+  list = store.scope === review ? bank.questions.filter(q => store.queue?.includes(q.id)) : scopeQs(store.scope);
+  const index = Math.max(0, list.findIndex(q => q.id === store.cursor[store.scope]));
+  $("jump").replaceChildren(...list.map((q, i) => new Option(String(i + 1), q.id)));
+  $("prev").disabled = index === 0;
+  $("next").disabled = index >= list.length - 1;
+  $("position").textContent = list.length ? `${store.scope} · ${index + 1} / ${list.length}` : store.scope;
+  const card = $("card");
+  card.replaceChildren();
+  if (list.length) {
+    const q = list[index];
+    if (store.scope === review && store.pendingReview?.includes(q.id)) {
+      Object.assign(store.records[q.id], {submitted:false, draft:""});
+      store.pendingReview = store.pendingReview.filter(id => id !== q.id);
+    }
+    store.cursor[store.scope] = q.id;
+    $("jump").value = q.id;
+    drawQuestion(card, q);
+  } else card.append(element("p", "暂无需要重练的题目。"));
+  save();
+}
+function drawQuestion(card, q) {
+  const r = store.records[q.id] ??= {draft:"", submitted:false};
+  const source = element("p", `${q.id} · ${q.kind} · ${q.source}`);
+  source.className = "source";
+  card.append(element("h2", q.title), source, formatted(q.stem));
+  const choice = q.type === "single_choice" || q.type === "multi_choice";
+  const submit = button("提交答案", () => {
+    r.submitted = true;
+    if (choice) r.status = normalizeChoice(r.draft) === normalizeChoice(q.answer) ? "known" : "wrong";
+    render();
+  }, true);
+  if (choice) {
+    card.append(element("small", q.type === "single_choice" ? "单选" : "多选"));
+    q.options.forEach((option, i) => {
+      const letter = String.fromCharCode(65 + i);
+      const label = element("label"), input = element("input"), text = element("span");
+      label.className = "choice";
+      input.type = q.type === "single_choice" ? "radio" : "checkbox";
+      input.name = "option";
+      input.value = letter;
+      input.checked = r.draft.includes(letter);
+      input.disabled = r.submitted;
+      input.onchange = () => {
+        r.draft = [...card.querySelectorAll("input:checked")].map(el => el.value).join("");
+        submit.disabled = !r.draft;
+        save();
+      };
+      text.innerHTML = rich(option, true);
+      label.append(input, element("b", letter), text);
+      card.append(label);
+    });
+    submit.disabled = !r.draft;
+  } else {
+    const input = element("textarea");
+    input.placeholder = "写下答案，或在纸上作答后提交";
+    input.setAttribute("aria-label", "我的答案");
+    input.value = r.draft;
+    input.readOnly = r.submitted;
+    input.oninput = () => { r.draft = input.value; save(); };
+    card.append(input);
+  }
+  const actions = element("div");
+  actions.className = "actions";
+  card.append(actions);
+  if (!r.submitted) actions.append(submit);
+  else {
+    const box = element("section");
+    box.className = "feedback";
+    const heading = choice ? (r.status === "known" ? "回答正确" : "需重练") + " · 答案 " + q.answer : "参考解答";
+    box.append(element("h3", heading), formatted(q.analysis));
+    if (!choice) {
+      const marks = element("div");
+      marks.className = "actions";
+      for (const [status, label] of [["known","已掌握"],["wrong","需重练"]]) {
+        const mark = button(label, () => { r.status = status; render(); }, r.status === status);
+        mark.setAttribute("aria-pressed", String(r.status === status));
+        marks.append(mark);
+      }
+      box.append(marks);
+    }
+    box.append(button("重新作答", () => { r.draft = ""; r.submitted = false; render(); }));
+    card.append(box);
+  }
+  for(const key of q.keys ?? [q.knowledge]){
+  const note = bank.notes[key];
+  if(!note)continue;
+  const details = element("details");
+  details.append(element("summary", "查看对应知识点 · " + note.title));
+  details.ontoggle = () => { if (details.open && details.childElementCount === 1) details.append(formatted(note.text)); };
+  card.append(details);
+  }
+}
+function go(id) { store.cursor[store.scope] = id; render(); }
+$("jump").onchange = e => go(e.target.value);
+for (const [id, step] of [["prev",-1],["next",1]]) {
+  $(id).onclick = () => go(list[$("jump").selectedIndex + step].id);
+}
+async function json(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(path);
+  return res.json();
+}
+async function start() {
+  const catalog = await json("data/catalog.json");
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("course");
+  if(!requested){await showMap(catalog);return;}
+  const course = catalog.find(c => c.id === requested) ?? catalog[0];
+  courseId = course.id;
+  bank = await json("data/" + course.file);
+  bank.notes = await lecture(course);
+  let ref=params.get("ref");
+  if(ref && !bank.notes[ref] && !bank.questions.some(q=>q.id===ref)){
+    if(bank.notes["reading-"+ref])ref="reading-"+ref;
+    else ref=bank.questions.find(q=>q.id.startsWith(ref+"-"))?.id ?? ref;
+  }
+  const topic=params.get("topic") ?? (bank.notes[ref]?ref:null);
+  if(topic){
+    const rows=await outline(course);
+    const wanted=new Set([topic]);
+    for(const row of rows)if(wanted.has(row.parent))wanted.add(row.id);
+    bank.questions=bank.questions.filter(q=>(q.keys??[q.knowledge]).some(k=>wanted.has(k)));
+  }
+  store = {scope:all, records:{}, cursor:{}, queue:[]};
+  try { Object.assign(store, JSON.parse(localStorage.getItem("nuaa.practice." + courseId))); } catch {}
+  if(topic || ref)store.scope=all;
+  if(ref && bank.questions.some(q=>q.id===ref))store.cursor[all]=ref;
+  $("title").textContent = course.title;
+  $("summary").textContent = `${new Set(bank.questions.map(q => q.chapter)).size} 章 · ${bank.questions.length} 道题 · 进度保存在当前浏览器`;
+  $("course").replaceChildren(...catalog.map(c => new Option(c.title, c.id)));
+  $("course").value = courseId;
+  $("course").hidden = catalog.length < 2;
+  $("course").onchange = e => { location.search = "?course=" + encodeURIComponent(e.target.value); };
+  $("workspace").hidden = false;
+  if(topic && bank.questions.length && bank.notes[topic]?.text){
+    const detail=element("details");detail.open=!!params.get("ref");
+    detail.append(element("summary",bank.notes[topic].title),formatted(bank.notes[topic].text));
+    $("workspace").before(detail);
+  }
+  if(!bank.questions.length){
+    $("workspace").hidden=true;
+    const content=element("section");
+    for(const [k,n] of Object.entries(bank.notes))if(!topic || topic===k){
+      const d=element("details");d.append(element("summary",n.title));d.ontoggle=()=>{if(d.open&&d.childElementCount===1)d.append(formatted(n.text))};content.append(d);
+    }
+    document.querySelector("main").append(content);return;
+  }
+  render();
+}
+start().catch(err => { $("summary").textContent = "题库加载失败，请通过 README 中的本地网址或静态站点打开。"; console.error(err); });

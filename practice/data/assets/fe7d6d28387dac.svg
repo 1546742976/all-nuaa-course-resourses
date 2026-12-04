@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#173a56"/></marker></defs>
+<rect width="800" height="500" fill="#f6fafb"/>
+<g font-family="Microsoft YaHei,sans-serif" font-size="20" fill="#173a56"><text x="22" y="29">圆点：垂直入射面　　短线：平行入射面　　竖线：界面法线</text><text x="190" y="246">A</text><text x="590" y="246">B</text><text x="190" y="477">C</text><text x="590" y="477">D</text></g>
+<g stroke="#173a56" stroke-width="3" fill="none"><path d="M50 137H350 M450 137H750 M50 367H350 M450 367H750"/><path d="M200 64V224 M600 64V224 M200 294V454 M600 294V454" stroke-dasharray="6 6" stroke-width="2"/><path d="M75 75L200 137 M200 137L325 75 M200 137L245 224 M475 75L600 137 M600 137L725 75 M600 137L645 224 M75 305L200 367 M200 367L325 305 M475 305L600 367 M600 367L645 454" marker-end="url(#arrow)"/></g>
+<g fill="#173a56"><path d="M160 117l-14 -2 5 -10z M290 92l-14 2 -5 -10z M235 205l-10 -10 10 -5z M560 117l-14 -2 5 -10z M690 92l-14 2 -5 -10z M635 205l-10 -10 10 -5z M160 347l-14 -2 5 -10z M290 322l-14 2 -5 -10z M560 347l-14 -2 5 -10z M635 435l-10 -10 10 -5z"/></g>
+<g fill="#173a56" font-family="Microsoft YaHei,sans-serif" font-size="20"><text x="126" y="97">•</text><text x="257" y="103">•</text><text x="526" y="97">•</text><text x="657" y="103">•</text><text x="630" y="187">•</text><text x="126" y="327">•</text><text x="257" y="333">•</text></g>
+<g stroke="#087d83" stroke-width="3"><path d="M107 85l8 -16 M143 103l8 -16 M220 173l15 -8 M230 195l15 -8 M507 85l8 -16 M543 103l8 -16 M620 173l15 -8 M630 195l15 -8 M507 315l8 -16 M543 333l8 -16 M620 403l15 -8 M630 425l15 -8"/></g>
+<g fill="#173a56" font-family="Microsoft YaHei,sans-serif" font-size="16"><text x="169" y="101">i<tspan baseline-shift="sub">B</tspan></text><text x="569" y="101">i<tspan baseline-shift="sub">B</tspan></text><text x="169" y="331">i<tspan baseline-shift="sub">B</tspan></text><text x="569" y="331">i<tspan baseline-shift="sub">B</tspan></text></g>
+</svg>

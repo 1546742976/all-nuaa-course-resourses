@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+<title id="title">第一章知识地图：流体性质与黏性</title><desc id="desc">从连续介质与作用力，经过流层速度差和牛顿内摩擦定律，得到平板及旋转油膜问题；流体物性另包括黏度、压缩性和热膨胀。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#006d77"/></marker></defs>
+<rect width="1200" height="400" fill="#ffffff"/><text x="600" y="48" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="bold" fill="#1b365d">第一章：从流体性质到黏性受力</text>
+<g font-family="Microsoft YaHei, sans-serif" text-anchor="middle" fill="#1b365d"><rect x="30" y="85" width="240" height="110" rx="10" fill="#f4f7fa" stroke="#1b365d" stroke-width="2"/><text x="150" y="128" font-size="24" font-weight="bold">连续介质与作用力</text><text x="150" y="165" font-size="20">质量力／面力</text>
+<rect x="340" y="85" width="235" height="110" rx="10" fill="#f0f7f7" stroke="#006d77" stroke-width="2"/><text x="457" y="128" font-size="24" font-weight="bold">相邻流层速度差</text><text x="457" y="165" font-size="20">速度梯度 du/dy</text>
+<rect x="645" y="85" width="225" height="110" rx="10" fill="#f4f7fa" stroke="#1b365d" stroke-width="2"/><text x="757" y="128" font-size="24" font-weight="bold">牛顿内摩擦定律</text><text x="757" y="165" font-size="21">τ = μ du/dy</text>
+<rect x="940" y="85" width="230" height="110" rx="10" fill="#f0f7f7" stroke="#006d77" stroke-width="2"/><text x="1055" y="128" font-size="24" font-weight="bold">力与力矩</text><text x="1055" y="165" font-size="20">平板／旋转油膜</text>
+<rect x="265" y="270" width="670" height="85" rx="10" fill="#f4f7fa" stroke="#1b365d" stroke-width="2"/><text x="600" y="306" font-size="24" font-weight="bold">流体物性</text><text x="600" y="338" font-size="19">动力黏度 μ　　运动黏度 ν = μ/ρ　　压缩性与热膨胀</text></g>
+<g fill="none" stroke="#006d77" stroke-width="4" marker-end="url(#arrow)"><path d="M270 140 H330"/><path d="M575 140 H635"/><path d="M870 140 H930"/></g><path d="M457 195 V245 H600 V267" fill="none" stroke="#006d77" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow)"/></svg>

@@ -1,6 +1,14 @@
 # NUAA 课程复习资料库
 
+## 学科导图与课程练习
 
+[打开课程网站](https://1546742976.github.io/all-nuaa-course-resourses/) · [概率论直达](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=probability)
+
+点学科展开课程，再点章节或知识点阅读讲义、开始练习。可搜索课程及知识点，使用画布上的加减按钮缩放。题数按实际可练内容统计，课程大纲取自本仓库讲义。草稿、进度和错题保存在当前浏览器及站点地址。
+
+在仓库根目录运行 `python -m http.server 18765 --bind 127.0.0.1`，打开[本地学科导图](http://127.0.0.1:18765/practice/)。网页资源随仓库提供。
+
+更新资料后运行 `python 工具/生成练习题库.py` 和 `python 工具/校验课程网站.py`。查看[逐科核对数据](practice/data/audit.json)。拉取请求自动构建校验，上传到 main 后自动发布，也可手动运行 Course library。仓库 Settings → Pages 的发布源使用 GitHub Actions。
 
 收集南京航空航天大学课程复习与期末速通资料，按大学科和课程主题整理。文档中的图片识别为文字，并结合主题校正术语、公式与表述；新建或修订课程资料时，讲义整理知识点、公式和适用条件；配套题册按知识点与题型组织题目和解答。已有课程的实际文件见各学科入口。
 

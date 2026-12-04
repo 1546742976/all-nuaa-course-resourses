@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课程练习 · NUAA 课程资料库</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="practice.css">
+<header><div>NUAA <span>/</span> 课程资料库</div><a href="index.html">学科导图</a></header>
+<main>
+  <section id="map" hidden>
+    <h1>学科导图</h1><p id="map-summary"></p>
+    <form id="search-form"><input id="map-search" aria-label="搜索课程或知识点" placeholder="搜索课程或知识点"><button>搜索</button></form>
+    <div id="map-results"></div>
+    <div class="map-tools"><button id="zoom-out" aria-label="缩小">−</button><button id="zoom-in" aria-label="放大">＋</button><button id="center">回到中心</button></div>
+    <div id="map-view"><div class="map-space"><div id="map-canvas"><svg id="branches" aria-hidden="true"></svg></div></div></div>
+    <section id="map-info" aria-live="polite"></section>
+  </section>
+  <section class="intro"><div><small>按科目刷题</small><h1 id="title">课程练习</h1><p id="summary" role="status">正在读取题库…</p></div><select id="course" aria-label="课程" hidden></select></section>
+  <div class="layout" id="workspace" hidden>
+    <aside><h2>练习范围</h2><nav id="scopes" aria-label="练习范围"></nav></aside>
+    <section class="paper" aria-label="当前练习">
+      <div class="line"><small id="position"></small><label>跳至 <select id="jump" aria-label="跳至题目"></select></label></div>
+      <article id="card"></article>
+      <footer><button id="prev">上一题</button><button id="next">下一题</button></footer>
+    </section>
+  </div>
+</main>
+<script src="vendor/markdown-it/markdown-it.min.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</html>
