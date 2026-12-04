@@ -104,6 +104,8 @@ class Course:
         if not keys:
             keys=[k for k,n in self.notes.items() if n['title']==chapter][:1]
         ch=self.notes[keys[0]]['chapter'] if keys else chapter
+        if file=='章节测验.md':
+            ch=chapter
         q=dict(id=qid,title=title,source=file,chapter=ch,knowledge=keys[0] if keys else '',keys=keys,
                type='short_answer',kind='自评',stem=self.material((meta+'\n\n' if meta else '')+stem),
                analysis=self.material(solution),options=[],answer='')
@@ -216,6 +218,9 @@ def generate(data, probability):
             for p in books:c.book(p)
             if not books:
                 c.embedded(text)
+            quizzes=folder/'章节测验.md'
+            if quizzes.is_file():
+                c.book(quizzes)
         c.finish()
         from 题册核对 import add_supplements, pdf_index
         for q in c.questions.values():
