@@ -4,9 +4,9 @@
 
 [打开课程网站](https://1546742976.github.io/all-nuaa-course-resourses/) · [概率论直达](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=probability)
 
-点学科展开课程，再点章节或知识点阅读讲义、开始练习。可搜索课程及知识点，使用画布上的加减按钮缩放。题数按实际可练内容统计，课程大纲取自本仓库讲义。草稿、进度和错题保存在当前浏览器及站点地址。
+点学科展开课程，再点章节或知识点阅读讲义、开始练习。可搜索课程及知识点，使用画布上的加减按钮缩放。题数按实际可练内容统计，课程大纲取自本仓库讲义。登录后，草稿、进度和错题按账号同步。
 
-提交答案后，在「AI 设置」填写支持浏览器跨域调用的 Chat Completions 接口、模型名和自己的密钥，再点「AI 讲解」。题干、参考答案和本题作答会发送给所选服务商。可继续追问，或复制、下载含公式的 Markdown。讲解和追问保存在当前浏览器，刷新后重新填写密钥即可继续提问。
+提交答案后，在「AI 设置」填写支持浏览器跨域调用的 Chat Completions 接口、模型名和自己的密钥，再点「AI 讲解」。题干、参考答案和本题作答会发送给所选服务商。可继续追问，或复制、下载含公式的 Markdown。讲解和追问按账号保存，刷新后重新填写密钥即可继续提问。
 
 在仓库根目录运行 `python -m http.server 18765 --bind 127.0.0.1`，打开[本地学科导图](http://127.0.0.1:18765/practice/)。网页资源随仓库提供。
 
@@ -122,3 +122,10 @@ AGENT.md                      # 整理规范
 
 讲义和题册分别交付可编辑源稿及对应 PDF。题册注明可回看的讲义小节，解答写清依据、关键步骤和结果。未读、识别不清、转换失败或合并受阻的范围须列为待处理项。
 
+### 个人账号与学习记录
+
+学科导图和讲义公开。邮箱注册、登录和找回密码入口为 `practice/account.html`。登录后按账号同步答题、错题、上次位置和 AI 对话。模型密钥只保存在页面内存。旧浏览器记录可在账号页预览，确认归属后导入。
+
+部署时在自己的 Supabase 项目执行 `supabase/migrations/202612050001_learning_records.sql`，启用 Email 登录、邮箱确认并配置 SMTP。将 Site URL 设为站点的 `/practice/` 地址，允许回跳到该站点的 `/practice/account.html`（含查询参数的回调也须匹配，例如 `/practice/account.html**`）。使用默认含 ConfirmationURL 的确认及密码恢复邮件模板；请在发起请求的浏览器中打开邮件。
+
+在 GitHub 仓库的 Actions variables 设置 `SUPABASE_URL` 和 `SUPABASE_PUBLISHABLE_KEY`。工作流仅将公开配置写入静态站点。使用本地测试项目时，在 `practice/auth-config.json` 填入同样的 url、key，并将本地测试站点回调地址加入该项目允许列表。

@@ -27,6 +27,24 @@ jobs:
           mkdir site
           cp -r practice site/practice
           cp index.html site/
+      - name: Configure public account service
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          PROJECT_URL: ${{ vars.SUPABASE_URL }}
+          PUBLIC_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          url, key = os.environ["PROJECT_URL"], os.environ["PUBLIC_KEY"]
+          config = Path("site/practice/auth-config.json")
+          if not url and not key:
+              defaults = json.loads(config.read_text())
+              url, key = defaults["url"], defaults["key"]
+          if not url.startswith("https://") or not key.startswith("sb_publishable_"):
+              raise SystemExit("Configure SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY before deployment")
+          config.write_text(json.dumps({"url": url, "key": key}))
+          PY
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

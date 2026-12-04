@@ -52,8 +52,10 @@ function button(text, action, primary = false) {
 let bank, store, courseId, list;
 const all = "整科练习", review = "错题重练";
 function save() {
-  try { localStorage.setItem("nuaa.practice." + courseId, JSON.stringify(store)); }
-  catch { $("summary").textContent = "浏览器无法保存进度，本次仍可练习。"; }
+  const q=list?.find(q=>q.id===store.cursor[store.scope]);
+  if(q && store.records[q.id])learning.set(courseId,"answer",q.id,store.records[q.id]);
+  const {scope,cursor,queue,pendingReview}=store;
+  learning.set(courseId,"position","resume",{scope,cursor,queue,pendingReview});
 }
 function selectScope(scope) {
   store.scope = scope;
@@ -187,9 +189,21 @@ async function start() {
   const catalog = await json("data/catalog.json");
   const params = new URLSearchParams(location.search);
   const requested = params.get("course");
+  const link=$("account-link");
+  link.href=loginLink();
+  await account.ready.catch(()=>{});
+  if(account.active()){
+    link.textContent=account.session.user.email;
+    const profile=new URL(link.href);
+    profile.searchParams.set("action","profile");
+    link.href=profile.href;
+  }
   if(!requested){await showMap(catalog);return;}
   const course = catalog.find(c => c.id === requested) ?? catalog[0];
   courseId = course.id;
+  if(!account.active()){
+    location.replace(loginLink());return;
+  }
   bank = await json("data/" + course.file);
   bank.notes = await lecture(course);
   let ref=params.get("ref");
@@ -205,11 +219,18 @@ async function start() {
     bank.questions=bank.questions.filter(q=>(q.keys??[q.knowledge]).some(k=>wanted.has(k)));
   }
   store = {scope:all, records:{}, cursor:{}, queue:[]};
-  try { Object.assign(store, JSON.parse(localStorage.getItem("nuaa.practice." + courseId))); } catch {}
+  await Promise.all([learning.load(courseId),learning.load("")]);
+  Object.assign(store,learning.read(courseId,"position","resume")||{});
+  for(const q of bank.questions){
+    const record=learning.read(courseId,"answer",q.id);
+    if(record)store.records[q.id]=structuredClone(record);
+  }
+  store.cursor=structuredClone(store.cursor||{});
+  store.queue=Array.from(store.queue||[]);
   if(topic || ref)store.scope=all;
   if(ref && bank.questions.some(q=>q.id===ref))store.cursor[all]=ref;
   $("title").textContent = course.title;
-  $("summary").textContent = `${new Set(bank.questions.map(q => q.chapter)).size} 章 · ${bank.questions.length} 道题 · 进度保存在当前浏览器`;
+  $("summary").textContent = `${new Set(bank.questions.map(q => q.chapter)).size} 章 · ${bank.questions.length} 道题 · 进度与个人账号同步`;
   $("course").replaceChildren(...catalog.map(c => new Option(c.title, c.id)));
   $("course").value = courseId;
   $("course").hidden = catalog.length < 2;
@@ -230,4 +251,4 @@ async function start() {
   }
   render();
 }
-start().catch(err => { $("summary").textContent = "题库加载失败，请通过 README 中的本地网址或静态站点打开。"; console.error(err); });
+start().catch(err => { $("summary").textContent = "课程或个人记录加载失败，请检查网络并刷新。"; console.error(err); });

@@ -2,6 +2,7 @@
 
 const aiSessions = new Map();
 let aiCredential = {endpoint:"", key:""};
+account.signal.addEventListener("abort",()=>{aiSessions.clear();aiCredential={endpoint:"",key:""}});
 
 function aiMarkdown(text) {
   // Leave literal code alone. Convert only explicitly marked math.
@@ -15,8 +16,7 @@ function aiMarkdown(text) {
 }
 
 function aiSettings() {
-  try { return JSON.parse(localStorage.getItem("nuaa.ai.settings")) || {}; }
-  catch { return {}; }
+  return learning.read("","settings","ai") || {};
 }
 
 function aiEndpoint(value) {
@@ -47,7 +47,7 @@ function aiSettingsBox() {
     try {
       const address=aiEndpoint(endpoint.value);
       if(!model.value.trim() || !secret.value.trim()) throw Error("请填写模型名和密钥。");
-      localStorage.setItem("nuaa.ai.settings",JSON.stringify({endpoint:address,model:model.value.trim()}));
+      learning.set("","settings","ai",{endpoint:address,model:model.value.trim()});
       aiCredential={endpoint:address,key:secret.value.trim()}; status.textContent="已保存。点击 AI 讲解或发送追问即可使用。";
     } catch(err) { status.textContent=err.message; }
   };
@@ -57,8 +57,7 @@ function aiSettingsBox() {
 function aiPanel(q, course, title, draft) {
   const id="nuaa.ai.question."+course+"."+q.id;
   if(!aiSessions.has(id)){
-    let saved;
-    try {saved=JSON.parse(localStorage.getItem(id));} catch {}
+    const saved=learning.read(course,"ai",q.id);
     aiSessions.set(id,{explanation:saved?.explanation || "",turns:Array.isArray(saved?.turns)?saved.turns:[],busy:false,message:"",draft:"",asking:false});
   }
   const state=aiSessions.get(id), panel=element("section");
@@ -87,7 +86,7 @@ function aiPanel(q, course, title, draft) {
     state.busy=true;state.message="正在生成…";draw();
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),120000);
     try {
-      const res=await fetch(aiEndpoint(config.endpoint),{method:"POST",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:controller.signal,
+      const res=await fetch(aiEndpoint(config.endpoint),{method:"POST",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:AbortSignal.any([account.signal,controller.signal]),
         headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},
         body:JSON.stringify({model:config.model,messages,stream:false})});
       if(!res.ok)throw Error(res.status===401 || res.status===403?"服务拒绝访问，请检查密钥和模型权限。":"接口返回 HTTP "+res.status+"，请检查地址、模型或额度后重试。");
@@ -97,8 +96,7 @@ function aiPanel(q, course, title, draft) {
       if(followup){state.turns.push({question:followup,answer});state.draft="";}
       else state.explanation=answer;
       state.message="";
-      try {localStorage.setItem(id,JSON.stringify({explanation:state.explanation,turns:state.turns}));}
-      catch {state.message="当前浏览器无法保存讲解，可下载 Markdown。";}
+      learning.set(course,"ai",q.id,{explanation:state.explanation,turns:state.turns});
     }catch(err){
       state.message=err.name==="AbortError"?"请求超时，请重试。":err instanceof TypeError?"连接失败，请检查网络、接口地址及服务商的跨域设置。":err.message;
     }finally{clearTimeout(timer);state.busy=false;state.repaint();}

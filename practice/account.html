@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人账号 · NUAA 课程资料库</title><link rel="stylesheet" href="practice.css">
+<header>NUAA / 课程资料库 <a href="./">浏览课程</a></header>
+<main class="account-page"><h1 id="heading">个人账号</h1>
+<nav id="modes" hidden><button data-mode="login">登录</button> <button data-mode="signup">注册</button> <button data-mode="forgot">忘记密码</button></nav>
+<form id="credentials" hidden><label id="email-label">邮箱<input id="email" type="email" autocomplete="email" required></label>
+<label id="pass-label">密码<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" id="submit">登录</button></form>
+<section id="profile" hidden><p id="identity"></p><a id="back">返回课程</a> <button id="logout">退出登录</button>
+<details><summary>导入这台设备上的旧记录</summary><p>请先核对下列记录属于自己。云端已有记录优先。</p><ul id="preview"></ul><button id="import">确认属于我，导入记录</button></details></section>
+<p id="message" role="status" aria-live="polite"></p></main>
+<script src="vendor/supabase.js"></script><script src="account.js"></script><script src="login.js"></script></html>

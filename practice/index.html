@@ -5,7 +5,7 @@
 <title>课程练习 · NUAA 课程资料库</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="practice.css">
-<header><div>NUAA <span>/</span> 课程资料库</div><a href="index.html">学科导图</a></header>
+<header><div>NUAA <span>/</span> 课程资料库</div><a href="index.html">学科导图</a><a id="account-link" href="account.html">注册 / 登录</a></header>
 <main>
   <section id="map" hidden>
     <h1>学科导图</h1><p id="map-summary"></p>
@@ -16,6 +16,7 @@
     <section id="map-info" aria-live="polite"></section>
   </section>
   <section class="intro"><div><small>按科目刷题</small><h1 id="title">课程练习</h1><p id="summary" role="status">正在读取题库…</p></div><select id="course" aria-label="课程" hidden></select></section>
+  <p id="sync" role="status"></p>
   <div class="layout" id="workspace" hidden>
     <aside><h2>练习范围</h2><nav id="scopes" aria-label="练习范围"></nav></aside>
     <section class="paper" aria-label="当前练习">
@@ -28,6 +29,7 @@
 </main>
 <script src="vendor/markdown-it/markdown-it.min.js"></script>
 <script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/supabase.js"></script><script src="account.js"></script><script src="learning.js"></script>
 <script src="map.js"></script>
 <script src="ai.js"></script>
 <script src="app.js"></script>
