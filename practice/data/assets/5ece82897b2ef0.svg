@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330">
+  <title>双接触面楔块的假想退出与摩擦方向，示意图不按比例</title>
+  <rect width="760" height="330" fill="white"/>
+  <path d="M90 240 L520 240 L520 120 Z" fill="#d9efe9" stroke="#193f5d" stroke-width="4"/>
+  <path d="M60 240 H550 M90 240 L520 120" fill="none" stroke="#193f5d" stroke-width="4"/>
+  <path d="M120 249 l-12 15 M170 249 l-12 15 M220 249 l-12 15 M270 249 l-12 15 M320 249 l-12 15 M370 249 l-12 15 M420 249 l-12 15 M470 249 l-12 15 M520 249 l-12 15" stroke="#193f5d" stroke-width="2"/>
+  <path d="M200 208 l-5 -15 M255 192 l-5 -15 M310 177 l-5 -15 M365 162 l-5 -15 M420 146 l-5 -15 M475 131 l-5 -15" stroke="#193f5d" stroke-width="2"/>
+  <path d="M135 240 A45 45 0 0 0 133 228" fill="none" stroke="#193f5d" stroke-width="2"/>
+  <text x="142" y="233" font-size="25" fill="#193f5d">α</text>
+  <text x="265" y="218" font-size="25" fill="#193f5d">楔块</text>
+  <text x="117" y="297" font-size="22" fill="#193f5d">下表面（μ₂）</text>
+  <text x="292" y="100" font-size="22" fill="#193f5d">上表面（μ₁）</text>
+  <path d="M340 290 H525" stroke="#b64235" stroke-width="4"/>
+  <path d="M525 290 L510 282 L510 298 Z" fill="#b64235"/>
+  <text x="540" y="298" font-size="22" fill="#b64235">假想退出</text>
+  <text x="540" y="80" font-size="20" fill="#193f5d">示意图不按比例</text>
+</svg>

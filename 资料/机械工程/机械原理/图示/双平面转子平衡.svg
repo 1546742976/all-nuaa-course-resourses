@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-labelledby="title desc">
+  <title id="title">双平面转子平衡的轴向位置和径向方位</title>
+  <desc id="desc">平衡平面 I 与 II 相距 160 毫米；三个不平衡质量的轴向位置依次为 30、0、120 毫米。端视图从正 x 轴逆时针量角，三个质量分别为 90、负 30、225 度。</desc>
+  <rect width="900" height="370" fill="white"/>
+  <g fill="#173b62" font-family="Arial,sans-serif" font-size="22" font-weight="bold">
+    <text x="90" y="37">轴向位置（mm）</text><text x="575" y="37">径向方位（端视图）</text>
+  </g>
+  <g stroke="#294a68" fill="none" stroke-width="3">
+    <path d="M55 175 H470"/><path d="M95 75 V275 M415 75 V275" stroke-dasharray="9 6"/>
+    <path d="M155 175 V105 M95 175 V235 M335 175 V235"/>
+    <path d="M95 305 H415 M95 298 V312 M155 298 V312 M335 298 V312 M415 298 V312"/>
+    <path d="M560 175 H860 M710 45 V325"/>
+    <path d="M710 175 V85 M710 175 L805 230 M710 175 L635 250"/>
+  </g>
+  <g fill="#0a766b" stroke="#173b62" stroke-width="2">
+    <circle cx="155" cy="105" r="11"/><circle cx="95" cy="235" r="11"/><circle cx="335" cy="235" r="11"/>
+    <circle cx="710" cy="85" r="11"/><circle cx="805" cy="230" r="11"/><circle cx="635" cy="250" r="11"/>
+  </g>
+  <g fill="#173b62" font-family="Arial,sans-serif" font-size="20">
+    <text x="85" y="65">I</text><text x="405" y="65">II</text>
+    <text x="161" y="100">m1</text><text x="61" y="259">m2</text><text x="344" y="259">m3</text>
+    <text x="85" y="336">0</text><text x="143" y="336">30</text><text x="320" y="336">120</text><text x="401" y="336">160</text>
+    <text x="727" y="90">m1: 90°</text><text x="808" y="234">m2: -30°</text><text x="545" y="267">m3: 225°</text>
+    <text x="845" y="165">x</text><text x="722" y="60">y</text>
+  </g>
+</svg>

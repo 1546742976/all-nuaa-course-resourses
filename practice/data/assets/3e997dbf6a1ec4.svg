@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="460" viewBox="0 0 700 460">
+  <title>偏置滚子从动件与偏心圆盘凸轮示意图</title>
+  <rect width="700" height="460" fill="white"/>
+  <circle cx="250" cy="240" r="160" fill="#e0f2ed" stroke="#1b425e" stroke-width="3"/>
+  <circle cx="250" cy="280" r="120" fill="none" stroke="#a7523c" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="250" cy="280" r="40" fill="none" stroke="#216b79" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M290 20 V435" stroke="#216b79" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="290" cy="64.5" r="20" fill="white" stroke="#1b425e" stroke-width="3"/>
+  <path d="M290 44.5 V12 M250 240 L290 64.5" stroke="#1b425e" stroke-width="2"/>
+  <g fill="white" stroke="#1b425e" stroke-width="3"><circle cx="250" cy="280" r="5"/><circle cx="250" cy="240" r="5"/><circle cx="290" cy="64.5" r="4"/><circle cx="285.56" cy="84" r="4"/></g>
+  <g font-family="sans-serif" font-size="22" fill="#1b425e">
+    <text x="223" y="287">O</text><text x="221" y="239">A</text><text x="316" y="70">S</text><text x="300" y="112">T</text>
+    <text x="443" y="158" fill="#a7523c">红色：基圆</text><text x="443" y="199" fill="#216b79">青色：偏距圆</text>
+    <text x="443" y="245">竖线：推杆导路</text><text x="443" y="289">AS：接触公法线</text>
+    <text x="72" y="438" font-size="18">外接触示意；尺寸与标注以题干为准</text>
+  </g>
+</svg>

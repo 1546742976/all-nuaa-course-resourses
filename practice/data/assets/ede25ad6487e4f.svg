@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="330" viewBox="0 0 620 330" role="img" aria-labelledby="title desc">
+  <title id="title">平行四杆机构的瞬时位置</title>
+  <desc id="desc">A、D 为固定铰点，A 在左下，B 在左上，C 在右上，D 在右下；AB、CD 竖直，BC、AD 水平。</desc>
+  <rect width="620" height="330" fill="white"/>
+  <g stroke="#173b62" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 245 L150 75 L470 75 L470 245"/>
+  </g>
+  <g stroke="#465c6c" stroke-width="3" fill="none">
+    <path d="M105 267 H195 M425 267 H515 M112 282 L125 267 M135 282 L148 267 M158 282 L171 267 M181 282 L194 267 M432 282 L445 267 M455 282 L468 267 M478 282 L491 267 M501 282 L514 267"/>
+    <path d="M150 245 L132 267 H168 Z M470 245 L452 267 H488 Z"/>
+  </g>
+  <g fill="white" stroke="#173b62" stroke-width="4">
+    <circle cx="150" cy="245" r="9"/><circle cx="150" cy="75" r="9"/><circle cx="470" cy="75" r="9"/><circle cx="470" cy="245" r="9"/>
+  </g>
+  <g fill="#173b62" font-family="Arial,sans-serif" font-size="25" font-weight="bold">
+    <text x="120" y="250">A</text><text x="120" y="70">B</text><text x="480" y="70">C</text><text x="480" y="250">D</text>
+  </g>
+  <g fill="#0a766b" font-family="Arial,sans-serif" font-size="20">
+    <text x="235" y="58">BC = AD = 2 m</text><text x="174" y="163">AB = CD = 1 m</text>
+  </g>
+</svg>
