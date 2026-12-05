@@ -113,9 +113,12 @@ function drawQuestion(card, q) {
     "P-45276-1": ["fourier-explorer.html?mode=pulses", "双矩形频谱与复平面相量相加", 1280],
     "P-45277-1": ["convolution-operator.html", "矩形卷积、两次求导与系统输出", 620]
   }[q.id];
-  if (diagram) {
+  const distribution = courseId === "probability" && /^P-440(?:8[4-9]|9[0-8])-1$/.test(q.id);
+  if (diagram || distribution) {
     const graph = element("iframe");
-    const [src, title, height] = diagram;
+    const [src, title, height] = distribution
+      ? ["distributions.html?question=" + q.id, "Probability distribution explorer", 565]
+      : diagram;
     graph.src = src;
     graph.title = title;
     graph.style.cssText = "display:block;width:100%;border:0;height:" + height + "px";
