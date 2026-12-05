@@ -47709,5 +47709,419 @@
     "published": 33,
     "pending": [],
     "references": []
+  },
+  {
+    "course": "多元统计分析",
+    "files": [
+      "题目与解答.md"
+    ],
+    "pdf": {
+      "pages": [
+        {
+          "page": 1,
+          "headings": [],
+          "idsInText": []
+        },
+        {
+          "page": 2,
+          "headings": [],
+          "idsInText": []
+        },
+        {
+          "page": 3,
+          "headings": [
+            {
+              "title": "K-114000　多元正态线性变换",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114000｜多元正态线性变换计算",
+              "level": 2,
+              "questions": [
+                "P-114000-1",
+                "P-114000-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-114001　多元正态条件分布",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114001｜多元正态条件分布计算",
+              "level": 2,
+              "questions": [
+                "P-114001-1",
+                "P-114001-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-114000",
+            "P-114001"
+          ]
+        },
+        {
+          "page": 4,
+          "headings": [
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-114002　距离判别与误判概率",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114002｜距离判别与误判概率计算",
+              "level": 2,
+              "questions": [
+                "P-114002-1",
+                "P-114002-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-114003　贝叶斯判别",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114003｜贝叶斯判别计算",
+              "level": 2,
+              "questions": [
+                "P-114003-1",
+                "P-114003-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-114002",
+            "P-114003"
+          ]
+        },
+        {
+          "page": 5,
+          "headings": [
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-114004　样本距离",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114004｜样本距离计算",
+              "level": 2,
+              "questions": [
+                "P-114004-1",
+                "P-114004-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-114005　系统聚类和均值聚类",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114005｜系统聚类和均值聚类计算",
+              "level": 2,
+              "questions": [
+                "P-114005-1",
+                "P-114005-2",
+                "P-114005-3"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-114004",
+            "P-114005"
+          ]
+        },
+        {
+          "page": 6,
+          "headings": [
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 3 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-114006　主成分与贡献率",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114006｜主成分与贡献率计算",
+              "level": 2,
+              "questions": [
+                "P-114006-1",
+                "P-114006-2",
+                "P-114006-3"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 3 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-114006"
+          ]
+        },
+        {
+          "page": 7,
+          "headings": [
+            {
+              "title": "K-114007　主成分相关系数",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114007｜主成分相关系数计算",
+              "level": 2,
+              "questions": [
+                "P-114007-1",
+                "P-114007-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-114008　因子模型与载荷",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114008｜因子模型与载荷计算",
+              "level": 2,
+              "questions": [
+                "P-114008-1",
+                "P-114008-2",
+                "P-114008-3"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-114007",
+            "P-114008"
+          ]
+        },
+        {
+          "page": 8,
+          "headings": [
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 3 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-114009　因子得分",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114009｜因子得分计算",
+              "level": 2,
+              "questions": [
+                "P-114009-1",
+                "P-114009-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-114009"
+          ]
+        },
+        {
+          "page": 9,
+          "headings": [
+            {
+              "title": "K-114010　对应分析",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114010｜对应分析计算",
+              "level": 2,
+              "questions": [
+                "P-114010-1",
+                "P-114010-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-114011　典型相关分析",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114011｜典型相关分析计算",
+              "level": 2,
+              "questions": [
+                "P-114011-1",
+                "P-114011-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-114010",
+            "P-114011"
+          ]
+        },
+        {
+          "page": 10,
+          "headings": [
+            {
+              "title": "K-114012　费希尔判别方向",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-114012｜费希尔判别方向计算",
+              "level": 2,
+              "questions": [
+                "P-114012-1",
+                "P-114012-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据课件判别准则）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据课件判别准则）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-114012"
+          ]
+        }
+      ],
+      "mappedWebQuestions": 29,
+      "unmatchedWebQuestions": [],
+      "unmatchedNumberedHeadings": []
+    },
+    "supplementGroups": [],
+    "identified": 29,
+    "published": 29,
+    "pending": [],
+    "references": []
   }
 ]

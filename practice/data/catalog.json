@@ -542,5 +542,13 @@
     "file": "course-k-113000.json",
     "count": 33,
     "partial": false
+  },
+  {
+    "id": "course-k-114000",
+    "title": "多元统计分析",
+    "discipline": "数学",
+    "file": "course-k-114000.json",
+    "count": 29,
+    "partial": false
   }
 ]
