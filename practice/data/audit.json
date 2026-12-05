@@ -47247,5 +47247,467 @@
     "published": 37,
     "pending": [],
     "references": []
+  },
+  {
+    "course": "随机过程",
+    "files": [
+      "题目与解答.md"
+    ],
+    "pdf": {
+      "pages": [
+        {
+          "page": 1,
+          "headings": [],
+          "idsInText": []
+        },
+        {
+          "page": 2,
+          "headings": [],
+          "idsInText": []
+        },
+        {
+          "page": 3,
+          "headings": [
+            {
+              "title": "K-113000　随机过程数字特征",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113000｜随机过程数字特征分析",
+              "level": 2,
+              "questions": [
+                "P-113000-1",
+                "P-113000-2",
+                "P-113000-3"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 3 题（自编，依据自相关与方差关系）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-113001　矩母函数与特征函数",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113001｜矩母函数与特征函数分析",
+              "level": 2,
+              "questions": [
+                "P-113001-1",
+                "P-113001-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-113000",
+            "P-113001"
+          ]
+        },
+        {
+          "page": 4,
+          "headings": [
+            {
+              "title": "K-113002　平稳性判定",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113002｜平稳性判定分析",
+              "level": 2,
+              "questions": [
+                "P-113002-1",
+                "P-113002-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-113003　平稳增量与独立增量",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113003｜平稳增量与独立增量分析",
+              "level": 2,
+              "questions": [
+                "P-113003-1",
+                "P-113003-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-113002",
+            "P-113003"
+          ]
+        },
+        {
+          "page": 5,
+          "headings": [
+            {
+              "title": "K-113004　泊松过程计数",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113004｜泊松过程计数分析",
+              "level": 2,
+              "questions": [
+                "P-113004-1",
+                "P-113004-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-113005　泊松到达与等待",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113005｜泊松到达与等待分析",
+              "level": 2,
+              "questions": [
+                "P-113005-1",
+                "P-113005-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-113004",
+            "P-113005"
+          ]
+        },
+        {
+          "page": 6,
+          "headings": [
+            {
+              "title": "K-113006　泊松过程叠加与拆分",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113006｜泊松过程叠加与拆分分析",
+              "level": 2,
+              "questions": [
+                "P-113006-1",
+                "P-113006-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-113007　非齐次泊松过程",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113007｜非齐次泊松过程分析",
+              "level": 2,
+              "questions": [
+                "P-113007-1",
+                "P-113007-2",
+                "P-113007-3"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-113006",
+            "P-113007"
+          ]
+        },
+        {
+          "page": 7,
+          "headings": [
+            {
+              "title": "第 3 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-113008　布朗运动增量",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113008｜布朗运动增量分析",
+              "level": 2,
+              "questions": [
+                "P-113008-1",
+                "P-113008-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-113009　反射原理与首中时",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113009｜反射原理与首中时分析",
+              "level": 2,
+              "questions": [
+                "P-113009-1",
+                "P-113009-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-113008",
+            "P-113009"
+          ]
+        },
+        {
+          "page": 8,
+          "headings": [
+            {
+              "title": "K-113010　条件期望",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113010｜条件期望分析",
+              "level": 2,
+              "questions": [
+                "P-113010-1",
+                "P-113010-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-113011　鞅的判定",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113011｜鞅的判定分析",
+              "level": 2,
+              "questions": [
+                "P-113011-1",
+                "P-113011-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-113010",
+            "P-113011"
+          ]
+        },
+        {
+          "page": 9,
+          "headings": [
+            {
+              "title": "K-113012　停时与可选停止",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113012｜停时与可选停止分析",
+              "level": 2,
+              "questions": [
+                "P-113012-1",
+                "P-113012-2",
+                "P-113012-3"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 3 题（改编，依据课件首达时问题）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-113013　马尔可夫链转移与平稳分布",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113013｜马尔可夫链转移与平稳分布分析",
+              "level": 2,
+              "questions": [
+                "P-113013-1",
+                "P-113013-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-113012",
+            "P-113013"
+          ]
+        },
+        {
+          "page": 10,
+          "headings": [
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-113014　状态分类与闭类",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-113014｜状态分类与闭类分析",
+              "level": 2,
+              "questions": [
+                "P-113014-1",
+                "P-113014-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-113014"
+          ]
+        }
+      ],
+      "mappedWebQuestions": 33,
+      "unmatchedWebQuestions": [],
+      "unmatchedNumberedHeadings": []
+    },
+    "supplementGroups": [],
+    "identified": 33,
+    "published": 33,
+    "pending": [],
+    "references": []
   }
 ]
