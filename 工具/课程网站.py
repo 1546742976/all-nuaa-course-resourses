@@ -128,6 +128,11 @@ class Course:
         if qid in self.questions:
             self.duplicates.append(f'{file} · {qid}'); return
         ans=ANSWER.search(raw)
+        marked=re.search(r'^\*\*(?:课件答案(?:框架)?|整理核对|原答(?:与整理复核)?|整理补充|原页图和解法转写|整理思路，非原课件标准答案)[。：:]?\*\*',raw,re.M)
+        if marked and (not ans or marked.start()<ans.start()):
+            ans=marked
+        if not ans and self.folder.name=='初等数论':
+            ans=re.search(r'^【整理说明】',raw,re.M)
         if not ans:
             ref=re.search(r'同\s*(P-\d+)\s*第\s*(\d+)\s*题',raw)
             if ref: self.refs.append((qid,ref[1]+'-'+ref[2],chapter,meta,file))
@@ -188,6 +193,24 @@ class Course:
             if chapter.startswith('试题（自编') and number and number[1] in paired:
                 raw+='\n\n**参考答案：** '+paired[number[1]]
             qid=gid[0].upper() if gid else 'q-'+slug(path.stem+'/'+chapter+'/'+title)
+            if self.folder.name=='大学物理' and qid in {f'C-{i}' for i in range(21101,21109)}:
+                if int(qid[2:]) % 2:
+                    from 物理试卷 import add_paper
+                    add_paper(self,title,qid,chapter)
+                continue
+            # 原卷第 1—34 题连续编号，答案内的步骤会重新从 1 编号。
+            exam_ranges={'K-3430':(1,10),'K-3431':(11,20),'K-3432':(21,26),'K-3433':(27,34)}
+            if self.folder.name=='机械设计基础' and qid in exam_ranges:
+                first,last=exam_ranges[qid]
+                numbers='|'.join(map(str,range(first,last+1)))
+                items=list(blocks(raw,re.compile(r'^('+numbers+r')[.．] ',re.M)))
+                if [int(m[1]) for m,_ in items]!=list(range(first,last+1)):
+                    raise ValueError(f'{title} 原卷题号不连续')
+                for m,body in items:
+                    body=re.sub(r'(?=【(?:原)?参考答案】)', '\n',body,count=1)
+                    body=re.sub(r'^(!\[第(?:27题机构演化|28题参考答案|29题参考答案))',r'**参考答案：**\n\n\1',body,flags=re.M)
+                    self.add(qid+'-'+m[1],title+' · 第'+m[1]+'题',body,chapter,qid,path.name)
+                continue
             subs=list(SUB.finditer(raw))
             # Numbered solution steps are not independent questions.
             explicit=[m for m in subs if m[1]]

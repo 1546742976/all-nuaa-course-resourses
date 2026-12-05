@@ -102,6 +102,8 @@ def pdf_index(folder, questions):
         gid = BOOK_ID.match(q["id"])
         if gid:
             by_id[gid[1].upper()].append(q)
+        if q.get("solutionGroup"):
+            by_id[q["solutionGroup"]].append(q)
         by_title[compact(q["title"])].append(q)
     with pymupdf.open(path) as doc:
         rows = [dict(page=i+1, headings=[], idsInText=sorted(set(re.findall(r"\b[PC]-\d+",p.get_text()))))
