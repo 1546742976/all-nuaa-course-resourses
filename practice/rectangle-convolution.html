@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>矩形卷积 · 2-11(a)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f9f8;color:#183e3c;font:15px/1.5 system-ui,sans-serif;padding:12px;border-radius:10px}label,p{display:block;margin:3px 0}input{width:100%;accent-color:#176c61}svg{display:block;width:100%;height:126px}svg text{font:14px system-ui;fill:#284542}output{font-variant-numeric:tabular-nums}
+</style>
+<label for="t">拖动时间　<strong>t = <output id="time"></output></strong>　<span id="stage"></span></label>
+<input id="t" type="range" min="-2" max="3" step=".01" value="-.5">
+<p>实线：固定矩形，高 1　虚线：移动矩形，高 2</p>
+<svg viewBox="0 0 500 116" role="img" aria-label="固定矩形、移动矩形和重叠区间">
+<rect id="overlap" y="53" height="40" fill="#ace0cd"/>
+<path d="M20 93H480" stroke="#758782"/><path d="M175 93V53H325V93" fill="none" stroke="#245e97" stroke-width="3"/>
+<path id="moving" fill="none" stroke="#a85017" stroke-width="3" stroke-dasharray="6 3"/>
+<g id="upperTicks"></g><text x="484" y="97">τ</text></svg>
+<p><strong id="limits"></strong><br><output id="height"></output></p>
+<svg viewBox="0 0 500 118" role="img" aria-label="输出梯形和当前时刻的高度">
+<path d="M30 93H475 M206 93V9" fill="none" stroke="#758782"/><text x="180" y="20">2</text><text x="214" y="12">y(t)</text>
+<path d="M30 93H118L206 21H294L382 93H470" fill="none" stroke="#137560" stroke-width="3"/>
+<line id="bar" stroke="#a85017" stroke-width="3"/><circle id="point" r="5" fill="#a85017"/><g id="lowerTicks"></g><text x="483" y="98">t</text>
+</svg>
+<script>
+const el=id=>document.getElementById(id);
+const upper=x=>250+75*x, lower=t=>206+88*t;
+function ticks(group,start,end,scale){
+  for(let i=start;i<=end;i++){
+    const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+    label.setAttribute('x',scale(i));label.setAttribute('y',112);
+    label.setAttribute('text-anchor','middle');label.textContent=i;el(group).append(label);
+  }
+}
+ticks('upperTicks',-3,3,upper);ticks('lowerTicks',-2,3,lower);
+function draw(){
+  const t=Number(el('t').value),left=Math.max(-1,t-1),right=Math.min(1,t);
+  const width=Math.max(0,right-left),height=2*width,x=lower(t),y=93-36*height;
+  el('time').textContent=t.toFixed(2);
+  el('stage').textContent=t< -1?'尚未相遇':t<0?'开始进入':t<1?'完全进入':t<2?'逐渐离开':'完全离开';
+  el('moving').setAttribute('d','M'+upper(t-1)+' 93V13H'+upper(t)+'V93');
+  el('overlap').setAttribute('x',upper(left));el('overlap').setAttribute('width',75*width);
+  el('limits').textContent=right<left?'无重叠区间':'积分下限 '+left.toFixed(2)+'　上限 '+right.toFixed(2);
+  el('height').textContent='输出高度 y(t) = 2 × 重叠宽度 = 2 × '+width.toFixed(2)+' = '+height.toFixed(2);
+  for(const [key,value] of Object.entries({x1:x,x2:x,y1:93,y2:y}))el('bar').setAttribute(key,value);
+  el('point').setAttribute('cx',x);el('point').setAttribute('cy',y);
+}
+el('t').addEventListener('input',draw);draw();
+</script></html>
