@@ -37,7 +37,7 @@ function aiSettingsBox() {
     input.type=type; input.value=value; input.placeholder=placeholder; input.required=true;
     input.autocomplete="off"; wrap.append(input); form.append(wrap); return input;
   }
-  const endpoint=field("接口地址","url",saved.endpoint || "","https://服务地址/v1");
+  const endpoint=field("接口地址","url",saved.endpoint || "https://api.openai.com/v1","https://服务地址/v1");
   const model=field("模型名","text",saved.model || "","服务商提供的模型名");
   const secret=field("API 密钥","password",aiCredential.endpoint===saved.endpoint ? aiCredential.key : "","仅本次打开网页有效");
   const submit=element("button","保存设置"), status=element("p");
