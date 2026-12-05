@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="530" viewBox="0 0 980 530">
+<title>分段脉冲的匹配滤波与输出自相关</title>
+<rect width="980" height="530" fill="white"/>
+<g font-family="sans-serif" fill="#193f5d">
+<text x="120" y="28" font-size="22">匹配滤波：采样时刻 7 ms</text>
+<text x="10" y="106" font-size="20">s(t)</text>
+<line x1="120" y1="100" x2="890" y2="100" stroke="#aebdc7" stroke-width="1.5"/>
+<line x1="120" y1="96" x2="120" y2="104" stroke="#193f5d"/>
+<text x="115" y="126" font-size="15">0</text>
+<line x1="285" y1="96" x2="285" y2="104" stroke="#193f5d"/>
+<text x="280" y="126" font-size="15">3</text>
+<line x1="395" y1="96" x2="395" y2="104" stroke="#193f5d"/>
+<text x="390" y="126" font-size="15">5</text>
+<line x1="505" y1="96" x2="505" y2="104" stroke="#193f5d"/>
+<text x="500" y="126" font-size="15">7</text>
+<line x1="670" y1="96" x2="670" y2="104" stroke="#193f5d"/>
+<text x="665" y="126" font-size="15">10</text>
+<line x1="890" y1="96" x2="890" y2="104" stroke="#193f5d"/>
+<text x="885" y="126" font-size="15">14</text>
+<text x="900" y="107" font-size="16">ms</text>
+<polyline points="120,100 120,60 175,60 175,60 230,60 230,60 285,60 285,140 340,140 340,140 395,140 395,60 450,60 450,140 505,140 505,100" fill="none" stroke="#176d79" stroke-width="3"/>
+<text x="86" y="65" font-size="16">+1</text><text x="86" y="146" font-size="16">−1</text>
+<text x="10" y="231" font-size="20">h(t)</text>
+<line x1="120" y1="225" x2="890" y2="225" stroke="#aebdc7" stroke-width="1.5"/>
+<line x1="120" y1="221" x2="120" y2="229" stroke="#193f5d"/>
+<text x="115" y="251" font-size="15">0</text>
+<line x1="285" y1="221" x2="285" y2="229" stroke="#193f5d"/>
+<text x="280" y="251" font-size="15">3</text>
+<line x1="395" y1="221" x2="395" y2="229" stroke="#193f5d"/>
+<text x="390" y="251" font-size="15">5</text>
+<line x1="505" y1="221" x2="505" y2="229" stroke="#193f5d"/>
+<text x="500" y="251" font-size="15">7</text>
+<line x1="670" y1="221" x2="670" y2="229" stroke="#193f5d"/>
+<text x="665" y="251" font-size="15">10</text>
+<line x1="890" y1="221" x2="890" y2="229" stroke="#193f5d"/>
+<text x="885" y="251" font-size="15">14</text>
+<text x="900" y="232" font-size="16">ms</text>
+<polyline points="120,225 120,265 175,265 175,185 230,185 230,265 285,265 285,265 340,265 340,185 395,185 395,185 450,185 450,185 505,185 505,225" fill="none" stroke="#176d79" stroke-width="3"/>
+<text x="86" y="190" font-size="16">+1</text><text x="86" y="271" font-size="16">−1</text>
+<text x="10" y="426" font-size="20">y(t)</text>
+<line x1="120" y1="420" x2="890" y2="420" stroke="#aebdc7" stroke-width="1.5"/>
+<line x1="120" y1="416" x2="120" y2="424" stroke="#193f5d"/>
+<text x="115" y="446" font-size="15">0</text>
+<line x1="285" y1="416" x2="285" y2="424" stroke="#193f5d"/>
+<text x="280" y="446" font-size="15">3</text>
+<line x1="395" y1="416" x2="395" y2="424" stroke="#193f5d"/>
+<text x="390" y="446" font-size="15">5</text>
+<line x1="505" y1="416" x2="505" y2="424" stroke="#193f5d"/>
+<text x="500" y="446" font-size="15">7</text>
+<line x1="670" y1="416" x2="670" y2="424" stroke="#193f5d"/>
+<text x="665" y="446" font-size="15">10</text>
+<line x1="890" y1="416" x2="890" y2="424" stroke="#193f5d"/>
+<text x="885" y="446" font-size="15">14</text>
+<text x="900" y="427" font-size="16">ms</text>
+<polyline points="120,420 175,436 230,420 285,436 340,420 395,436 450,420 505,308 560,420 615,436 670,420 725,436 780,420 835,436 890,420" fill="none" stroke="#a7523c" stroke-width="3"/>
+<text x="515" y="308" font-size="18">7 mJ</text>
+<text x="120" y="505" font-size="18">输出在整毫秒处的采样值之间为线段；幅度以 mJ 表示。</text>
+</g></svg>
