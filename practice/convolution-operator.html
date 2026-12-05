@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>矩形卷积、两次求导与系统输出</title>
+<style>
+*{box-sizing:border-box}body{max-width:840px;margin:0 auto;padding:10px 14px;font:15px/1.35 system-ui,sans-serif;color:#153c40;background:#f4f9f8}header{display:flex;align-items:center;gap:12px}input{min-width:60px;flex:1;accent-color:#126c68}label,output{font-variant-numeric:tabular-nums}section{margin-top:6px;border-top:1px solid #cddeda;padding-top:4px}strong{margin-right:.6em}svg{width:100%;height:64px;display:block;overflow:visible}svg text{font:12px system-ui;fill:#42575a}button{cursor:pointer;background:white;border:1px solid #a6bfba;border-radius:4px;padding:2px 8px;color:inherit}nav{margin:4px 0}p{margin:3px 0;font-size:13px}
+</style>
+<header><label for="t">时间 t = <output id="time">0</output></label><input id="t" type="range" min="-2" max="5" step=".01" value="0"></header>
+<nav aria-label="定位跳变点">跳到拐点　<button>−1</button> <button>0</button> <button>1</button> <button>2</button></nav>
+<main></main>
+<script>
+const ns='http://www.w3.org/2000/svg', events=[-1,0,1,2], weights=[2,-2,-2,2];
+const slider=document.querySelector('#t'), root=document.querySelector('main');
+const green='#11716a', orange='#af4a16', gray='#9fb2af';
+function mark(svg,tag,attrs){
+ const n=document.createElementNS(ns,tag);
+ for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+ svg.append(n);return n;
+}
+function line(svg,x1,y1,x2,y2,stroke,width=1){
+ return mark(svg,'line',{x1,y1,x2,y2,stroke,'stroke-width':width});
+}
+function path(svg,points,color,width=2){
+ return mark(svg,'polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:color,'stroke-width':width});
+}
+function output(t,left=false){
+ return events.reduce((sum,a,i)=>sum+((a<t||(!left&&a===t))?weights[i]*Math.exp(a-t):0),0);
+}
+function slope(t,left=false){
+ return events.reduce((sum,a,i)=>sum+((a<t||(!left&&a===t))?weights[i]:0),0);
+}
+const titles=['矩形重叠','梯形 v(t)','一阶导数 Dv','二阶导数 D²v','系统输出 y(t)'];
+const panels=titles.map((title,i)=>{
+ const sec=document.createElement('section'),name=document.createElement('strong'),value=document.createElement('output');
+ name.textContent=title;sec.append(name,value);root.append(sec);
+ const svg=mark(sec,'svg',{role:'img','aria-label':title});
+ return {svg,value};
+});
+const caption=document.createElement('p');caption.textContent='上图横轴为积分变量 τ；下四图竖线共用时间 t。冲激箭头的权重等于系统输出的跳变量。';root.append(caption);
+function draw(){
+ const t=Number(slider.value),l=Math.max(-1,t-1),r=Math.min(1,t),w=Math.max(0,r-l);
+ const k=events.indexOf(t),fmt=v=>Number(v.toFixed(3)).toString();
+ document.querySelector('#time').value=t.toFixed(2);
+ const readings=[
+ (r<l?'无重叠':'积分区间 ['+fmt(l)+', '+fmt(r)+']')+'　宽 '+fmt(w),
+ '2 × '+fmt(w)+' = '+fmt(2*w),
+ k<0?'斜率 '+slope(t):'左斜率 '+slope(t,true)+' → 右斜率 '+slope(t),
+ k<0?'此处为 0':'此处为冲激，权重 '+(weights[k]>0?'+':'')+weights[k],
+ k<0?'y = '+fmt(output(t)):'左极限 '+fmt(output(t,true))+' → 右极限 '+fmt(output(t))
+ ];
+ panels.forEach(({svg,value},i)=>{
+  value.value=readings[i];svg.replaceChildren();
+  const W=Math.max(220,svg.clientWidth),lo=i===0?-3:-2;
+  const X=u=>18+(u-lo)*(W-42)/(5-lo);
+  const Y=u=>i<2?44-u*17:26-u*8;
+  svg.setAttribute('viewBox','0 0 '+W+' 64');
+  line(svg,10,Y(0),W-14,Y(0),gray);
+  for(let j=lo;j<=5;j++){
+   line(svg,X(j),49,X(j),52,gray);
+   mark(svg,'text',{x:X(j),y:63,'text-anchor':'middle'}).textContent=j;
+  }
+  if(i===0){
+   mark(svg,'rect',{x:X(l),y:Y(1),width:X(l+w)-X(l),height:Y(0)-Y(1),fill:'#a7dfc5'});
+   for(const [a,b,h,col] of [[-1,1,1,green],[t-1,t,2,orange]]){
+    const p=path(svg,[[X(a),Y(0)],[X(a),Y(h)],[X(b),Y(h)],[X(b),Y(0)]],col);
+    if(h===2)p.setAttribute('stroke-dasharray','5 3');
+   }
+   return;
+  }
+  line(svg,X(t),3,X(t),48,orange).setAttribute('stroke-dasharray','3 2');
+  const curve=pts=>path(svg,pts.map(([x,y])=>[X(x),Y(y)]),green);
+  const dot=(x,y,open=false)=>mark(svg,'circle',{cx:X(x),cy:Y(y),r:3.3,stroke:orange,fill:open?'white':orange});
+  if(i===1){curve([[-2,0],[-1,0],[0,2],[1,2],[2,0],[5,0]]);dot(t,2*w);}
+  if(i===2){
+   const edges=[-2,...events,5];
+   edges.slice(0,-1).forEach((a,j)=>curve([[a,slope(a)],[edges[j+1],slope(a)]]));
+   if(k>=0)dot(t,slope(t,true),true);dot(t,slope(t));
+  }
+  if(i===3){
+   events.forEach((a,j)=>{
+    const x=X(a),y=Y(weights[j]),s=Math.sign(weights[j]),col=j===k?orange:green;
+    line(svg,x,Y(0),x,y,col,2);
+    path(svg,[[x-4,y+6*s],[x,y],[x+4,y+6*s]],col);
+   });
+   if(k<0)dot(t,0);
+  }
+  if(i===4){
+   curve([[-2,0],[-1,0]]);
+   events.forEach((a,j)=>{
+    const b=events[j+1]??5, start=output(a);
+    curve(Array.from({length:41},(_,n)=>{const x=a+(b-a)*n/40;return [x,start*Math.exp(a-x)];}));
+   });
+   if(k>=0)dot(t,output(t,true),true);dot(t,output(t));
+  }
+ });
+}
+slider.addEventListener('input',draw);
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{slider.value=events[i];draw();});
+window.addEventListener('resize',draw);draw();
+</script></html>

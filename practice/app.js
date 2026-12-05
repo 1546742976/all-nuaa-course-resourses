@@ -106,11 +106,16 @@ function drawQuestion(card, q) {
   const source = element("p", `${q.id} · ${q.kind} · ${q.source}${page}`);
   source.className = "source";
   card.append(element("h2", q.title), source, formatted(q.stem));
-  if (courseId === "course-k-45000" && q.id === "P-45259-1") {
+  const diagram = courseId === "course-k-45000" && {
+    "P-45259-1": ["rectangle-convolution.html", "习题 2-11(a) 矩形卷积交互图", 440],
+    "P-45277-1": ["convolution-operator.html", "矩形卷积、两次求导与系统输出", 620]
+  }[q.id];
+  if (diagram) {
     const graph = element("iframe");
-    graph.src = "rectangle-convolution.html";
-    graph.title = "习题 2-11(a) 矩形卷积交互图";
-    graph.style.cssText = "display:block;width:100%;height:440px;border:0";
+    const [src, title, height] = diagram;
+    graph.src = src;
+    graph.title = title;
+    graph.style.cssText = "display:block;width:100%;border:0;height:" + height + "px";
     card.append(graph);
   }
   const choice = q.type === "single_choice" || q.type === "multi_choice";
