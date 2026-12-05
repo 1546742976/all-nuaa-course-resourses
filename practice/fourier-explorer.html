@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>傅里叶变换交互图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:10px 12px;background:#f4f9f8;color:#173e40;font:15px/1.35 system-ui,sans-serif}main{max-width:850px;margin:auto}header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}label{font-weight:600}input{flex:1;min-width:90px;accent-color:#126c68}button{background:white;border:1px solid #86aaa5;border-radius:4px;padding:5px 9px;color:inherit;cursor:pointer}output,p{font-variant-numeric:tabular-nums}p{margin:5px 0}section{border-top:1px solid #cddeda;padding-top:4px;margin-top:5px}svg{display:block;width:100%;height:104px}svg text{fill:#355552;font:12px system-ui}
+</style>
+<main><header><label for="param"></label><output id="value" for="param"></output><input id="param" type="range"><button type="button"></button></header>
+<p id="state"></p><div id="plots"></div></main>
+<script>
+const pulses=new URLSearchParams(location.search).get('mode')==='pulses';
+const slider=document.querySelector('input'),button=document.querySelector('button'),plots=document.querySelector('#plots');
+const pi=Math.PI,green='#116a63',orange='#a34b15',blue='#315f9f';
+document.querySelector('label').textContent=pulses?'整体平移 t₀':'载波角频率 ωc';
+Object.assign(slider,{min:pulses?-3:0,max:pulses?3:4,step:.01,value:pulses?0:1});
+button.textContent=pulses?'交换高度':'回到原题 π';
+let swapped=false;
+function spectrum(w){
+ if(Math.abs(w)<1e-4)return 5-19*w*w/12;
+ return 2*Math.sin(w)/w+4*Math.sin(1.5*w)*Math.sin(.5*w)/(w*w);
+}
+function triangle(x){return Math.max(0,1-Math.abs(x));}
+function svgNode(svg,tag,attrs){
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+ svg.append(node);return node;
+}
+const titles=pulses?['时域波形 x(t)','幅度谱 |X(ω)|','自相关 Rₓ(τ)']:['原频谱 X(ω)','移频分量：实线 ½X(ω−ωc)，虚线 ½X(ω+ωc)','调制后 Y(ω)：两条移频曲线逐点相加'];
+const panels=titles.map(title=>{
+ const sec=document.createElement('section'),name=document.createElement('strong');name.textContent=title;sec.append(name);plots.append(sec);
+ return svgNode(sec,'svg',{role:'img','aria-label':title});
+});
+function chart(svg,domain,range,ticks,yticks,unit,series){
+ svg.replaceChildren();const width=svg.clientWidth,left=28,right=width-31,top=7,bottom=81;
+ svg.setAttribute('viewBox','0 0 '+width+' 104');
+ const X=x=>left+(right-left)*(x-domain[0])/(domain[1]-domain[0]);
+ const Y=y=>bottom-(bottom-top)*(y-range[0])/(range[1]-range[0]);
+ function line(x1,y1,x2,y2,color){svgNode(svg,'line',{x1,y1,x2,y2,stroke:color});}
+ function label(x,y,str,anchor){svgNode(svg,'text',{x,y,'text-anchor':anchor}).textContent=str;}
+ for(const y of yticks){line(left,Y(y),right,Y(y),y===0?'#839c98':'#dce7e4');label(left-5,Y(y)+4,y,'end');}
+ line(X(0),top,X(0),bottom,'#a5b8b4');
+ for(const [x,text] of ticks){label(X(x),98,text,'middle');}
+ label(width-2,98,unit,'end');
+ for(const {points,fn,color=green,dash} of series){
+  const data=points??Array.from({length:901},(_,i)=>{const x=domain[0]+(domain[1]-domain[0])*i/900;return [x,fn(x)];});
+  const curve=svgNode(svg,'polyline',{points:data.map(([x,y])=>X(x).toFixed(2)+','+Y(y).toFixed(2)).join(' '),fill:'none',stroke:color,'stroke-width':2});
+  if(dash)curve.setAttribute('stroke-dasharray','5 4');
+ }
+}
+const frequencyTicks=[-6,-3,0,3,6].map(n=>[n*pi,n===0?'0':n+'π']);
+const numTicks=ns=>ns.map(n=>[n,String(n)]);
+function draw(){
+ const v=Number(slider.value),f=v*pi;
+ const value=document.querySelector('#value'),state=document.querySelector('#state');
+ if(!pulses){
+  value.value=v.toFixed(2)+'π rad/s';state.textContent='y(t) = x(t) cos(ωc t)　｜　Y(0) = X(ωc) = '+spectrum(f).toFixed(3);
+  const freq=(i,series)=>chart(panels[i],[-6*pi,6*pi],[-2,5.4],frequencyTicks,[-2,0,2,5],'ω',series);
+  freq(0,[{fn:spectrum}]);freq(1,[{fn:w=>spectrum(w-f)/2,color:blue},{fn:w=>spectrum(w+f)/2,color:orange,dash:true}]);
+  freq(2,[{fn:w=>(spectrum(w-f)+spectrum(w+f))/2}]);return;
+ }
+ const a=swapped?1:2,b=swapped?2:1;
+ value.value=v.toFixed(2)+' s';state.textContent='左矩形高 '+a+'，右矩形高 '+b+'　｜　|X(0)| = '+(a+b)+'，Rₓ(0) = '+(a*a+b*b);
+ chart(panels[0],[-4,8],[-.15,2.35],numTicks([-4,-2,0,2,4,6,8]),[0,1,2],'t',[{points:[[-4,0],[v,0],[v,a],[v+1,a],[v+1,0],[v+3,0],[v+3,b],[v+4,b],[v+4,0],[8,0]]}]);
+ chart(panels[1],[-6*pi,6*pi],[-.15,3.3],frequencyTicks,[0,1,2,3],'ω',[{fn:w=>Math.abs(w===0?1:2*Math.sin(w/2)/w)*Math.sqrt(a*a+b*b+2*a*b*Math.cos(3*w))}]);
+ chart(panels[2],[-5,5],[-.25,5.5],numTicks([-4,-3,0,3,4]),[0,2,5],'τ',[{fn:x=>(a*a+b*b)*triangle(x)+a*b*(triangle(x-3)+triangle(x+3))}]);
+}
+slider.addEventListener('input',draw);button.onclick=()=>{if(pulses)swapped=!swapped;else slider.value=1;draw();};window.addEventListener('resize',draw);draw();
+</script></html>
