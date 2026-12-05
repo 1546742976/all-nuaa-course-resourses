@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="350" viewBox="0 0 1050 350">
+  <title>缓慢冷却时典型碳钢组织的示意比较</title>
+  <rect width="1050" height="350" fill="white"/>
+  <g font-family="sans-serif" fill="#173f5d">
+    <text x="45" y="40" font-size="25">缓慢冷却的近似平衡组织（碳质量分数）</text>
+    <rect x="35" y="75" width="315" height="195" rx="12" fill="#e3f3ef" stroke="#1b5366" stroke-width="2"/>
+    <rect x="365" y="75" width="315" height="195" rx="12" fill="#eaf1f9" stroke="#1b5366" stroke-width="2"/>
+    <rect x="695" y="75" width="315" height="195" rx="12" fill="#faede5" stroke="#1b5366" stroke-width="2"/>
+    <text x="62" y="118" font-size="25">亚共析钢</text><text x="392" y="118" font-size="25">共析钢</text><text x="722" y="118" font-size="25">过共析钢</text>
+    <text x="62" y="158" font-size="18">约 0.0218% &lt; C &lt; 0.77%</text><text x="392" y="158" font-size="21">C ≈ 0.77%</text><text x="722" y="158" font-size="18">约 0.77% &lt; C &lt; 2.11%</text>
+    <text x="62" y="207" font-size="21">先共析铁素体</text><text x="62" y="240" font-size="21">+ 珠光体</text>
+    <text x="392" y="207" font-size="21">珠光体为主</text>
+    <text x="722" y="207" font-size="21">先共析渗碳体</text><text x="722" y="240" font-size="21">+ 珠光体</text>
+    <text x="45" y="315" font-size="19">按 Fe–Fe₃C 亚稳定相图近似描述；实际组织还取决于冷却过程。</text>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="350" viewBox="0 0 1000 350">
+  <title>二元两相区杠杆定律读数示意</title>
+  <rect width="1000" height="350" fill="white"/>
+  <g font-family="sans-serif" fill="#173f5d">
+    <text x="75" y="42" font-size="25">同一温度下的两相平衡等温线</text>
+    <line x1="140" y1="145" x2="860" y2="145" stroke="#173f5d" stroke-width="5"/>
+    <line x1="140" y1="127" x2="140" y2="165" stroke="#173f5d" stroke-width="4"/>
+    <line x1="410" y1="127" x2="410" y2="165" stroke="#ad533d" stroke-width="4"/>
+    <line x1="860" y1="127" x2="860" y2="165" stroke="#173f5d" stroke-width="4"/>
+    <text x="82" y="112" font-size="22">Cα = 10%</text><text x="340" y="112" font-size="22" fill="#ad533d">C₀ = 25%</text><text x="805" y="112" font-size="22">Cβ = 50%</text>
+    <text x="215" y="188" font-size="21">15 个百分点</text><text x="570" y="188" font-size="21">25 个百分点</text>
+    <text x="75" y="255" font-size="23">α 相质量分数 = 对侧长度 / 总长度 = 25 / 40 = 0.625</text>
+    <text x="75" y="300" font-size="23">β 相质量分数 = 对侧长度 / 总长度 = 15 / 40 = 0.375</text>
+  </g>
+</svg>
