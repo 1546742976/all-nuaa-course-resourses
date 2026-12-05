@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>概率分布交互图</title>
+<style>
+body{margin:0;padding:12px;background:#f4f9f8;color:#183e3c;font:15px/1.4 system-ui,sans-serif}
+main{max-width:840px;margin:auto}label{display:block;margin:6px 0}input{width:100%;accent-color:#126c68}canvas{display:block;width:100%;height:220px}output{font-variant-numeric:tabular-nums}
+</style>
+<main><label>分布 <select id="distribution"></select></label><div id="parameters"></div>
+<p id="moments"></p><canvas role="img" aria-label="当前参数下的分布曲线"></canvas><small>坐标随参数调整。连续曲线显示有限区间，端点发散时从端点内侧取样。</small></main>
+<script>
+const choose=(n,k)=>{
+ if(k<0||k>n)return 0;
+ let result=1;
+ for(let i=1;i<=k;i++)result*= (n-i+1)/i;
+ return result;
+};
+function gamma(x){
+ // Shape and half-degree parameters are integers or half-integers.
+ let result=1;
+ while(x>1){x--;result*=x;}
+ return x===.5?result*Math.sqrt(Math.PI):result;
+}
+const p=['成功率 p',.01,.99,.01], count=['次数 n',1,40,1], rate=['速率 λ',.1,10,.1];
+const shape=['形状',1,20,1], degree=['自由度',1,30,1];
+const models=[
+ ['伯努利',[p],[.9],true,([p])=>[0,1,p,p*(1-p),k=>k?p:1-p]],
+ ['二项',[count,p],[5,.2],true,([n,p])=>[0,n,n*p,n*p*(1-p),k=>choose(n,k)*p**k*(1-p)**(n-k)]],
+ ['几何',[p],[.25],true,([p])=>[1,Math.ceil(5/p),1/p,(1-p)/p**2,k=>p*(1-p)**(k-1)]],
+ ['负二项',[['目标成功次数 r',1,20,1],p],[3,.5],true,([r,p])=>[r,Math.ceil((r+5*Math.sqrt(r))/p),r/p,r*(1-p)/p**2,k=>choose(k-1,r-1)*p**r*(1-p)**(k-r)]],
+ ['超几何',[['总件数 N',2,60,1],['目标件数 M',0,60,1],['抽取件数 n',1,60,1]],[10,4,3],true,([N,M,n])=>{
+   const p=M/N;
+   return [Math.max(0,n+M-N),Math.min(M,n),n*p,n*p*(1-p)*(N-n)/(N-1),k=>choose(M,k)*choose(N-M,n-k)/choose(N,n)];
+ }],
+ ['泊松',[['区间平均次数 λ',.1,30,.1]],[3],true,([m])=>[0,Math.ceil(m+6*Math.sqrt(m)),m,m,k=>Math.exp(-m)*m**k/gamma(k+1)]],
+ ['离散均匀',[['编号上限 m',1,50,1]],[8],true,([m])=>[1,m,(m+1)/2,(m*m-1)/12,()=>1/m]],
+ ['连续均匀',[['下界 a',-20,20,.5],['区间宽度 b−a',.5,30,.5]],[0,12],false,([a,w])=>[a-w*.15,a+w*1.15,a+w/2,w*w/12,x=>x>=a&&x<=a+w?1/w:0]],
+ ['指数',[rate],[.2],false,([r])=>[0,6/r,1/r,1/r**2,x=>r*Math.exp(-r*x)]],
+ ['正态',[['均值 μ',-150,150,1],['标准差 σ',.1,30,.1]],[100,2],false,([m,s])=>[m-4*s,m+4*s,m,s*s,x=>Math.exp(-(((x-m)/s)**2)/2)/(s*Math.sqrt(2*Math.PI))]],
+ ['伽马',[[...shape],rate],[3,2],false,([a,r])=>[0,(a+6*Math.sqrt(a))/r,a/r,a/r**2,x=>r**a*x**(a-1)*Math.exp(-r*x)/gamma(a)]],
+ ['贝塔',[['形状 α',1,20,1],['形状 β',1,20,1]],[2,3],false,([a,b])=>[0,1,a/(a+b),a*b/((a+b)**2*(a+b+1)),x=>x**(a-1)*(1-x)**(b-1)*gamma(a+b)/(gamma(a)*gamma(b))]],
+ ['卡方',[degree],[10],false,([d])=>[0,d+6*Math.sqrt(2*d),d,2*d,x=>x**(d/2-1)*Math.exp(-x/2)/(2**(d/2)*gamma(d/2))]],
+ ['学生 t',[degree],[8],false,([d])=>[-8,8,d>1?0:null,d>2?d/(d-2):d>1?Infinity:null,x=>gamma((d+1)/2)/(Math.sqrt(d*Math.PI)*gamma(d/2))*(1+x*x/d)**(-(d+1)/2)]],
+ ['F',[['分子自由度',1,30,1],['分母自由度',1,30,1]],[6,10],false,([d,e])=>{
+   const a=d/2,b=e/2,r=d/e,m=e>2?e/(e-2):Infinity;
+   return [0,8,m,e>4?2*m*m*(d+e-2)/(d*(e-4)):e>2?Infinity:null,x=>r**a*x**(a-1)*gamma(a+b)/(gamma(a)*gamma(b)*(1+r*x)**(a+b))];
+ }]
+];
+const select=document.querySelector('select'), parameters=document.querySelector('#parameters');
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+for(const [name] of models)select.add(new Option(name));
+const match=new URLSearchParams(location.search).get('question')?.match(/^P-(\d+)-1$/);
+select.selectedIndex=match&&+match[1]>=44084&&+match[1]<=44098?+match[1]-44084:0;
+const format=n=>n===null?'无定义':n===Infinity?'∞':Number(n.toPrecision(4)).toString();
+function setup(){
+ const [,specs,defaults]=models[select.selectedIndex];
+ parameters.replaceChildren();
+ specs.forEach(([name,min,max,step],i)=>{
+  const label=document.createElement('label'),value=document.createElement('output'),input=document.createElement('input');
+  Object.assign(input,{type:'range',min,max,step,value:defaults[i]});
+  label.append(name+' ',value,input);parameters.append(label);
+  input.addEventListener('input',draw);
+ });
+ draw();
+}
+function draw(){
+ const [name,,,discrete,model]=models[select.selectedIndex];
+ const inputs=[...parameters.querySelectorAll('input')];
+ if(name==='超几何')for(const input of inputs.slice(1))input.max=inputs[0].value;
+ const args=inputs.map(input=>{
+  input.previousElementSibling.value=input.value;
+  return Number(input.value);
+ });
+ const [lo,hi,mean,variance,probability]=model(args);
+ document.querySelector('#moments').textContent='期望 '+format(mean)+'　　方差 '+format(variance);
+ const samples=Array.from({length:discrete?hi-lo+1:480},(_,i)=>{
+  const x=discrete?lo+i:lo+(hi-lo)*(i+.5)/480;
+  return [x,probability(x)];
+ });
+ const width=canvas.clientWidth,height=220,dpr=devicePixelRatio;
+ canvas.width=width*dpr;canvas.height=height*dpr;ctx.scale(dpr,dpr);
+ const left=54,right=width-22,bottom=185,top=24;
+ const low=discrete?lo-.5:lo,high=discrete?hi+.5:hi;
+ const x=v=>left+(right-left)*(v-low)/(high-low);
+ const peak=Math.max(...samples.map(([,y])=>y)),y=v=>bottom-(bottom-top)*v/peak;
+ ctx.font='12px system-ui';ctx.fillStyle='#183e3c';
+ ctx.fillText(discrete?'P(X=k)':'密度 f(x)',5,14);
+ for(let i=0;i<=4;i++){
+  const value=peak*i/4,py=y(value);
+  ctx.strokeStyle='#c6d7d3';ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(right,py);ctx.stroke();
+  ctx.fillText(format(value),2,py+4);
+  const tick=lo+(hi-lo)*i/4;
+  if(!discrete)ctx.fillText(format(tick),x(tick)-8,205);
+ }
+ if(discrete){
+  const ticks=new Set(Array.from({length:5},(_,i)=>Math.round(lo+(hi-lo)*i/4)));
+  for(const tick of ticks)ctx.fillText(format(tick),x(tick)-8,205);
+ }
+ ctx.strokeStyle=ctx.fillStyle='#126c68';ctx.lineWidth=2;
+ ctx.beginPath();
+ samples.forEach(([v,f],i)=>{
+  if(discrete){ctx.moveTo(x(v),bottom);ctx.lineTo(x(v),y(f));ctx.fillRect(x(v)-1.5,y(f)-1.5,3,3);}
+  else if(i===0)ctx.moveTo(x(v),y(f));else ctx.lineTo(x(v),y(f));
+ });
+ ctx.stroke();
+}
+select.addEventListener('change',setup);window.addEventListener('resize',draw);setup();
+</script></html>
+
