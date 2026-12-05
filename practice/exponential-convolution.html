@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指数与阶跃卷积</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;background:#f4f9f8;color:#173e40;font:15px/1.4 system-ui,sans-serif}main{max-width:840px;margin:auto}header,label{display:flex;align-items:center;gap:8px}header{flex-wrap:wrap;justify-content:space-between}label:first-child{flex:1;min-width:160px}input{min-width:60px;width:100%;accent-color:#166b61}select{font:inherit}svg{display:block;width:100%;height:140px}svg text{font:12px system-ui;fill:#355552}p{margin:6px 0}section{border-top:1px solid #bccfc8;margin-top:8px;padding-top:5px}output{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<main><header><label>时间 t <output id="time" for="t"></output><input id="t" type="range" min="-2" max="5" step=".01" value="1"></label>
+<label>输入 <select id="rate"><option value="1">讲解：e⁻ᵗ u(t)</option><option value="2">原题：e⁻²ᵗ u(t)</option></select></label></header>
+<section><strong>被积函数 f(τ)u(t−τ)</strong><p id="limits"></p><svg id="upper" role="img" aria-label="积分变量 τ 轴上的指数曲线与积分阴影"></svg></section>
+<section><strong>卷积输出 y(t)</strong><p id="result"></p><svg id="lower" role="img" aria-label="阴影面积对应的输出曲线高度"></svg></section></main>
+<script>
+const el=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
+const green='#146e63',orange='#ac4d20',gray='#92aaa3';
+function node(svg,name,attrs){
+ const n=document.createElementNS(ns,name);
+ for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+ svg.append(n);return n;
+}
+function line(svg,x1,y1,x2,y2,color,dash){
+ return node(svg,'line',{x1,y1,x2,y2,stroke:color,'stroke-dasharray':dash||'none'});
+}
+function label(svg,x,y,text,anchor='middle'){
+ node(svg,'text',{x,y,'text-anchor':anchor}).textContent=text;
+}
+function axes(svg,unit){
+ svg.replaceChildren();const width=svg.clientWidth;
+ svg.setAttribute('viewBox','0 0 '+width+' 140');
+ const X=x=>26+(width-55)*(x+2)/7,Y=y=>111-86*y;
+ for(const v of [.5,1]){
+  line(svg,X(-2),Y(v),X(5),Y(v),'#d4e1dd');label(svg,X(-2)-4,Y(v)+4,v,'end');
+ }
+ line(svg,X(-2),Y(0),X(5),Y(0),gray);line(svg,X(0),18,X(0),Y(0),gray);
+ for(let i=-2;i<=5;i++)label(svg,X(i),131,i);
+ label(svg,width-5,131,unit,'end');return {X,Y};
+}
+function samples(start,end,fn){
+ return Array.from({length:181},(_,i)=>{const x=start+(end-start)*i/180;return [x,fn(x)];});
+}
+function path(svg,{X,Y},points,color,fill='none',dash='none'){
+ node(svg,'polyline',{points:points.map(([x,y])=>X(x)+','+Y(y)).join(' '),stroke:color,fill,'stroke-width':2,'stroke-dasharray':dash});
+}
+function draw(){
+ const t=Number(el('t').value),a=Number(el('rate').value),f=x=>Math.exp(-a*x),y=x=>x<=0?0:-Math.expm1(-a*x)/a;
+ const up=el('upper'),down=el('lower'),u=axes(up,'τ'),d=axes(down,'t');
+ const ts=t.toFixed(2),area=y(t).toFixed(3);
+ el('time').value=ts;
+ el('limits').textContent=t<0?'τ ≥ 0 与 τ ≤ t 没有交集，面积为 0。':'积分下限 0，上限 '+ts+'　｜　阴影面积 '+area;
+ path(up,u,samples(0,5,f),gray,'none','4 4');
+ if(t>0)path(up,u,[[0,0],...samples(0,t,f),[t,0]],'none','#a8deca');
+ path(up,u,[[-2,0],[0,0]],green);
+ if(t>0)path(up,u,[[0,0],...samples(0,t,f),[t,0],[5,0]],green);
+ else path(up,u,[[0,0],[5,0]],green);
+ line(up,u.X(t),18,u.X(t),111,orange,'3 3');
+ const tagX=Math.max(30,Math.min(up.clientWidth-35,u.X(t)));
+ label(up,tagX,14,'t = '+ts);
+ el('result').textContent=t<0?'y(t) = 0':(a===1?'y(t) = 1 − exp(−t)':'y(t) = [1 − exp(−2t)] / 2')+' = '+area;
+ path(down,d,[[-2,0],...samples(0,5,y)],green);
+ line(down,d.X(t),d.Y(0),d.X(t),d.Y(y(t)),orange,'3 3');
+ node(down,'circle',{cx:d.X(t),cy:d.Y(y(t)),r:4.5,fill:orange});
+}
+el('t').addEventListener('input',draw);el('rate').addEventListener('change',draw);window.addEventListener('resize',draw);draw();
+</script></html>

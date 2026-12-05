@@ -108,6 +108,7 @@ function drawQuestion(card, q) {
   card.append(element("h2", q.title), source, formatted(q.stem));
   const diagram = courseId === "course-k-45000" && {
     "P-45259-1": ["rectangle-convolution.html", "习题 2-11(a) 矩形卷积交互图", 440],
+    "P-45270-1": ["exponential-convolution.html", "指数与阶跃卷积：积分面积与输出", 565],
     "P-45275-1": ["fourier-explorer.html?mode=carrier", "载波调制与频谱搬移", 575],
     "P-45276-1": ["fourier-explorer.html?mode=pulses", "双矩形频谱与复平面相量相加", 1280],
     "P-45277-1": ["convolution-operator.html", "矩形卷积、两次求导与系统输出", 620]
