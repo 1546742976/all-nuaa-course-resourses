@@ -23,7 +23,7 @@ def add_supplements(course):
     course.files.append(path.name)
     text = path.read_text("utf-8-sig")
     legacy = ""
-    if course.folder.name == "机械设计基础":
+    if course.folder.name in {"机械设计基础", "计算机网络"}:
         marker = re.search(r"^## 现有网页练习[ \t]*$", text, re.M)
         if marker:
             legacy, text = text[marker.end():], text[:marker.start()]
