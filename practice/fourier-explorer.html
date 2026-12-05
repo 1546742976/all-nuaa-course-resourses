@@ -19,16 +19,48 @@ function spectrum(w){
  return 2*Math.sin(w)/w+4*Math.sin(1.5*w)*Math.sin(.5*w)/(w*w);
 }
 function triangle(x){return Math.max(0,1-Math.abs(x));}
+// X = sinc(ω/2) exp(−jω(t₀+1/2)) (A+B exp(−3jω)).
+function pulseSpectrum(w,a,b,shift){
+ const envelope=w===0?1:2*Math.sin(w/2)/w;
+ const re=a+b*Math.cos(3*w),im=-b*Math.sin(3*w);
+ const magnitude=Math.abs(envelope)*Math.hypot(re,im);
+ if(w!==0 && Math.abs(Math.sin(w/2))<1e-12)return {magnitude:0,phase:null};
+ const angle=Math.atan2(im,re)-w*(shift+.5)+(envelope<0?pi:0);
+ return {magnitude,phase:Math.atan2(Math.sin(angle),Math.cos(angle))};
+}
+function phaseSegments(a,b,shift,color,dash){
+ const segments=[];let points=[];
+ for(let i=-450;i<=450;i++){
+  const w=i*pi/75,phase=pulseSpectrum(w,a,b,shift).phase;
+  if(phase===null || (points.length && Math.abs(phase-points[points.length-1][1])>pi)){
+   if(points.length)segments.push({points,color,dash});
+   points=[];
+  }
+  if(phase!==null)points.push([w,phase]);
+ }
+ if(points.length)segments.push({points,color,dash});
+ return segments;
+}
 function svgNode(svg,tag,attrs){
  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
  svg.append(node);return node;
 }
-const titles=pulses?['时域波形 x(t)','幅度谱 |X(ω)|','自相关 Rₓ(τ)']:['原频谱 X(ω)','移频分量：实线 ½X(ω−ωc)，虚线 ½X(ω+ωc)','调制后 Y(ω)：两条移频曲线逐点相加'];
+const titles=pulses?['时域波形 x(t)','幅度谱 |X(ω)|','相位谱 ∠X(ω) · 主值（弧度）','自相关 Rₓ(τ)']:['原频谱 X(ω)','移频分量：实线 ½X(ω−ωc)，虚线 ½X(ω+ωc)','调制后 Y(ω)：两条移频曲线逐点相加'];
 const panels=titles.map(title=>{
  const sec=document.createElement('section'),name=document.createElement('strong');name.textContent=title;sec.append(name);plots.append(sec);
  return svgNode(sec,'svg',{role:'img','aria-label':title});
 });
+let probe;
+if(pulses){
+ const legend=document.createElement('p');
+ legend.textContent='幅相两图：绿实线为当前，橙虚线为原始（左高 2、右高 1、平移 0）。';
+ panels[1].parentElement.prepend(legend);
+ probe=document.createElement('p');panels[2].after(probe);
+ const hint=document.createElement('p');
+ hint.textContent='平移只给相位加上 −ωt₀。交换 A、B 保持 A²+B²+2AB cos(3ω) 不变，但改变复数的方向。幅度为零处相位无定义；跨越 ±π 时断线。';
+ probe.after(hint);
+}
 function chart(svg,domain,range,ticks,yticks,unit,series){
  svg.replaceChildren();const width=svg.clientWidth,left=28,right=width-31,top=7,bottom=81;
  svg.setAttribute('viewBox','0 0 '+width+' 104');
@@ -36,7 +68,7 @@ function chart(svg,domain,range,ticks,yticks,unit,series){
  const Y=y=>bottom-(bottom-top)*(y-range[0])/(range[1]-range[0]);
  function line(x1,y1,x2,y2,color){svgNode(svg,'line',{x1,y1,x2,y2,stroke:color});}
  function label(x,y,str,anchor){svgNode(svg,'text',{x,y,'text-anchor':anchor}).textContent=str;}
- for(const y of yticks){line(left,Y(y),right,Y(y),y===0?'#839c98':'#dce7e4');label(left-5,Y(y)+4,y,'end');}
+ for(const y of yticks){line(left,Y(y),right,Y(y),y===0?'#839c98':'#dce7e4');label(left-5,Y(y)+4,y===pi?"π":y===-pi?"−π":y,'end');}
  line(X(0),top,X(0),bottom,'#a5b8b4');
  for(const [x,text] of ticks){label(X(x),98,text,'middle');}
  label(width-2,98,unit,'end');
@@ -60,8 +92,15 @@ function draw(){
  const a=swapped?1:2,b=swapped?2:1;
  value.value=v.toFixed(2)+' s';state.textContent='左矩形高 '+a+'，右矩形高 '+b+'　｜　|X(0)| = '+(a+b)+'，Rₓ(0) = '+(a*a+b*b);
  chart(panels[0],[-4,8],[-.15,2.35],numTicks([-4,-2,0,2,4,6,8]),[0,1,2],'t',[{points:[[-4,0],[v,0],[v,a],[v+1,a],[v+1,0],[v+3,0],[v+3,b],[v+4,b],[v+4,0],[8,0]]}]);
- chart(panels[1],[-6*pi,6*pi],[-.15,3.3],frequencyTicks,[0,1,2,3],'ω',[{fn:w=>Math.abs(w===0?1:2*Math.sin(w/2)/w)*Math.sqrt(a*a+b*b+2*a*b*Math.cos(3*w))}]);
- chart(panels[2],[-5,5],[-.25,5.5],numTicks([-4,-3,0,3,4]),[0,2,5],'τ',[{fn:x=>(a*a+b*b)*triangle(x)+a*b*(triangle(x-3)+triangle(x+3))}]);
+ chart(panels[1],[-6*pi,6*pi],[-.15,3.3],frequencyTicks,[0,1,2,3],'ω',[
+  {fn:w=>pulseSpectrum(w,a,b,v).magnitude},{fn:w=>pulseSpectrum(w,2,1,0).magnitude,color:orange,dash:true}
+ ]);
+ chart(panels[2],[-6*pi,6*pi],[-pi,pi],frequencyTicks,[-pi,0,pi],'ω',[
+  ...phaseSegments(a,b,v,green,false),...phaseSegments(2,1,0,orange,true)
+ ]);
+ const current=pulseSpectrum(pi/2,a,b,v),original=pulseSpectrum(pi/2,2,1,0);
+ probe.textContent='ω = π/2　原始 → 当前：幅度 '+original.magnitude.toFixed(3)+' → '+current.magnitude.toFixed(3)+'；相位 '+original.phase.toFixed(3)+' → '+current.phase.toFixed(3)+' rad';
+ chart(panels[3],[-5,5],[-.25,5.5],numTicks([-4,-3,0,3,4]),[0,2,5],'τ',[{fn:x=>(a*a+b*b)*triangle(x)+a*b*(triangle(x-3)+triangle(x+3))}]);
 }
 slider.addEventListener('input',draw);button.onclick=()=>{if(pulses)swapped=!swapped;else slider.value=1;draw();};window.addEventListener('resize',draw);draw();
 </script></html>
