@@ -46716,5 +46716,536 @@
     "published": 88,
     "pending": [],
     "references": []
+  },
+  {
+    "course": "博弈论",
+    "files": [
+      "题目与解答.md"
+    ],
+    "pdf": {
+      "pages": [
+        {
+          "page": 1,
+          "headings": [],
+          "idsInText": []
+        },
+        {
+          "page": 2,
+          "headings": [],
+          "idsInText": []
+        },
+        {
+          "page": 3,
+          "headings": [
+            {
+              "title": "K-112000　占优策略与纳什均衡",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112000｜占优策略与纳什均衡分析",
+              "level": 2,
+              "questions": [
+                "P-112000-1",
+                "P-112000-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112000"
+          ]
+        },
+        {
+          "page": 4,
+          "headings": [
+            {
+              "title": "K-112001　混合策略均衡",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112001｜混合策略均衡分析",
+              "level": 2,
+              "questions": [
+                "P-112001-1",
+                "P-112001-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-112002　完全信息古诺竞争",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112002｜完全信息古诺竞争分析",
+              "level": 2,
+              "questions": [
+                "P-112002-1",
+                "P-112002-2",
+                "P-112002-3"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112001",
+            "P-112002"
+          ]
+        },
+        {
+          "page": 5,
+          "headings": [
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 3 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-112003　空间价格竞争",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112003｜空间价格竞争分析",
+              "level": 2,
+              "questions": [
+                "P-112003-1",
+                "P-112003-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112003"
+          ]
+        },
+        {
+          "page": 6,
+          "headings": [
+            {
+              "title": "K-112004　子博弈与逆向归纳",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112004｜子博弈与逆向归纳分析",
+              "level": 2,
+              "questions": [
+                "P-112004-1",
+                "P-112004-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-112005　重复博弈",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112005｜重复博弈分析",
+              "level": 2,
+              "questions": [
+                "P-112005-1",
+                "P-112005-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112004",
+            "P-112005"
+          ]
+        },
+        {
+          "page": 7,
+          "headings": [
+            {
+              "title": "K-112006　轮流出价议价",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112006｜轮流出价议价分析",
+              "level": 2,
+              "questions": [
+                "P-112006-1",
+                "P-112006-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-112007　贝叶斯纳什均衡",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112007｜贝叶斯纳什均衡分析",
+              "level": 2,
+              "questions": [
+                "P-112007-1",
+                "P-112007-2",
+                "P-112007-3"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112006",
+            "P-112007"
+          ]
+        },
+        {
+          "page": 8,
+          "headings": [
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 3 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-112008　贝叶斯更新",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112008｜贝叶斯更新分析",
+              "level": 2,
+              "questions": [
+                "P-112008-1",
+                "P-112008-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112008"
+          ]
+        },
+        {
+          "page": 9,
+          "headings": [
+            {
+              "title": "K-112009　机制设计约束",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112009｜机制设计约束分析",
+              "level": 2,
+              "questions": [
+                "P-112009-1",
+                "P-112009-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-112010　相关均衡",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112010｜相关均衡分析",
+              "level": 2,
+              "questions": [
+                "P-112010-1",
+                "P-112010-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112009",
+            "P-112010"
+          ]
+        },
+        {
+          "page": 10,
+          "headings": [
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-112011　一级密封价格拍卖",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112011｜一级密封价格拍卖分析",
+              "level": 2,
+              "questions": [
+                "P-112011-1",
+                "P-112011-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112011"
+          ]
+        },
+        {
+          "page": 11,
+          "headings": [
+            {
+              "title": "K-112012　公共物品供给",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112012｜公共物品供给分析",
+              "level": 2,
+              "questions": [
+                "P-112012-1",
+                "P-112012-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（改编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-112013　信号传递均衡",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112013｜信号传递均衡分析",
+              "level": 2,
+              "questions": [
+                "P-112013-1",
+                "P-112013-2",
+                "P-112013-3"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112012",
+            "P-112013"
+          ]
+        },
+        {
+          "page": 12,
+          "headings": [
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 3 题（改编，依据课件博弈树）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-112014　公共资源外部性",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112014｜公共资源外部性分析",
+              "level": 2,
+              "questions": [
+                "P-112014-1",
+                "P-112014-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据见题末）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112014"
+          ]
+        },
+        {
+          "page": 13,
+          "headings": [
+            {
+              "title": "K-112015　政策动态一致性",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112015｜政策最优反应与动态一致性",
+              "level": 2,
+              "questions": [
+                "P-112015-1",
+                "P-112015-2"
+              ]
+            },
+            {
+              "title": "第 1 题（自编，依据货币政策动态一致性）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据政策承诺）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "K-112016　旅行者困境",
+              "level": 1,
+              "questions": []
+            },
+            {
+              "title": "P-112016｜旅行者申报策略",
+              "level": 2,
+              "questions": [
+                "P-112016-1",
+                "P-112016-2"
+              ]
+            },
+            {
+              "title": "第 1 题（改编，依据课件旅行者困境）",
+              "level": 3,
+              "questions": []
+            },
+            {
+              "title": "第 2 题（自编，依据旅行者困境）",
+              "level": 3,
+              "questions": []
+            }
+          ],
+          "idsInText": [
+            "P-112015",
+            "P-112016"
+          ]
+        }
+      ],
+      "mappedWebQuestions": 37,
+      "unmatchedWebQuestions": [],
+      "unmatchedNumberedHeadings": []
+    },
+    "supplementGroups": [],
+    "identified": 37,
+    "published": 37,
+    "pending": [],
+    "references": []
   }
 ]

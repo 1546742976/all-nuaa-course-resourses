@@ -526,5 +526,13 @@
     "file": "course-k-111000.json",
     "count": 88,
     "partial": false
+  },
+  {
+    "id": "course-k-112000",
+    "title": "博弈论",
+    "discipline": "经济学",
+    "file": "course-k-112000.json",
+    "count": 37,
+    "partial": false
   }
 ]
