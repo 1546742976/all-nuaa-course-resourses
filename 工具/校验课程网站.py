@@ -5,6 +5,7 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+from 课程网站 import EXCLUDED_COURSES
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "practice/data"
@@ -60,7 +61,7 @@ if __name__ == "__main__":
     courses = load("catalog.json")
     assert len(courses) == len({c["id"] for c in courses})
     actual = {(c["discipline"], c["title"]) for c in courses}
-    expected = {(p.parent.parent.name, p.parent.name) for p in (ROOT/"资料").glob("*/*/讲义.md") if p.parent.parent.name != "待整理"}
+    expected = {(p.parent.parent.name, p.parent.name) for p in (ROOT/"资料").glob("*/*/讲义.md") if p.parent.parent.name != "待整理" and (p.parent.parent.name, p.parent.name) not in EXCLUDED_COURSES}
     assert actual == expected, actual ^ expected
     for course in courses:
         validate(course)

@@ -254,13 +254,16 @@ class Course:
                     stem=re.sub(r'^\s*([A-H])[\.．、\s]+',r'\1. ',stem,flags=re.M)
                     self.add(f'{m[1]}-{i}-{number[1]}',m[1]+' 选择题',stem+'\n**答案：** '+keys[number[1]],m[1],'', '讲义.md')
 
+EXCLUDED_COURSES = {('生物学', '微生物学教程')}
+
+
 def generate(data, probability):
     data.mkdir(parents=True,exist_ok=True)
     (data/'assets').mkdir(exist_ok=True)
     catalog=[];audit=[]
     for path in sorted((ROOT/'资料').glob('*/*/讲义.md')):
         folder=path.parent
-        if folder.parent.name=='待整理': continue
+        if folder.parent.name=='待整理' or (folder.parent.name, folder.name) in EXCLUDED_COURSES: continue
         text=path.read_text('utf-8-sig')
         # Existing source identifiers survive renames. Persist an explicit ID for a new course without numbered topics.
         explicit=folder/'网站编号.txt'
