@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 760" role="img" aria-labelledby="title desc">
+<title id="title">常见主接线结构示意</title><desc id="desc">单母线、单母线分段和一台半断路器接线的简化单线图；省略隔离开关及保护。</desc>
+<rect width="980" height="760" fill="white"/><g font-family="Microsoft YaHei,Arial,sans-serif" fill="#173e58"><text x="35" y="38" font-size="24" font-weight="bold">主接线结构：单线示意</text><text x="35" y="68" font-size="16">仅展示母线、断路器和回路关系，未画隔离开关、互感器及保护。</text></g>
+<g stroke="#173e58" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- 单母线 -->
+<path d="M80 150 H430 M140 150 V185 M140 213 V250 M255 150 V185 M255 213 V250 M370 150 V185 M370 213 V250"/>
+<rect x="131" y="185" width="18" height="28" fill="white"/><rect x="246" y="185" width="18" height="28" fill="white"/><rect x="361" y="185" width="18" height="28" fill="white"/>
+<!-- 分段单母线 -->
+<path d="M550 150 H700 M728 150 H900 M610 150 V185 M610 213 V250 M670 150 V185 M670 213 V250 M770 150 V185 M770 213 V250 M840 150 V185 M840 213 V250"/>
+<rect x="700" y="141" width="28" height="18" fill="white"/><rect x="601" y="185" width="18" height="28" fill="white"/><rect x="661" y="185" width="18" height="28" fill="white"/><rect x="761" y="185" width="18" height="28" fill="white"/><rect x="831" y="185" width="18" height="28" fill="white"/>
+<!-- 3/2 接线 -->
+<path d="M180 405 H800 M180 645 H800 M490 405 V435 M490 463 V495 M490 523 V555 M490 583 V645 M490 480 H680 M490 540 H680"/>
+<rect x="481" y="435" width="18" height="28" fill="white"/><rect x="481" y="495" width="18" height="28" fill="white"/><rect x="481" y="555" width="18" height="28" fill="white"/>
+</g><g fill="#173e58" font-family="Microsoft YaHei,Arial,sans-serif" font-size="18">
+<text x="80" y="120" font-size="21" font-weight="bold">① 单母线</text><text x="113" y="278">电源</text><text x="225" y="278">回路 1</text><text x="340" y="278">回路 2</text><text x="80" y="312" font-size="16">结构简单；母线故障或检修会影响全部接入回路。</text>
+<text x="550" y="120" font-size="21" font-weight="bold">② 单母线分段</text><text x="684" y="135" font-size="14">分段断路器</text><text x="574" y="278">回路</text><text x="644" y="278">回路</text><text x="744" y="278">回路</text><text x="814" y="278">回路</text><text x="550" y="312" font-size="16">分段可缩小部分母线故障的影响范围。</text>
+<text x="180" y="370" font-size="21" font-weight="bold">③ 一台半断路器接线（两回路的一串）</text><text x="810" y="411">母线 I</text><text x="810" y="651">母线 II</text><text x="695" y="486">回路 A</text><text x="695" y="546">回路 B</text><text x="510" y="453" font-size="16">QF1</text><text x="510" y="513" font-size="16">QF2</text><text x="510" y="573" font-size="16">QF3</text><text x="180" y="695" font-size="16">每串三台断路器连接两回路，平均每回路 1.5 台断路器。</text>
+</g><g fill="#173e58"><circle cx="490" cy="480" r="4"/><circle cx="490" cy="540" r="4"/></g></svg>

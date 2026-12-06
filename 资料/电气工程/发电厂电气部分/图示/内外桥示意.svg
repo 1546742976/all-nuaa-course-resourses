@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 550" role="img" aria-labelledby="title desc"><title id="title">内桥与外桥接线示意</title><desc id="desc">桥联断路器位于线路断路器靠变压器的一侧称内桥，靠线路的一侧称外桥；省略隔离开关和保护。</desc><rect width="980" height="550" fill="white"/>
+<g fill="none" stroke="#173e58" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<!-- inner -->
+<path d="M160 120 V185 M160 215 V350 M355 120 V185 M355 215 V350 M160 270 H235 M265 270 H355"/><rect x="151" y="185" width="18" height="30" fill="white"/><rect x="346" y="185" width="18" height="30" fill="white"/><rect x="235" y="261" width="30" height="18" fill="white"/>
+<circle cx="160" cy="368" r="18"/><circle cx="160" cy="387" r="18"/><circle cx="355" cy="368" r="18"/><circle cx="355" cy="387" r="18"/>
+<!-- outer -->
+<path d="M625 120 V225 M625 255 V350 M820 120 V225 M820 255 V350 M625 165 H700 M730 165 H820"/><rect x="616" y="225" width="18" height="30" fill="white"/><rect x="811" y="225" width="18" height="30" fill="white"/><rect x="700" y="156" width="30" height="18" fill="white"/>
+<circle cx="625" cy="368" r="18"/><circle cx="625" cy="387" r="18"/><circle cx="820" cy="368" r="18"/><circle cx="820" cy="387" r="18"/>
+</g><g fill="#173e58" font-family="Microsoft YaHei,Arial,sans-serif" font-size="18"><text x="30" y="40" font-size="24" font-weight="bold">桥形主接线：桥联断路器位置</text><text x="30" y="70" font-size="16">简化单线图；不含隔离开关、保护和实际操作条件。</text>
+<text x="120" y="105" font-size="21" font-weight="bold">内桥：桥联在变压器侧</text><text x="585" y="105" font-size="21" font-weight="bold">外桥：桥联在线路侧</text>
+<text x="130" y="115" font-size="14">线路 1</text><text x="325" y="115" font-size="14">线路 2</text><text x="595" y="115" font-size="14">线路 1</text><text x="790" y="115" font-size="14">线路 2</text>
+<text x="173" y="205" font-size="15">QF1</text><text x="367" y="205" font-size="15">QF2</text><text x="225" y="250" font-size="15">桥联 QF3</text><text x="638" y="245" font-size="15">QF1</text><text x="832" y="245" font-size="15">QF2</text><text x="688" y="145" font-size="15">桥联 QF3</text>
+<text x="145" y="425">T1</text><text x="340" y="425">T2</text><text x="610" y="425">T1</text><text x="805" y="425">T2</text><text x="70" y="480" font-size="16">课件示例：线路较长、变压器切换较少。</text><text x="525" y="480" font-size="16">课件示例：变压器切换较多、穿越功率较大。</text></g>
+<g fill="#173e58"><circle cx="160" cy="270" r="4"/><circle cx="355" cy="270" r="4"/><circle cx="625" cy="165" r="4"/><circle cx="820" cy="165" r="4"/></g></svg>

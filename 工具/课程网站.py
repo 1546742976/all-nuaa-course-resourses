@@ -311,7 +311,7 @@ def generate(data, probability):
         save(data/(cid+'-notes.json'),c.notes)
         save(data/(cid+'.json'),dict(title=folder.name,questions=questions))
         catalog.append(dict(id=cid,title=folder.name,discipline=folder.parent.name,file=cid+'.json',count=len(questions),
-                            partial=bool(c.issues) or folder.name in {'大学物理','热力学与统计物理'}))
+                            partial=bool(c.issues) or folder.name in {'大学物理','热力学与统计物理','发电厂电气部分'}))
         audit.append(dict(course=folder.name,files=c.files,pdf=pdf, supplementGroups=coverage,identified=len(questions)+len(c.issues),
                           published=len(questions),pending=c.issues,references=c.duplicates))
     save(data/'catalog.json',catalog)
