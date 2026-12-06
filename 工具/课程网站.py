@@ -82,6 +82,7 @@ class Course:
         return re.sub(r'^```(?:\{=latex\}|latex|tex)[ \t]*\r?\n([\s\S]*?)^```[ \t]*$',
                       render,text,flags=re.M)
     def material(self,text):
+        text=re.sub(r'<!--\s*needspace:\d{1,3}pt\s*-->', '', text)
         def replace(m):
             image,label,url=m.groups()
             if image and re.fullmatch(r'data:image/png;base64,[A-Za-z0-9+/=]+',url):
