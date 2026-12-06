@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+<title id="title">PLC 启停保持逻辑示意</title><desc id="desc">停止和保护均健康时，启动信号与上次运行状态并联，控制运行状态。</desc><rect width="960" height="300" fill="#fff"/>
+<g fill="none" stroke="#173e58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M65 45v200 M895 45v200 M65 110h95 M200 110h115 M355 110h70 M425 110h65 M530 110h175 M745 110h150 M425 110v90h65 M530 200h175v-90"/><path d="M160 90v40 M200 90v40 M315 90v40 M355 90v40 M490 90v40 M530 90v40 M490 180v40 M530 180v40 M720 90c-18 8-18 32 0 40 M730 90c18 8 18 32 0 40"/></g>
+<g fill="#173e58" font-family="Arial, Microsoft YaHei, sans-serif" font-size="21"><text x="126" y="70">Stop_OK</text><text x="272" y="70">Protect_OK</text><text x="478" y="70">Start</text><text x="460" y="245">Run_prev</text><text x="704" y="70">Run</text><text x="126" y="285">触点表示逻辑变量；输入接线的物理常态需单独核对</text></g></svg>
