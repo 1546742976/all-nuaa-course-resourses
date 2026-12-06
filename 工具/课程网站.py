@@ -290,7 +290,7 @@ def generate(data, probability):
         c.finish()
         from 题册核对 import add_supplements, pdf_index
         for q in c.questions.values():
-            q['origin']='supplement' if folder.name=='热力学与统计物理' or (folder.name=='工程数学' and '**题型：** 自编' in q['stem']) or (folder.name=='统计学' and '**来源：** 自编' in q['stem']) or (folder.name=='微机原理与接口技术' and '**来源：** 自编' in q['stem']) or (folder.name=='工程力学' and '**来源：** 自编' in q['stem']) or (folder.name=='神经网络与深度学习' and '**来源：** 自编' in q['stem']) or (folder.name=='大学物理下（电磁学）' and '**来源：** 自编' in q['stem']) or (folder.name=='机械设计' and '**来源：** 自编' in q['stem']) or (folder.name=='物理光学' and '**来源：** 自编' in q['stem']) or (folder.name=='机械制造技术基础' and '**来源：** 自编' in q['stem']) else 'original'
+            q['origin']='supplement' if folder.name=='热力学与统计物理' or (folder.name=='工程数学' and '**题型：** 自编' in q['stem']) or (folder.name=='统计学' and '**来源：** 自编' in q['stem']) or (folder.name=='微机原理与接口技术' and '**来源：** 自编' in q['stem']) or (folder.name=='工程力学' and '**来源：** 自编' in q['stem']) or (folder.name=='神经网络与深度学习' and '**来源：** 自编' in q['stem']) or (folder.name=='大学物理下（电磁学）' and '**来源：** 自编' in q['stem']) or (folder.name=='机械设计' and '**来源：** 自编' in q['stem']) or (folder.name=='物理光学' and '**来源：** 自编' in q['stem']) or (folder.name=='机械制造技术基础' and '**来源：** 自编' in q['stem']) or (folder.name=='工程热力学' and '**来源：** 自编' in q['stem']) else 'original'
         pdf=pdf_index(folder,c.questions)
         coverage=add_supplements(c)
         questions=list(c.questions.values())
@@ -311,7 +311,7 @@ def generate(data, probability):
         save(data/(cid+'-notes.json'),c.notes)
         save(data/(cid+'.json'),dict(title=folder.name,questions=questions))
         catalog.append(dict(id=cid,title=folder.name,discipline=folder.parent.name,file=cid+'.json',count=len(questions),
-                            partial=bool(c.issues) or folder.name in {'大学物理','热力学与统计物理','发电厂电气部分','工程数学','统计学','微机原理与接口技术','工程力学','神经网络与深度学习','大学物理下（电磁学）','机械设计','物理光学','机械制造技术基础'}))
+                            partial=bool(c.issues) or folder.name in {'大学物理','热力学与统计物理','发电厂电气部分','工程数学','统计学','微机原理与接口技术','工程力学','神经网络与深度学习','大学物理下（电磁学）','机械设计','物理光学','机械制造技术基础','工程热力学'}))
         audit.append(dict(course=folder.name,files=c.files,pdf=pdf, supplementGroups=coverage,identified=len(questions)+len(c.issues),
                           published=len(questions),pending=c.issues,references=c.duplicates))
     save(data/'catalog.json',catalog)
