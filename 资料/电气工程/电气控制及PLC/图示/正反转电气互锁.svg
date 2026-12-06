@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 800 380">
+<rect width="800" height="380" fill="white"/>
+<text x="30" y="36" class="title">正反转：接触器电气互锁控制示意</text>
+<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#142d43;font-size:16px}.title{font-size:21px;font-weight:bold}.note{font-size:14px;fill:#364d61}.wire{stroke:#173f5f;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}</style>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="55,70 55,310"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="745,70 745,310"/>
+<text x="20" y="58" class="">L</text>
+<text x="746" y="58" class="">N</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="55,145 90,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="90,145 110,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="110,133 110,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="128,133 128,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="128,145 148,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="107,159 131,131"/>
+<text x="100" y="126" class="">FR</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="148,145 175,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="175,145 195,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="195,133 195,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="213,133 213,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="213,145 233,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="192,159 216,131"/>
+<text x="185" y="126" class="">停止</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="233,145 270,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="270,145 290,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="290,133 290,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="308,133 308,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="308,145 328,145"/>
+<text x="280" y="126" class="">正转</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="328,145 430,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="430,145 450,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="450,133 450,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="468,133 468,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="468,145 488,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="447,159 471,131"/>
+<text x="440" y="126" class="">KMR</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="488,145 600,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="600,145 613,145"/>
+<circle cx="632" cy="145" r="19" fill="none" stroke="#173f5f" stroke-width="2.5"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="651,145 665,145"/>
+<text x="618" y="150" class="">KMF</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="665,145 745,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="250,145 250,190 270,190"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="270,190 290,190"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="290,178 290,202"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="308,178 308,202"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="308,190 328,190"/>
+<text x="280" y="171" class="">KMF</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="328,190 350,190 350,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="55,260 90,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="90,260 110,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="110,248 110,272"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="128,248 128,272"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="128,260 148,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="107,274 131,246"/>
+<text x="100" y="241" class="">FR</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="148,260 175,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="175,260 195,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="195,248 195,272"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="213,248 213,272"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="213,260 233,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="192,274 216,246"/>
+<text x="185" y="241" class="">停止</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="233,260 270,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="270,260 290,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="290,248 290,272"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="308,248 308,272"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="308,260 328,260"/>
+<text x="280" y="241" class="">反转</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="328,260 430,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="430,260 450,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="450,248 450,272"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="468,248 468,272"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="468,260 488,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="447,274 471,246"/>
+<text x="440" y="241" class="">KMF</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="488,260 600,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="600,260 613,260"/>
+<circle cx="632" cy="260" r="19" fill="none" stroke="#173f5f" stroke-width="2.5"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="651,260 665,260"/>
+<text x="618" y="265" class="">KMR</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="665,260 745,260"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="250,260 250,305 270,305"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="270,305 290,305"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="290,293 290,317"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="308,293 308,317"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="308,305 328,305"/>
+<text x="280" y="286" class="">KMR</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="328,305 350,305 350,260"/>
+<text x="55" y="346" class="note">先停止再换向；实际装置还需按设计配置机械互锁与保护。</text>
+</svg>

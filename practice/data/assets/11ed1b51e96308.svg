@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="390" viewBox="0 0 800 390">
+<rect width="800" height="390" fill="white"/>
+<text x="30" y="36" class="title">点动与连续运行：控制回路示意</text>
+<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#142d43;font-size:16px}.title{font-size:21px;font-weight:bold}.note{font-size:14px;fill:#364d61}.wire{stroke:#173f5f;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}</style>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="55,72 55,305"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="745,72 745,305"/>
+<text x="20" y="60" class="">L</text>
+<text x="746" y="60" class="">N</text>
+<text x="70" y="100" class="note">① 点动：按住运行，松开停止</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="55,140 160,140"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="160,140 180,140"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="180,128 180,152"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="198,128 198,152"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="198,140 218,140"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="177,154 201,126"/>
+<text x="170" y="121" class="">FR</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="218,140 320,140"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="320,140 340,140"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="340,128 340,152"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="358,128 358,152"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="358,140 378,140"/>
+<text x="330" y="121" class="">SB</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="378,140 605,140"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="605,140 618,140"/>
+<circle cx="637" cy="140" r="19" fill="none" stroke="#173f5f" stroke-width="2.5"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="656,140 670,140"/>
+<text x="623" y="145" class="">KM</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="670,140 745,140"/>
+<text x="70" y="205" class="note">② 连续运行：启动按钮与 KM 辅助常开触点并联</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="55,245 110,245"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="110,245 130,245"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="130,233 130,257"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="148,233 148,257"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="148,245 168,245"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="127,259 151,231"/>
+<text x="120" y="226" class="">FR</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="168,245 220,245"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="220,245 240,245"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="240,233 240,257"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="258,233 258,257"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="258,245 278,245"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="237,259 261,231"/>
+<text x="230" y="226" class="">停止</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="278,245 330,245"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="330,245 350,245"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="350,233 350,257"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="368,233 368,257"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="368,245 388,245"/>
+<text x="340" y="226" class="">启动</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="388,245 605,245"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="605,245 618,245"/>
+<circle cx="637" cy="245" r="19" fill="none" stroke="#173f5f" stroke-width="2.5"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="656,245 670,245"/>
+<text x="623" y="250" class="">KM</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="670,245 745,245"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="300,245 300,300 330,300"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="330,300 350,300"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="350,288 350,312"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="368,288 368,312"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="368,300 388,300"/>
+<text x="340" y="281" class="">KM</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="388,300 420,300 420,245"/>
+<text x="55" y="350" class="note">FR：过载保护常闭触点；KM：接触器线圈与其辅助触点。</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330">
+<rect width="800" height="330" fill="white"/>
+<text x="30" y="36" class="title">三相电动机直接启动：主回路示意</text>
+<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#142d43;font-size:16px}.title{font-size:21px;font-weight:bold}.note{font-size:14px;fill:#364d61}.wire{stroke:#173f5f;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}</style>
+<text x="30" y="115" class="">L1</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="65,110 120,110"/>
+<rect x="120" y="100" width="35" height="20" fill="white" stroke="#173f5f" stroke-width="2"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="155,110 220,110"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="220,110 250,96"/>
+<circle cx="260" cy="110" r="3" fill="#173f5f"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="263,110 325,110"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="325,110 355,96"/>
+<circle cx="365" cy="110" r="3" fill="#173f5f"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="368,110 425,110"/>
+<rect x="425" y="100" width="35" height="20" fill="white" stroke="#173f5f" stroke-width="2"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="460,110 570,110"/>
+<text x="30" y="165" class="">L2</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="65,160 120,160"/>
+<rect x="120" y="150" width="35" height="20" fill="white" stroke="#173f5f" stroke-width="2"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="155,160 220,160"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="220,160 250,146"/>
+<circle cx="260" cy="160" r="3" fill="#173f5f"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="263,160 325,160"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="325,160 355,146"/>
+<circle cx="365" cy="160" r="3" fill="#173f5f"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="368,160 425,160"/>
+<rect x="425" y="150" width="35" height="20" fill="white" stroke="#173f5f" stroke-width="2"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="460,160 570,160"/>
+<text x="30" y="215" class="">L3</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="65,210 120,210"/>
+<rect x="120" y="200" width="35" height="20" fill="white" stroke="#173f5f" stroke-width="2"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="155,210 220,210"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="220,210 250,196"/>
+<circle cx="260" cy="210" r="3" fill="#173f5f"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="263,210 325,210"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="325,210 355,196"/>
+<circle cx="365" cy="210" r="3" fill="#173f5f"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="368,210 425,210"/>
+<rect x="425" y="200" width="35" height="20" fill="white" stroke="#173f5f" stroke-width="2"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="460,210 570,210"/>
+<rect x="570" y="80" width="130" height="160" rx="12" fill="#edf5fb" stroke="#173f5f" stroke-width="2"/>
+<text x="620" y="157" class="">M 3~</text>
+<text x="114" y="70" class="">FU</text>
+<text x="218" y="70" class="">QF</text>
+<text x="325" y="70" class="">KM</text>
+<text x="422" y="70" class="">FR</text>
+<text x="35" y="285" class="note">FU：熔断器；QF：开关；KM：主触点；FR：热继电器热元件。</text>
+<text x="35" y="310" class="note">示意图省略保护接地和具体选型，实际线路以设计图为准。</text>
+</svg>

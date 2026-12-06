@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="355" viewBox="0 0 800 355">
+<rect width="800" height="355" fill="white"/>
+<text x="30" y="36" class="title">两地点启停：停止串联、启动并联</text>
+<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#142d43;font-size:16px}.title{font-size:21px;font-weight:bold}.note{font-size:14px;fill:#364d61}.wire{stroke:#173f5f;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}</style>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="55,70 55,280"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="745,70 745,280"/>
+<text x="20" y="58" class="">L</text>
+<text x="746" y="58" class="">N</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="55,145 90,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="90,145 110,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="110,133 110,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="128,133 128,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="128,145 148,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="107,159 131,131"/>
+<text x="100" y="126" class="">停止1</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="148,145 180,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="180,145 200,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="200,133 200,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="218,133 218,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="218,145 238,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="197,159 221,131"/>
+<text x="190" y="126" class="">停止2</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="238,145 300,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="300,145 320,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="320,133 320,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="338,133 338,157"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="338,145 358,145"/>
+<text x="310" y="126" class="">启动1</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="358,145 600,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="600,145 613,145"/>
+<circle cx="632" cy="145" r="19" fill="none" stroke="#173f5f" stroke-width="2.5"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="651,145 665,145"/>
+<text x="618" y="150" class="">KM</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="665,145 745,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="280,145 280,205 300,205"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="300,205 320,205"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="320,193 320,217"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="338,193 338,217"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="338,205 358,205"/>
+<text x="310" y="186" class="">启动2</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="358,205 390,205 390,145"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="280,145 280,265 300,265"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="300,265 320,265"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="320,253 320,277"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="338,253 338,277"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="338,265 358,265"/>
+<text x="310" y="246" class="">KM</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="358,265 390,265 390,145"/>
+<text x="55" y="325" class="note">任一启动可使线圈得电；任一停止可断开整个控制回路。</text>
+</svg>

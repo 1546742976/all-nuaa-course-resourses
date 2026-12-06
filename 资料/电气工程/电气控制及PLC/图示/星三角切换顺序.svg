@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="290" viewBox="0 0 800 290">
+<rect width="800" height="290" fill="white"/>
+<text x="30" y="36" class="title">星—三角启动：动作顺序示意</text>
+<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#142d43;font-size:16px}.title{font-size:21px;font-weight:bold}.note{font-size:14px;fill:#364d61}.wire{stroke:#173f5f;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}</style>
+<rect x="35" y="105" width="145" height="55" rx="6" fill="#edf5fb" stroke="#173f5f" stroke-width="2"/>
+<text x="57" y="139" class="">按启动</text>
+<rect x="195" y="105" width="145" height="55" rx="6" fill="#edf5fb" stroke="#173f5f" stroke-width="2"/>
+<text x="217" y="139" class="">星形启动</text>
+<rect x="385" y="105" width="145" height="55" rx="6" fill="#edf5fb" stroke="#173f5f" stroke-width="2"/>
+<text x="407" y="139" class="">切换间隔</text>
+<rect x="575" y="105" width="145" height="55" rx="6" fill="#edf5fb" stroke="#173f5f" stroke-width="2"/>
+<text x="597" y="139" class="">三角运行</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="180,132 195,132"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="188,127 195,132 188,137"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="340,132 385,132"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="378,127 385,132 378,137"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="530,132 575,132"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="568,127 575,132 568,137"/>
+<text x="35" y="210" class="note">星形与三角形接触器互锁，不能同时闭合。</text>
+<text x="35" y="235" class="note">切换时序、保护和允许使用的电机接法按具体设备确定。</text>
+</svg>

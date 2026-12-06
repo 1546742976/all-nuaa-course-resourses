@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="290" viewBox="0 0 800 290">
+<rect width="800" height="290" fill="white"/>
+<text x="30" y="36" class="title">行程往复：位置与方向变化示意</text>
+<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#142d43;font-size:16px}.title{font-size:21px;font-weight:bold}.note{font-size:14px;fill:#364d61}.wire{stroke:#173f5f;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}</style>
+<rect x="35" y="105" width="145" height="55" rx="6" fill="#edf5fb" stroke="#173f5f" stroke-width="2"/>
+<text x="55" y="139" class="">正行</text>
+<rect x="225" y="105" width="145" height="55" rx="6" fill="#edf5fb" stroke="#173f5f" stroke-width="2"/>
+<text x="245" y="139" class="">到达右端</text>
+<rect x="415" y="105" width="145" height="55" rx="6" fill="#edf5fb" stroke="#173f5f" stroke-width="2"/>
+<text x="435" y="139" class="">切换反行</text>
+<rect x="605" y="105" width="145" height="55" rx="6" fill="#edf5fb" stroke="#173f5f" stroke-width="2"/>
+<text x="625" y="139" class="">到达左端</text>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="180,132 225,132"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="218,127 225,132 218,137"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="370,132 415,132"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="408,127 415,132 408,137"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="560,132 605,132"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="598,127 605,132 598,137"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="675,160 675,190 105,190 105,160"/>
+<polyline fill="none" stroke="#173f5f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="100,167 105,160 110,167"/>
+<text x="35" y="235" class="note">两端行程开关改变对应控制条件；停止或保护动作应中断往复。</text>
+</svg>
