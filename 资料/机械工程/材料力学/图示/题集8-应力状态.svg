@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="370" viewBox="0 0 760 370">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b3261e"/></marker><marker id="axis" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#173a56"/></marker></defs>
+<rect width="760" height="370" fill="white"/><rect x="250" y="95" width="180" height="180" fill="#ecf7f7" stroke="#173a56" stroke-width="3"/>
+<g stroke="#b3261e" stroke-width="4" fill="none"><path d="M430 185 H510 M250 185 H170 M430 115 V245 M250 255 V125 M410 95 H280 M270 275 H400"/></g>
+<g stroke="#173a56" stroke-width="2" fill="none"><path d="M570 275 H650 M570 275 V195 M340 185 L398 127"/></g>
+<g fill="#b3261e"><path d="M510 185 l-12 -6 v12 z M170 185 l12 -6 v12 z M430 245 l-6 -12 h12 z M250 125 l-6 12 h12 z M280 95 l12 -6 v12 z M400 275 l-12 -6 v12 z"/></g>
+<g fill="#173a56"><path d="M650 275 l-10 -5 v10 z M570 195 l-5 10 h10 z M398 127 l-10 3 7 7 z"/></g>
+<g fill="#173a56" font-family="Arial,sans-serif" font-size="20"><text x="515" y="178">89.13 MPa</text><text x="56" y="178">89.13 MPa</text><text x="448" y="239">30.56 MPa</text><text x="85" y="120">30.56 MPa</text><text x="286" y="77">30.56 MPa</text><text x="289" y="310">30.56 MPa</text><text x="655" y="282">x</text><text x="558" y="188">y</text><text x="401" y="122">a (45 deg)</text><text x="460" y="340">positive x right, y up</text></g>
+</svg>
