@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360"><rect width="760" height="360" fill="white"/>
-<path d="M130 95 H640" stroke="#173a56" stroke-width="7"/>
-<g stroke="#b3261e" stroke-width="4" fill="#b3261e"><path d="M130 65 H185 M300 65 H245 M470 65 H525 M640 65 H695"/><path d="M187 65 l-11 -6 v12 z M243 65 l11 -6 v12 z M527 65 l-11 -6 v12 z M697 65 l-11 -6 v12 z"/></g>
-<g stroke="#6c7f8d" stroke-width="1.5" fill="none"><path d="M130 240 H660 M130 135 V280"/><path d="M300 135 V280 M470 135 V280 M640 135 V280" stroke-dasharray="5 5"/></g>
-<path d="M130 265.5 H300 V155 H470 V206 H640" fill="none" stroke="#087b82" stroke-width="4"/>
-<g fill="#173a56" font-family="Arial" font-size="19"><text x="121" y="120">A</text><text x="292" y="120">B</text><text x="462" y="120">C</text><text x="632" y="120">D</text><text x="130" y="45">15 kN</text><text x="245" y="45">65 kN</text><text x="470" y="45">30 kN</text><text x="640" y="45">20 kN</text><text x="15" y="130">N (kN)</text><text x="71" y="160">50</text><text x="71" y="210">20</text><text x="80" y="245">0</text><text x="58" y="271">-15</text><text x="127" y="316">A</text><text x="296" y="316">B</text><text x="466" y="316">C</text><text x="636" y="316">D</text><text x="185" y="344">tension positive; distances schematic</text></g></svg>

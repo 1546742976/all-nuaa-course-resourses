@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310">
-<rect width="760" height="310" fill="white"/>
-<rect x="235" y="85" width="260" height="160" fill="#eaf5f5" stroke="#173a56" stroke-width="4"/>
-<path d="M235 85 H495 M495 85 V245" stroke="#b3261e" stroke-width="6" fill="none"/>
-<g fill="#173a56" font-family="Arial" font-size="23"><text x="213" y="78">A</text><text x="213" y="270">B</text><text x="506" y="78">C</text><text x="506" y="270">D</text><text x="204" y="302">front</text><text x="448" y="302">rear</text><text x="269" y="44">top edge: tension</text><text x="525" y="170">rear edge: tension</text></g>
-</svg>

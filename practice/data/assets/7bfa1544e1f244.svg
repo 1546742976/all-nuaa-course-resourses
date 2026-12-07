@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 285" width="760" height="285">
-<rect width="760" height="285" fill="white"/>
-<g stroke="#173a56" fill="none" stroke-width="5"><path d="M90 150H450 M90 150l-22 34h44z M330 150l-22 34h44z M62 195h56 M302 195h56"/><circle cx="316" cy="188" r="6"/><circle cx="344" cy="188" r="6"/><path d="M525 68h120v24h-45v105h20v20h-70v-20h20V92h-45z"/><path stroke-dasharray="7 5" stroke-width="2" d="M515 121h140"/></g>
-<g stroke="#b3261e" fill="none" stroke-width="4"><path d="M210 46v88 M450 46v88 M204 123l6 11 6-11 M444 123l6 11 6-11"/></g>
-<g fill="#173a56" font-family="Arial,sans-serif" font-size="22"><text x="82" y="218">A</text><text x="202" y="218">C</text><text x="322" y="218">D</text><text x="442" y="218">B</text><text x="220" y="60">2P</text><text x="460" y="60">P</text><text x="145" y="260">a</text><text x="265" y="260">a</text><text x="385" y="260">a</text><text x="550" y="250">section</text></g>
-<g stroke="#6c7f8d" stroke-width="2"><path d="M90 236H450 M90 229v14 M210 229v14 M330 229v14 M450 229v14"/></g>
-</svg>

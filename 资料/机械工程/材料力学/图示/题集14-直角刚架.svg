@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340">
-<rect width="760" height="340" fill="white"/>
-<g stroke="#173a56" stroke-width="6" fill="none"><path d="M145 180H430L555 80 M145 145v70 M120 154l25-18 M120 181l25-18 M120 208l25-18 M120 235l25-18"/><circle cx="430" cy="180" r="7" fill="white"/><circle cx="555" cy="80" r="7" fill="white"/></g>
-<g stroke="#b3261e" stroke-width="4" fill="none"><path d="M555 20v52 M548 60l7 12 7-12 M345 248l76-61 M409 190l12-3-5 12"/></g>
-<g fill="#173a56" font-family="Arial,sans-serif" font-size="24"><text x="132" y="219">A</text><text x="430" y="210">B</text><text x="565" y="83">C</text><text x="566" y="33">F1</text><text x="315" y="260">F2</text><text x="240" y="275">120 mm</text><text x="500" y="155">150 mm</text></g>
-<g stroke="#6c7f8d" stroke-width="2"><path d="M145 245H430 M145 238v14 M430 238v14"/></g>
-</svg>
