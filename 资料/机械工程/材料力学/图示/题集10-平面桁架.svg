@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390">
+<rect width="760" height="390" fill="white"/>
+<g stroke="#173a56" stroke-width="5" fill="none"><path d="M80 260H560 M80 260L200 170L320 80L440 170L560 260 M200 260V170 M320 260V80 M440 260V170 M200 170L320 260L440 170"/><path d="M80 260l-20 30h40z M560 260l-20 30h40z M52 305h56 M532 296h56"/><circle cx="68" cy="298" r="5"/><circle cx="92" cy="298" r="5"/>
+<circle cx="80" cy="260" r="6" fill="white"/><circle cx="200" cy="260" r="6" fill="white"/><circle cx="320" cy="260" r="6" fill="white"/><circle cx="440" cy="260" r="6" fill="white"/><circle cx="560" cy="260" r="6" fill="white"/><circle cx="200" cy="170" r="6" fill="white"/><circle cx="320" cy="80" r="6" fill="white"/><circle cx="440" cy="170" r="6" fill="white"/></g>
+<g stroke="#b3261e" stroke-width="4" fill="none"><path d="M320 80h115 M422 73l13 7-13 7 M440 260v90 M433 338l7 12 7-12"/></g>
+<g fill="#173a56" font-family="Arial,sans-serif" font-size="22"><text x="65" y="247">A</text><text x="188" y="287">B</text><text x="308" y="287">C</text><text x="445" y="287">D</text><text x="564" y="247">E</text><text x="184" y="161">F</text><text x="309" y="69">H</text><text x="447" y="161">G</text><text x="445" y="79">20 kN</text><text x="454" y="310">60 kN</text><text x="48" y="176">3 m</text><text x="124" y="340">2 m</text><text x="245" y="340">2 m</text><text x="365" y="340">2 m</text><text x="485" y="340">2 m</text></g>
+<g stroke="#6c7f8d" stroke-width="2"><path d="M80 320H560 M80 313v14 M200 313v14 M320 313v14 M440 313v14 M560 313v14"/></g>
+</svg>
