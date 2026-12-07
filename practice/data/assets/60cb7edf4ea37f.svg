@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300">
+<rect width="760" height="300" fill="white"/>
+<g stroke="#173a56" stroke-width="6" fill="none"><path d="M120 150H650 M140 150l-22 34h44z M620 150l-22 34h44z M110 196h60 M590 196h60"/><circle cx="380" cy="150" r="40" fill="white"/><circle cx="380" cy="150" r="8" fill="#173a56"/><circle cx="605" cy="188" r="6"/><circle cx="635" cy="188" r="6"/></g>
+<g stroke="#b3261e" stroke-width="4" fill="none"><path d="M380 30v70 M371 90l9 12 9-12 M685 100a38 38 0 1 1 -1 75 M676 89l9 11 9-11"/></g>
+<g fill="#173a56" font-family="Arial,sans-serif" font-size="24"><text x="130" y="225">A</text><text x="370" y="225">C</text><text x="610" y="225">B</text><text x="390" y="55">F<tspan baseline-shift="sub" font-size="16">r</tspan></text><text x="432" y="110">F<tspan baseline-shift="sub" font-size="16">t</tspan></text><text x="695" y="145">M</text><text x="208" y="269">300 mm</text><text x="460" y="269">300 mm</text></g>
+<path d="M390 140L425 112" stroke="#173a56" stroke-width="2" fill="none"/>
+<g stroke="#6c7f8d" stroke-width="2"><path d="M140 245H620 M140 237v16 M380 237v16 M620 237v16"/></g>
+</svg>
