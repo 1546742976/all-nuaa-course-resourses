@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470">
+<rect width="760" height="470" fill="white"/>
+<text x="380" y="27" text-anchor="middle" font-family="Arial" font-size="18" fill="#173a56">Problem 5: component magnitudes; x from B to A</text>
+<text x="15" y="58" font-family="Arial" font-size="17" fill="#173a56">Axial force N</text>
+<path d="M205,65 H640" stroke="#52697a" stroke-width="1.5"/>
+<polyline points="205,40 640,40" fill="none" stroke="#087b82" stroke-width="3"/>
+<text x="648" y="45" font-family="Arial" font-size="15" fill="#173a56">F2</text>
+<text x="15" y="130" font-family="Arial" font-size="17" fill="#173a56">Torque T</text>
+<path d="M205,137 H640" stroke="#52697a" stroke-width="1.5"/>
+<polyline points="205,112 640,112" fill="none" stroke="#087b82" stroke-width="3"/>
+<text x="648" y="117" font-family="Arial" font-size="15" fill="#173a56">F1 a</text>
+<text x="15" y="202" font-family="Arial" font-size="17" fill="#173a56">Shear V</text>
+<path d="M205,209 H640" stroke="#52697a" stroke-width="1.5"/>
+<polyline points="205,184 640,184" fill="none" stroke="#087b82" stroke-width="3"/>
+<text x="648" y="189" font-family="Arial" font-size="15" fill="#173a56">F1</text>
+<text x="15" y="274" font-family="Arial" font-size="17" fill="#173a56">Bending M1</text>
+<path d="M205,281 H640" stroke="#52697a" stroke-width="1.5"/>
+<polyline points="205,281 640,256" fill="none" stroke="#087b82" stroke-width="3"/>
+<text x="648" y="261" font-family="Arial" font-size="15" fill="#173a56">F1 l</text>
+<text x="15" y="346" font-family="Arial" font-size="17" fill="#173a56">Bending M2</text>
+<path d="M205,353 H640" stroke="#52697a" stroke-width="1.5"/>
+<polyline points="205,328 640,328" fill="none" stroke="#087b82" stroke-width="3"/>
+<text x="648" y="333" font-family="Arial" font-size="15" fill="#173a56">F2 a</text>
+<text x="205" y="454" font-family="Arial" font-size="15" fill="#173a56">free end: x = 0</text>
+<text x="640" y="454" text-anchor="end" font-family="Arial" font-size="15" fill="#173a56">fixed end</text>
+</svg>
