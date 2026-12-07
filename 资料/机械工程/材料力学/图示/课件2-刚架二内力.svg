@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390">
+<rect width="760" height="390" fill="white"/>
+<text x="380" y="25" text-anchor="middle" font-family="Arial" font-size="17" fill="#173a56">Frame 2: magnitudes; beam B to D, column A to B</text>
+<path d="M110 45 H155" stroke="#087b82" stroke-width="3"/><text x="163" y="50" font-family="Arial" font-size="16" fill="#173a56">beam</text><path d="M280 45 H325" stroke="#b15a18" stroke-width="3" stroke-dasharray="8 5"/><text x="333" y="50" font-family="Arial" font-size="16" fill="#173a56">column</text>
+<text x="8" y="110" font-family="Arial" font-size="16" fill="#173a56">N (kN)</text>
+<path d="M145 135 H660 M145 75 V139" stroke="#6c7f8d" stroke-width="1.2" fill="none"/>
+<path d="M145 135 H660" stroke="#087b82" stroke-width="3" fill="none"/>
+<path d="M145 85 H660" stroke="#b15a18" stroke-width="3" stroke-dasharray="8 5" fill="none"/>
+<text x="8" y="200" font-family="Arial" font-size="16" fill="#173a56">V (kN)</text>
+<path d="M145 225 H660 M145 165 V229" stroke="#6c7f8d" stroke-width="1.2" fill="none"/>
+<path d="M145 220 H402.5 V180 H660" stroke="#087b82" stroke-width="3" fill="none"/>
+<path d="M145 185 L660 225" stroke="#b15a18" stroke-width="3" stroke-dasharray="8 5" fill="none"/>
+<text x="8" y="290" font-family="Arial" font-size="16" fill="#173a56">M (kN m)</text>
+<path d="M145 315 H660 M145 255 V319" stroke="#6c7f8d" stroke-width="1.2" fill="none"/>
+<path d="M145 275 L402.5 270 L660 315" stroke="#087b82" stroke-width="3" fill="none"/>
+<path d="M145 315 Q402.5 275 660 275" stroke="#b15a18" stroke-width="3" stroke-dasharray="8 5" fill="none"/>
+<text x="145" y="375" font-family="Arial" font-size="15" fill="#173a56">0</text>
+<text x="655" y="375" text-anchor="end" font-family="Arial" font-size="15" fill="#173a56">2 m</text>
+<text x="136" y="90" text-anchor="end" font-family="Arial" font-size="13" fill="#173a56">1</text>
+<text x="136" y="180" text-anchor="end" font-family="Arial" font-size="13" fill="#173a56">10</text>
+<text x="136" y="270" text-anchor="end" font-family="Arial" font-size="13" fill="#173a56">10</text>
+<text x="136" y="140" text-anchor="end" font-family="Arial" font-size="13" fill="#173a56">0</text>
+<text x="136" y="230" text-anchor="end" font-family="Arial" font-size="13" fill="#173a56">0</text>
+<text x="136" y="320" text-anchor="end" font-family="Arial" font-size="13" fill="#173a56">0</text><text x="402.5" y="375" text-anchor="middle" font-family="Arial" font-size="15" fill="#173a56">1 m</text></svg>

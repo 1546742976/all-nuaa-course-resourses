@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330"><rect width="760" height="330" fill="white"/>
+<g fill="none" stroke="#173a56" stroke-width="5"><path d="M240 250 V90 H510 M215 250 H265 M225 260 l10 -10 M245 260 l10 -10 M265 260 l10 -10"/></g>
+<g stroke="#b3261e" stroke-width="4" fill="#b3261e"><path d="M240 25 H510 M240 25 V75 M294 25 V75 M348 25 V75 M402 25 V75 M456 25 V75 M510 25 V75 M140 90 H222"/><path d="M240 77 l-6 -11 h12 z M294 77 l-6 -11 h12 z M348 77 l-6 -11 h12 z M402 77 l-6 -11 h12 z M456 77 l-6 -11 h12 z M510 77 l-6 -11 h12 z M225 90 l-11 -6 v12 z"/></g>
+<g fill="#173a56" font-family="Arial" font-size="21"><text x="218" y="278">A</text><text x="216" y="84">B</text><text x="519" y="105">C</text><text x="112" y="78">qL</text><text x="370" y="19">q</text><text x="350" y="126">L</text><text x="192" y="180">L</text><text x="330" y="305">C to B: x; B to A: y</text></g></svg>
