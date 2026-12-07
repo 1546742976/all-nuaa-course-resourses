@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300">
+<rect width="760" height="300" fill="white"/>
+<g stroke="#173a56" fill="none" stroke-width="5"><path d="M80 160H440 M200 160l-22 34h44z M440 160l-22 34h44z M172 205h56 M412 205h56"/><circle cx="426" cy="198" r="6"/><circle cx="454" cy="198" r="6"/><path d="M520 75h140v25h-55v125h-30V100h-55z"/><path stroke-dasharray="7 5" stroke-width="2" d="M510 122H670"/></g>
+<g stroke="#b3261e" fill="none" stroke-width="4"><path d="M80 65h120 M80 65v78 M120 65v78 M160 65v78 M200 65v78 M380 55v88"/><path d="M74 132l6 11 6-11 M114 132l6 11 6-11 M154 132l6 11 6-11 M194 132l6 11 6-11 M374 132l6 11 6-11"/></g>
+<g fill="#173a56" font-family="Arial,sans-serif" font-size="22"><text x="72" y="229">A</text><text x="192" y="229">B</text><text x="372" y="229">C</text><text x="432" y="229">D</text><text x="125" y="49">q</text><text x="390" y="70">P</text><text x="125" y="270">2 m</text><text x="278" y="270">3 m</text><text x="390" y="270">1 m</text><text x="526" y="260">T section</text></g>
+<g stroke="#6c7f8d" stroke-width="2"><path d="M80 245H440 M80 238v14 M200 238v14 M380 238v14 M440 238v14"/></g>
+</svg>
