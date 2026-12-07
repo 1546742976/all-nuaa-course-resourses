@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240">
+<rect width="720" height="240" fill="white"/>
+<g fill="none" stroke="#173a56" stroke-width="5"><path d="M120 120H600"/><path d="M120 120l-24 38h48z M600 120l-24 38h48z"/><path d="M90 177h60 M570 177h60"/><circle cx="585" cy="168" r="8"/><circle cx="615" cy="168" r="8"/></g>
+<g fill="none" stroke="#b3261e" stroke-width="5"><path d="M360 32v70"/><path d="M348 88l12 15 12-15"/></g><g fill="none" stroke="#267441" stroke-width="5"><path d="M120 218v-35 M600 218v-35"/><path d="M108 195l12-13 12 13 M588 195l12-13 12 13"/></g>
+<g font-family="Arial,sans-serif" font-size="24" fill="#173a56"><text x="348" y="25">F</text><text x="84" y="118">A</text><text x="610" y="118">B</text><text x="92" y="235">R<tspan baseline-shift="sub" font-size="16">A</tspan></text><text x="575" y="235">R<tspan baseline-shift="sub" font-size="16">B</tspan></text><text x="350" y="158">L</text></g>
+</svg>
