@@ -48,7 +48,7 @@ class Course:
         self.figure_cache={}
     def embedded_figures(self, text):
         """将本课程可编辑题图转为网页内嵌图，不保留额外附件。"""
-        if self.folder.name != '机械设计基础':
+        if self.folder.name not in {'机械设计基础', '信号与线性系统'}:
             return text
         def render(match):
             block=match[1]
@@ -63,7 +63,7 @@ class Course:
             if digest not in self.figure_cache:
                 import pymupdf
                 document=('\\documentclass[tikz,border=3pt]{standalone}\n'
-                          '\\usepackage{ctex}\n\\begin{document}\n'+source+
+                          '\\usepackage{ctex}\n\\definecolor{tealaccent}{HTML}{006D77}\n\\definecolor{navy}{HTML}{1B365D}\n\\definecolor{warnred}{HTML}{9E2A2B}\n\\begin{document}\n'+source+
                           '\n\\end{document}\n')
                 with tempfile.TemporaryDirectory() as tmp:
                     folder=Path(tmp)
@@ -73,7 +73,7 @@ class Course:
                                           cwd=folder,stdout=subprocess.PIPE,
                                           stderr=subprocess.STDOUT,timeout=60)
                     if result.returncode:
-                        raise ValueError('机械设计基础题图生成失败：'+
+                        raise ValueError(f'{self.folder.name}题图生成失败：'+
                                          result.stdout.decode('utf8',errors='replace')[-1200:])
                     with pymupdf.open(folder/'figure.pdf') as doc:
                         png=doc[0].get_pixmap(matrix=pymupdf.Matrix(2,2),alpha=False).tobytes('png')
