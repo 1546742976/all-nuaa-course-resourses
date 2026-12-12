@@ -357,10 +357,11 @@ def convert(md, source, ctx):
                         j += 3
                     else:
                         break
-                if j < N and tokens[j].type != 'heading_open':
+                if j < N and tokens[j].type not in ('heading_open', 'table_open'):
                     box_kind = resume_box
                     out.append('\\begin{' + box_kind + '}[续]\n')
-                resume_box = None
+                if j >= N or tokens[j].type != 'table_open':
+                    resume_box = None
         elif typ == 'thead_close':
             out.append('\n\\midrule\n\\endhead\n')
         elif typ in ('thead_open', 'tbody_open', 'tbody_close', 'tr_open', 'th_open', 'td_open'):
