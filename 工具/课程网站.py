@@ -48,7 +48,7 @@ class Course:
         self.figure_cache={}
     def embedded_figures(self, text):
         """将本课程可编辑题图转为网页内嵌图，不保留额外附件。"""
-        if self.folder.name not in {'机械设计基础', '信号与线性系统', '微分几何', '偏微分方程'}:
+        if self.folder.name not in {'机械设计基础', '信号与线性系统', '微分几何', '偏微分方程', '解析几何', '高等代数', '计算机基础'}:
             return text
         def render(match):
             block=match[1]
@@ -63,7 +63,7 @@ class Course:
             if digest not in self.figure_cache:
                 import pymupdf
                 document=('\\documentclass[tikz,border=3pt]{standalone}\n'
-                          '\\usepackage{ctex}\n\\definecolor{tealaccent}{HTML}{006D77}\n\\definecolor{navy}{HTML}{1B365D}\n\\definecolor{warnred}{HTML}{9E2A2B}\n\\begin{document}\n'+source+
+                          '\\usepackage{ctex}\n\\usetikzlibrary{arrows.meta}\n\\definecolor{tealaccent}{HTML}{006D77}\n\\definecolor{navy}{HTML}{1B365D}\n\\definecolor{warnred}{HTML}{9E2A2B}\n\\begin{document}\n'+source+
                           '\n\\end{document}\n')
                 with tempfile.TemporaryDirectory() as tmp:
                     folder=Path(tmp)
