@@ -15,3 +15,28 @@ header a{color:white}.intro[hidden]{display:none}#map h1{margin-bottom:0}#map-su
 .account-page form:not([hidden]){display:grid;gap:1rem;margin:1.5rem 0}
 .account-page label input{display:block;width:100%;box-sizing:border-box;margin-top:.4rem;padding:.65rem}
 .account-page details{margin-top:1.5rem}
+#study{background:white;border:1px solid #cbd9d5;border-radius:14px;margin:0 0 22px;padding:18px}
+.plan-heading,#days,#study-status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#study h2{font-size:1.1rem;margin:0 0 4px}
+#plan-intro,#study-status{font-size:.92rem;color:#476157;line-height:1.65}
+#phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+#phases button{text-align:left;display:grid;gap:5px;align-content:start}
+#phases small{color:inherit;font-size:.8rem;font-weight:400}
+#study button[aria-pressed=true],#study button[aria-current=step]{background:#176759;color:#fff;border-color:#176759}
+#study-status:not(:empty){margin-top:12px;border-top:1px solid #d4dfdc;padding-top:12px}
+#study-status time{font-variant-numeric:tabular-nums;color:#154d44;font-size:1.12rem;font-weight:bold}
+#study-status time.over{color:#993517}
+#lesson details{margin-top:10px}
+#lesson summary{line-height:1.6;overflow-wrap:anywhere}
+#lesson .rich{padding-top:4px}
+#study a{color:#14574d}
+#method-filters:not([hidden]){display:grid;gap:8px;margin:12px 0}
+#method-filters label{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center;color:#435e54;font-size:.9rem}
+#method-filters select{min-width:0;width:100%;max-width:100%;text-overflow:ellipsis}
+@media(max-width:780px){
+  #study{padding:12px}#phases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #phases button:last-child{grid-column:span 2;display:flex;align-items:center;justify-content:space-between}
+  .intro,header{flex-wrap:wrap;gap:10px;overflow-wrap:anywhere}
+  #course,.intro>div,aside,.paper,#scopes,header a{max-width:100%;min-width:0}
+  #jump{max-width:5rem}.layout{grid-template-columns:minmax(0,1fr)}
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="295" viewBox="0 0 920 295" role="img"><title>三个相互独立的二分判定，每次选一侧赋值后到下一个判定。</title>
+<rect width="920" height="295" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#315779"/></marker></defs>
+<g font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#18385a">
+<polygon points="68,146 142,106 216,146 142,186" fill="#fff5dd" stroke="#a26b15" stroke-width="2.5"/>
+<text x="142" y="153" font-size="20" fill="#18385a">A &gt; 5</text>
+<rect x="80.0" y="14.0" width="124" height="40" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="142" y="40.65" font-size="19" fill="#18385a">X = 10</text>
+<rect x="80.0" y="239.0" width="124" height="40" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="142" y="265.65" font-size="19" fill="#18385a">X = 1</text>
+<path d="M142 106 V55" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="121" y="85" font-size="16" fill="#18385a">真</text>
+<path d="M142 186 V238" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="121" y="216" font-size="16" fill="#18385a">假</text>
+<path d="M204 34 H258 V259 H204" stroke="#315779" stroke-width="2.3" fill="none"/>
+<path d="M258 146 H364" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<polygon points="365,146 439,106 513,146 439,186" fill="#fff5dd" stroke="#a26b15" stroke-width="2.5"/>
+<text x="439" y="153" font-size="20" fill="#18385a">B &gt; 10</text>
+<rect x="377.0" y="14.0" width="124" height="40" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="439" y="40.65" font-size="19" fill="#18385a">Y = 20</text>
+<rect x="377.0" y="239.0" width="124" height="40" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="439" y="265.65" font-size="19" fill="#18385a">Y = 2</text>
+<path d="M439 106 V55" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="418" y="85" font-size="16" fill="#18385a">真</text>
+<path d="M439 186 V238" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="418" y="216" font-size="16" fill="#18385a">假</text>
+<path d="M501 34 H555 V259 H501" stroke="#315779" stroke-width="2.3" fill="none"/>
+<path d="M555 146 H661" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<polygon points="662,146 736,106 810,146 736,186" fill="#fff5dd" stroke="#a26b15" stroke-width="2.5"/>
+<text x="736" y="153" font-size="20" fill="#18385a">C &gt; 15</text>
+<rect x="674.0" y="14.0" width="124" height="40" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="736" y="40.65" font-size="19" fill="#18385a">Z = 30</text>
+<rect x="674.0" y="239.0" width="124" height="40" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="736" y="265.65" font-size="19" fill="#18385a">Z = 3</text>
+<path d="M736 106 V55" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="715" y="85" font-size="16" fill="#18385a">真</text>
+<path d="M736 186 V238" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="715" y="216" font-size="16" fill="#18385a">假</text>
+<path d="M798 34 H852 V259 H798" stroke="#315779" stroke-width="2.3" fill="none"/>
+<path d="M852 146 H912" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<path d="M12 146 H67" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="38" y="128" font-size="16" fill="#18385a">输入</text>
+<text x="887" y="128" font-size="16" fill="#18385a">输出</text>
+</g></svg>

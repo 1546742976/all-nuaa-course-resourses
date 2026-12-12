@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="275" viewBox="0 0 890 275" role="img"><title>数据处理程序。两条路从外线判定分开，长话判定仅在外线路径出现。</title>
+<rect width="890" height="275" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#315779"/></marker></defs>
+<g font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#18385a">
+<rect x="19.0" y="106.0" width="136" height="48" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="87" y="136.65" font-size="19" fill="#18385a">读入号码</text>
+<polygon points="203,130 277,91 351,130 277,169" fill="#fff5dd" stroke="#a26b15" stroke-width="2.5"/>
+<text x="277" y="137" font-size="18" fill="#18385a">外线？</text>
+<polygon points="466,68 540,29 614,68 540,107" fill="#fff5dd" stroke="#a26b15" stroke-width="2.5"/>
+<text x="540" y="75" font-size="18" fill="#18385a">长话？</text>
+<path d="M155 130 H202" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<path d="M277 91 V68 H465" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="373" y="55" font-size="17" fill="#18385a">是</text>
+<path d="M277 169 V228 H656" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="407" y="216" font-size="17" fill="#18385a">否</text>
+<path d="M614 68 H638 V41 H656" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="630" y="28" font-size="17" fill="#18385a">是</text>
+<path d="M540 107 V135 H656" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="575" y="126" font-size="17" fill="#18385a">否</text>
+<rect x="657.0" y="18.0" width="118" height="46" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="716" y="47.65" font-size="19" fill="#18385a">长话处理</text>
+<path d="M775 41 H837" stroke="#315779" stroke-width="2.3" fill="none"/>
+<rect x="657.0" y="112.0" width="118" height="46" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="716" y="141.65" font-size="19" fill="#18385a">市话处理</text>
+<path d="M775 135 H837" stroke="#315779" stroke-width="2.3" fill="none"/>
+<rect x="657.0" y="205.0" width="118" height="46" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="716" y="234.65" font-size="19" fill="#18385a">内线处理</text>
+<path d="M775 228 H837" stroke="#315779" stroke-width="2.3" fill="none"/>
+<path d="M837 41 V228 M837 135 H883" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="862" y="120" font-size="16" fill="#18385a">结束</text>
+</g></svg>

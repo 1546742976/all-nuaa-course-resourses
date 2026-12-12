@@ -9,6 +9,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from 考前题册 import read_book, import_book, check_plan, history_links
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "practice"
@@ -18,6 +19,10 @@ HEAD = re.compile(r'^(#{2,6})\s+(.+)$', re.M)
 ANSWER = re.compile(r'(?:^[ \t]*|(?=\*\*(?:答|解|证明|参考|说明))|(?=【(?:解|答|证明)】))(?:#{3,6} |[*]{1,2})?(?:【[^】\n]*(?:答|解|证明|推导|核算|课件结果)[^】\n]*】|(?:课件答案要点|整理补解|整理推导|原页解法转写|解题要点|参考说明|来源答案|原资料解释|原资料解答|原答要点|原页解法|答案提示|参考答案|说明|解答|答案|解法|解析|解题过程|解题思路|证明|解|答)(?=[（(。：:*　 \n])(?:[（(][^）)\n]*[）)])?[。:：]?(?:\*\*)?[：:]?)', re.M)
 SUB = re.compile(r'^(?:(?:#{4,6} |\*\*)第\s*(\d+)\s*题|(\d+)[.．、]\s+)', re.M)
 LINK = re.compile(r'(!?)\[([^\]\n]*)\]\(([^)\n]+)\)')
+# TeX 中的方括号和坐标、程序中的下标及函数调用都可能形似 Markdown 链接。
+PROTECTED = re.compile(r'^\x60{3}[^\n]*\n[\s\S]*?^\x60{3}[ \t]*$|'
+                       r'\x60[^\x60\n]*\x60|(?<!\\)\$\$[\s\S]+?(?<!\\)\$\$|'
+                       r'(?<!\\)\$[^$\n]+?(?<!\\)\$', re.M)
 ASSET_TYPES = {'.svg','.png','.jpg','.jpeg','.webp','.gif'}
 def slug(s):
     return hashlib.sha256(s.encode()).hexdigest()[:14]
@@ -46,43 +51,64 @@ class Course:
         self.refs=[]
         self.links={}
         self.figure_cache={}
+        self.exam_edition=False
     def embedded_figures(self, text):
         """将本课程可编辑题图转为网页内嵌图，不保留额外附件。"""
-        if self.folder.name not in {'机械设计基础', '信号与线性系统', '微分几何', '偏微分方程', '解析几何', '高等代数', '计算机基础', '固体物理'}:
+        if r'\begin{tikzpicture}' not in text or not (
+                self.exam_edition or self.folder.name in {'机械设计基础', '大学物理'}):
             return text
         def render(match):
             block=match[1]
-            picture=re.search(r'\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}',block)
-            if not picture:
+            pictures=re.findall(r'\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}',block)
+            if not pictures:
                 layout=re.sub(r'\\(?:Needspace|needspace)\{[^{}]*\}|\\(?:par|newpage|clearpage|pagebreak)\b','',block)
                 if not layout.strip():
                     return ''
                 return match[0]
-            source=picture[0]
+            return '\n\n'.join(render_picture(source) for source in pictures)
+        def render_picture(source):
             digest=hashlib.sha256(source.encode('utf8')).hexdigest()
             if digest not in self.figure_cache:
                 import pymupdf
                 document=('\\documentclass[tikz,border=3pt]{standalone}\n'
-                          '\\usepackage{ctex}\n\\usepackage{amsmath}\n\\usetikzlibrary{arrows.meta}\n\\definecolor{softbg}{HTML}{F4F7FA}\n\\definecolor{tipbg}{HTML}{F0F7F7}\n\\definecolor{tealaccent}{HTML}{006D77}\n\\definecolor{navy}{HTML}{1B365D}\n\\definecolor{warnred}{HTML}{9E2A2B}\n\\begin{document}\n'+source+
+                          '\\usepackage{ctex,amsmath,amssymb,bm}\n'
+                          '\\definecolor{navy}{HTML}{1B365D}\n'
+                          '\\definecolor{tealaccent}{HTML}{006D77}\n'
+                          '\\usetikzlibrary{arrows.meta,arrows,positioning,calc,shapes,decorations.pathmorphing}\n'
+                          '\\begin{document}\n'+source+
                           '\n\\end{document}\n')
-                with tempfile.TemporaryDirectory() as tmp:
-                    folder=Path(tmp)
-                    (folder/'figure.tex').write_text(document,encoding='utf8')
-                    result=subprocess.run(['xelatex','-no-shell-escape','-halt-on-error',
-                                           '-interaction=nonstopmode','figure.tex'],
-                                          cwd=folder,stdout=subprocess.PIPE,
-                                          stderr=subprocess.STDOUT,timeout=60)
-                    if result.returncode:
-                        raise ValueError(f'{self.folder.name}题图生成失败：'+
-                                         result.stdout.decode('utf8',errors='replace')[-1200:])
-                    with pymupdf.open(folder/'figure.pdf') as doc:
-                        png=doc[0].get_pixmap(matrix=pymupdf.Matrix(2,2),alpha=False).tobytes('png')
+                # 图的前导、内容或导出精度变化时都需重新编译。缓存不进入发布目录。
+                folder_cache=ROOT/'tmp'/'课程题图库'
+                folder_cache.mkdir(parents=True,exist_ok=True)
+                fingerprint=hashlib.sha256(('png-2x\n'+document).encode('utf8')).hexdigest()
+                target=folder_cache/(fingerprint+'.png')
+                png=target.read_bytes() if target.is_file() else b''
+                if not (png.startswith(b'\x89PNG\r\n\x1a\n') and png.endswith(b'IEND\xaeB\x60\x82')):
+                    png=compile_png(document,pymupdf)
+                    with tempfile.NamedTemporaryFile(dir=folder_cache,delete=False) as out:
+                        out.write(png)
+                    Path(out.name).replace(target)
                 self.figure_cache[digest]=base64.b64encode(png).decode('ascii')
             return '![题图](data:image/png;base64,'+self.figure_cache[digest]+')'
+        def compile_png(document,pymupdf):
+            with tempfile.TemporaryDirectory() as tmp:
+                folder=Path(tmp)
+                (folder/'figure.tex').write_text(document,encoding='utf8')
+                result=subprocess.run(['xelatex','-no-shell-escape','-halt-on-error',
+                                       '-interaction=nonstopmode','figure.tex'],
+                                      cwd=folder,stdout=subprocess.PIPE,
+                                      stderr=subprocess.STDOUT,timeout=60)
+                if result.returncode:
+                    raise ValueError(self.folder.name+'题图生成失败：'+
+                                     result.stdout.decode('utf8',errors='replace')[-1200:])
+                log=(folder/'figure.log').read_text('utf8',errors='replace')
+                if 'Missing character:' in log:
+                    raise ValueError(self.folder.name+'题图缺字 '+log[log.index('Missing character:'):][:150])
+                with pymupdf.open(folder/'figure.pdf') as doc:
+                    return doc[0].get_pixmap(matrix=pymupdf.Matrix(2,2),alpha=False).tobytes('png')
         return re.sub(r'^```(?:\{=latex\}|latex|tex)[ \t]*\r?\n([\s\S]*?)^```[ \t]*$',
                       render,text,flags=re.M)
     def material(self,text):
-        text=re.sub(r'<!--\s*needspace:\d{1,3}pt\s*-->', '', text)
         def replace(m):
             image,label,url=m.groups()
             if image and re.fullmatch(r'data:image/png;base64,[A-Za-z0-9+/=]+',url):
@@ -109,8 +135,15 @@ class Course:
             asset=slug(path.relative_to(ROOT).as_posix())+path.suffix.lower()
             self.links[asset]=path
             return f'![{label}](data/assets/{asset})'
-        return self.embedded_figures(LINK.sub(replace,ANCHOR.sub('',text))).strip()
+        parts = []
+        start = 0
+        for match in PROTECTED.finditer(text):
+            parts.extend((LINK.sub(replace, ANCHOR.sub('', text[start:match.start()])), match[0]))
+            start = match.end()
+        parts.append(LINK.sub(replace, ANCHOR.sub('', text[start:])))
+        return self.embedded_figures(''.join(parts)).strip()
     def lecture(self,text):
+        self.exam_edition = '｜考前讲义' in text.split('\n', 1)[0]
         stack=[]
         pending=[]
         for level,title,raw in heading_parts(text):
@@ -125,6 +158,21 @@ class Course:
             stack.append((level,key,title))
         if not self.notes:
             self.notes['overview']=dict(title='讲义',chapter='讲义',text=self.material(text))
+        if self.exam_edition:
+            # 旧版的多个锚点可能指向同一个知识点，不把别名算成新增考点。
+            groups = re.finditer(r'(?m)^((?:<a id="[\w-]+"></a>\s*)+)### ([KC]-\d+)｜', text)
+            known = set(self.notes)
+            for match in groups:
+                key = match[2]
+                for raw in ANCHOR.findall(match[1]):
+                    alias = raw.upper()
+                    if (alias == key or alias in self.notes[key].get('aliases', [])
+                            or not re.fullmatch(r'[KCP]-\d+',alias)):
+                        continue
+                    if alias in known:
+                        raise ValueError(f'{self.folder.name} 讲义别名冲突 {alias}')
+                    known.add(alias)
+                    self.notes[key].setdefault('aliases', []).append(alias)
     def add(self,qid,title,raw,chapter,meta,file):
         if qid in self.questions:
             self.duplicates.append(f'{file} · {qid}'); return
@@ -189,6 +237,18 @@ class Course:
                 chapter=title; context=raw.strip().split('\n\n')[0]; continue
             if not head.startswith(('## ','### ')): continue
             raw=ANCHOR.sub('',raw).strip()
+            if not raw and not gid:
+                continue
+            if raw.startswith('<!-- 题册资料说明 -->'):
+                key = 'reading-' + (gid[0].upper() if gid else 'q-'+slug(path.stem+'/'+chapter+'/'+title))
+                self.parents[key] = None
+                self.notes[key] = dict(title=title, chapter=chapter,
+                                       text=self.material(raw.removeprefix('<!-- 题册资料说明 -->').strip()))
+                continue
+            stable = re.match(r'<!-- 原题号：([a-zA-Z0-9-]+) -->\s*', raw)
+            if stable:
+                self.add(stable[1],title,raw[stable.end():],chapter,'',path.name)
+                continue
             if chapter=='解答与自测' and paired: continue
             number=re.match(r'(\d+)．',title)
             if chapter.startswith('试题（自编') and number and number[1] in paired:
@@ -255,16 +315,13 @@ class Course:
                     stem=re.sub(r'^\s*([A-H])[\.．、\s]+',r'\1. ',stem,flags=re.M)
                     self.add(f'{m[1]}-{i}-{number[1]}',m[1]+' 选择题',stem+'\n**答案：** '+keys[number[1]],m[1],'', '讲义.md')
 
-EXCLUDED_COURSES = {('生物学', '微生物学教程')}
-
-
 def generate(data, probability):
     data.mkdir(parents=True,exist_ok=True)
     (data/'assets').mkdir(exist_ok=True)
     catalog=[];audit=[]
     for path in sorted((ROOT/'资料').glob('*/*/讲义.md')):
         folder=path.parent
-        if folder.parent.name=='待整理' or (folder.parent.name, folder.name) in EXCLUDED_COURSES: continue
+        if folder.parent.name=='待整理': continue
         text=path.read_text('utf-8-sig')
         # Existing source identifiers survive renames. Persist an explicit ID for a new course without numbered topics.
         explicit=folder/'网站编号.txt'
@@ -275,7 +332,11 @@ def generate(data, probability):
         c=Course(folder,cid,data)
         c.lecture(text)
         books=[p for p in sorted(folder.glob('*.md')) if re.search('题目与解答|填空与单选',p.stem)]
-        if cid=='probability':
+        source = folder / '题目与解答.md'
+        book = read_book(source) if source.is_file() else None
+        if book:
+            plan, groups = import_book(c, book)
+        elif cid=='probability':
             bank=probability(folder)
             c.notes.update(bank['notes'])
             c.questions={q['id']:dict(q,keys=[q['knowledge']]) for q in bank['questions']}
@@ -289,12 +350,44 @@ def generate(data, probability):
             if quizzes.is_file():
                 c.book(quizzes)
         c.finish()
-        from 题册核对 import add_supplements, pdf_index, bind_supplement_pdf
-        for q in c.questions.values():
-            q['origin']='supplement' if folder.name=='热力学与统计物理' or (folder.name=='工程数学' and '**题型：** 自编' in q['stem']) or (folder.name=='统计学' and '**来源：** 自编' in q['stem']) or (folder.name=='微机原理与接口技术' and '**来源：** 自编' in q['stem']) or (folder.name=='工程力学' and '**来源：** 自编' in q['stem']) or (folder.name=='神经网络与深度学习' and '**来源：** 自编' in q['stem']) or (folder.name=='大学物理下（电磁学）' and '**来源：** 自编' in q['stem']) or (folder.name=='机械设计' and '**来源：** 自编' in q['stem']) or (folder.name=='物理光学' and '**来源：** 自编' in q['stem']) or (folder.name=='机械制造技术基础' and '**来源：** 自编' in q['stem']) or (folder.name=='工程热力学' and '**来源：** 自编' in q['stem']) or (folder.name=='继电保护' and '**来源：** 自编' in q['stem']) or (folder.name=='材料力学' and '**来源：** 自编' in q['stem']) or (folder.name=='计算机组成原理' and '**来源：** 自编' in q['stem']) or (folder.name=='Python程序设计' and '**来源：** 自编' in q['stem']) or (folder.name=='Java语言程序设计' and '**来源：** 自编' in q['stem']) or (folder.name=='操作系统' and '**来源：** 自编' in q['stem']) or (folder.name=='数据库系统概论' and '**来源：** 自编' in q['stem']) or (folder.name=='计算机图形学' and '**来源：** 自编' in q['stem']) or (folder.name=='数据结构' and '**来源：** 自编' in q['stem']) or (folder.name=='线性代数' and '**来源：** 自编' in q['stem']) or (folder.name=='常微分方程' and '**来源：** 自编' in q['stem']) or (folder.name=='信息论与编码原理' and '**来源：** 自编' in q['stem']) or (folder.name=='数值分析' and '**来源：** 自编' in q['stem']) or (folder.name=='计算机基础' and '**来源：** 自编' in q['stem']) or (folder.name=='高等代数' and '**来源：** 自编' in q['stem']) or (folder.name=='复变函数' and '**来源：** 自编' in q['stem']) or (folder.name=='解析几何' and '**来源：** 自编' in q['stem']) or (folder.name=='微分几何' and '**来源：** 自编' in q['stem']) or (folder.name=='偏微分方程' and '**来源：** 自编' in q['stem']) or (folder.name=='Web设计' and '**来源：** 自编' in q['stem']) or (folder.name=='固体物理' and '**来源：** 自编' in q['stem']) or (folder.name=='算法设计与分析' and '**来源：** 自编' in q['stem']) or (folder.name=='运筹学' and '**来源：** 自编' in q['stem']) or (folder.name=='电机学' and '**来源：** 自编' in q['stem']) or (folder.name=='理论力学' and '**来源：** 自编' in q['stem']) or (folder.name=='物联网导论' and '**来源：** 自编' in q['stem']) else 'original'
-        pdf=pdf_index(folder,c.questions)
-        coverage=add_supplements(c)
-        bind_supplement_pdf(folder, c.questions, pdf)
+        from 题册核对 import add_supplements, pdf_index, lecture_index
+        if book:
+            check_plan(plan, c.questions, c.notes)
+            lecture_pages = lecture_index(folder, c.notes)
+            coverage = [g for g in groups if any(c.questions[q]['origin']=='supplement' for q in g['questions'])]
+        else:
+            for q in c.questions.values():
+                q['origin']='original'
+        pdf=pdf_index(folder,c.questions,exact=bool(book))
+        if not book:
+            coverage=add_supplements(c)
+        if not book and folder.parent.name != '生物学':
+            # Render a shared exercise once, retaining every topic and historical ID.
+            unique = {}
+            for q in sorted(c.questions.values(), key=lambda item: bool(re.search(r'参见 P-|引用 [PC]-', item['source']))):
+                signature = (q['stem'].strip(), q['analysis'].strip(), q['type'],
+                             tuple(q.get('options', [])), q.get('answer', ''))
+                first = unique.setdefault(signature, q)
+                if first is q:
+                    continue
+                first.setdefault('aliases', []).append(q['id'])
+                first['keys'] = list(dict.fromkeys(first['keys'] + q['keys']))
+                del c.questions[q['id']]
+        if pdf:
+            # Supplements printed in a course booklet have their stable ID in the bookmark.
+            aliases = {alias: q['id'] for q in c.questions.values() for alias in q.get('aliases', [])}
+            mapped = set()
+            for row in pdf['pages']:
+                for heading in row['headings']:
+                    ids = [aliases.get(id, id) for id in heading['questions']]
+                    first = heading['title'].split('｜', 1)[0]
+                    if first in c.questions and first.startswith('S-'):
+                        ids.append(first)
+                        c.questions[first]['pdfPage'] = row['page']
+                    heading['questions'] = list(dict.fromkeys(ids))
+                    mapped.update(heading['questions'])
+            pdf['mappedWebQuestions'] = len(mapped)
+            pdf['unmatchedWebQuestions'] = sorted({aliases.get(id, id) for id in pdf['unmatchedWebQuestions']} - mapped)
         questions=list(c.questions.values())
         counts=Counter()
         for q in questions:
@@ -311,11 +404,23 @@ def generate(data, probability):
         outline=[dict(id=k,title=n['title'],chapter=n['chapter'],parent=c.parents.get(k),count=counts[k]) for k,n in c.notes.items()]
         save(data/(cid+'-outline.json'),outline)
         save(data/(cid+'-notes.json'),c.notes)
-        save(data/(cid+'.json'),dict(title=folder.name,questions=questions))
+        payload = dict(title=folder.name,questions=questions)
+        if book:
+            payload['studyPlan'] = plan
+            history, old_courses = history_links(folder, c.questions, c.notes)
+            if history:
+                payload['historicalRefs'] = history
+        save(data/(cid+'.json'),payload)
         catalog.append(dict(id=cid,title=folder.name,discipline=folder.parent.name,file=cid+'.json',count=len(questions),
-                            partial=bool(c.issues) or folder.name in {'软件工程','机械设计基础','大学物理','热力学与统计物理','发电厂电气部分','工程数学','统计学','微机原理与接口技术','工程力学','神经网络与深度学习','大学物理下（电磁学）','机械设计','物理光学','机械制造技术基础','工程热力学','继电保护','理论力学','物联网导论','材料力学','计算机组成原理','C语言程序设计','Python程序设计','Java语言程序设计','操作系统','数据库系统概论','计算机图形学','数据结构','线性代数','常微分方程','信息论与编码原理','数值分析','计算机基础','高等代数','复变函数','解析几何','微分几何','偏微分方程','Web设计','固体物理','算法设计与分析','运筹学','电机学'}))
+                            partial=bool(c.issues) or folder.name=='大学物理' or folder.name=='机械设计基础' or folder.name=='软件工程'))
         audit.append(dict(course=folder.name,files=c.files,pdf=pdf, supplementGroups=coverage,identified=len(questions)+len(c.issues),
                           published=len(questions),pending=c.issues,references=c.duplicates))
+        if book:
+            audit[-1]['examGroups'] = groups
+            audit[-1]['lecturePages'] = lecture_pages
+            audit[-1]['historicalRefs'] = len(history)
+            if old_courses:
+                catalog[-1]['previousIds'] = old_courses
     save(data/'catalog.json',catalog)
     save(data/'audit.json',audit)
     print(f'{len(catalog)} 门课程，{sum(c["count"] for c in catalog)} 道练习')

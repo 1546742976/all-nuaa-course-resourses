@@ -17,11 +17,24 @@
   </section>
   <section class="intro"><div><small>按科目刷题</small><h1 id="title">课程练习</h1><p id="summary" role="status">正在读取题库…</p></div><select id="course" aria-label="课程" hidden></select></section>
   <p id="sync" role="status"></p>
+  <section id="study" aria-label="两天学习路线" hidden>
+    <div class="plan-heading">
+      <div><h2>考前两天</h2><span id="plan-intro"></span></div>
+      <div id="days" role="group" aria-label="选择学习日"></div>
+    </div>
+    <div id="phases" role="group" aria-label="学习阶段"></div>
+    <div id="study-status" role="status"></div>
+    <div id="lesson"></div>
+  </section>
   <div class="layout" id="workspace" hidden>
     <aside><h2>练习范围</h2><nav id="scopes" aria-label="练习范围"></nav></aside>
     <section class="paper" aria-label="当前练习">
       <div class="line"><small id="position"></small><label>跳至 <select id="jump" aria-label="跳至题目"></select></label></div>
-      <label>题目来源 <select id="origin"><option value="">全部</option><option value="original">原有资料</option><option value="supplement">自编补充</option></select></label>
+      <label>题目来源 <select id="origin"><option value="">全部</option><option value="original">原有资料及改编</option><option value="supplement">自编补充</option></select></label>
+      <div id="method-filters" hidden>
+        <label>知识点<select id="knowledge" aria-label="知识点"></select></label>
+        <label>考法<select id="method" aria-label="考法"></select></label>
+      </div>
       <article id="card"></article>
       <footer><button id="prev">上一题</button><button id="next">下一题</button></footer>
     </section>

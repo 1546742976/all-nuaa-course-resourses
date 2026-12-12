@@ -51,14 +51,112 @@ function button(text, action, primary = false) {
 }
 let bank, store, courseId, list;
 const all = "整科练习", review = "错题重练";
+let planDay, countdown;
+const phaseName = step => step.day + " · " + step.phase;
+const activeStep = () => bank.studyPlan?.find(step => phaseName(step) === store.scope);
+const activeTest = () => activeStep()?.phase === "限时自测" ? store.tests?.[store.scope] : null;
+
+function knowledgeDetails(note, prefix = "") {
+  const details = element("details");
+  const page = note.pdfPage ? " · 讲义第 " + note.pdfPage + " 页" : "";
+  details.append(element("summary", prefix + note.title + page));
+  details.ontoggle = () => {
+    if (details.open && details.childElementCount === 1) details.append(formatted(note.text));
+  };
+  return details;
+}
+
+function startTest(step) {
+  const started = Date.now(), key = phaseName(step);
+  store.tests ??= {};
+  store.tests[key] = {started, end:started + step.minutes * 60000, results:{}};
+  delete store.cursor[key];
+  selectScope(key);
+}
+
+function testStatus(status, step, test) {
+  const ids = step.ids;
+  const marked = ids.filter(id => test.results[id]);
+  const correct = marked.filter(id => test.results[id] === "known").length;
+  const clock = element("time");
+  const finish = marked.length === ids.length;
+  if (finish && !test.finished) test.finished = Date.now();
+  function tick() {
+    const remaining = Math.ceil((test.end - (test.finished || Date.now())) / 1000);
+    const time = Math.abs(remaining);
+    clock.classList.toggle("over", remaining <= 0);
+    clock.textContent = (remaining <= 0 ? "已超时 " : "剩余 ") + Math.floor(time/60) + " 分 " +
+      String(time%60).padStart(2, "0") + " 秒";
+  }
+  tick();
+  if (!test.finished) countdown = setInterval(tick, 1000);
+  status.append(clock);
+  const message = finish
+    ? "本次答对 " + correct + " / " + ids.length + " 题，按题数计 " + Math.round(correct / ids.length * 100) + "%。"
+    : "已判 " + marked.length + " / " + ids.length + " 题。自评题提交后请标记掌握情况。";
+  status.append(element("span", message + "目标 85%。"));
+  if (finish) status.append(button("再测一次", () => startTest(step)));
+}
+
+function renderPlan(step) {
+  clearInterval(countdown);
+  if (!bank.studyPlan?.length) return;
+  $("study").hidden = false;
+  const days = [...new Set(bank.studyPlan.map(s => s.day))];
+  planDay ??= step?.day || days[0];
+  const daily = bank.studyPlan.filter(s => s.day === planDay);
+  $("plan-intro").textContent = planDay === days[0] ? "8 小时 · 从基础学起，独立做完核心题" : "8 小时 · 补变式，限时做题并订正";
+  $("days").replaceChildren();
+  for (const day of days) {
+    const pick = button(day, () => {
+      if (planDay === day && activeStep()?.phase === "基础") return;
+      planDay = day;
+      const foundation = bank.studyPlan.find(s => s.day === day && s.phase === "基础");
+      selectScope(phaseName(foundation));
+    });
+    pick.setAttribute("aria-pressed", String(planDay === day));
+    $("days").append(pick);
+  }
+  $("phases").replaceChildren();
+  for (const part of daily) {
+    const key = phaseName(part);
+    const action = button(part.phase, () => {
+      if (part.phase === "错题复盘") selectScope(review);
+      else if (part.phase === "限时自测" && !store.tests?.[key]) startTest(part);
+      else selectScope(key);
+    });
+    const count = part.phase === "基础" ? part.ids.length + " 个考点"
+      : part.phase === "错题复盘" ? "重做错题" : part.ids.length + " 题";
+    action.append(element("small", part.minutes + " 分钟 · " + count));
+    if (part === step || (part.phase === "错题复盘" && store.scope === review))
+      action.setAttribute("aria-current", "step");
+    $("phases").append(action);
+  }
+  const status = $("study-status");
+  status.replaceChildren();
+  $("lesson").replaceChildren();
+  if (step?.phase === "基础") {
+    status.append(element("strong", store.scope + " · 按顺序展开查看"), button("回到整科练习", () => selectScope(all)));
+    for (const key of step.ids) $("lesson").append(knowledgeDetails(bank.notes[key]));
+    const next = bank.studyPlan.find(s => s.day === step.day && s.phase === "带做与练习");
+    $("lesson").append(button("开始带做与练习", () => { planDay = step.day; selectScope(phaseName(next)); }, true));
+  } else if (activeTest()) testStatus(status, step, activeTest());
+  else if (step) {
+    const done = step.ids.filter(id => store.records[id]?.status).length;
+    status.append(element("span", store.scope + " · 已判 " + done + " / " + step.ids.length + " 题。先尝试，再提交看解答。"));
+  } else if (store.scope === review) status.append(element("span", "先回看对应知识点，合上讲义再做一次。"));
+}
 function save() {
   const q=list?.find(q=>q.id===store.cursor[store.scope]);
   if(q && store.records[q.id])learning.set(courseId,"answer",q.id,store.records[q.id]);
-  const {scope,cursor,queue,pendingReview}=store;
-  learning.set(courseId,"position","resume",{scope,cursor,queue,pendingReview});
+  const {scope,cursor,queue,pendingReview,tests}=store;
+  learning.set(courseId,"position","resume",{scope,cursor,queue,pendingReview,tests});
 }
 function selectScope(scope) {
   store.scope = scope;
+  $("knowledge").value = "";
+  $("method").value = "";
+  if (activeStep() || scope === review) $("origin").value = "";
   if (scope === review) {
     store.queue = bank.questions.filter(q => store.records[q.id]?.status === "wrong").map(q => q.id);
     store.pendingReview = [...store.queue];
@@ -66,10 +164,35 @@ function selectScope(scope) {
   }
   render();
 }
+// Keep a method together in printed order. Secondary topics remain available
+// through the map and the links below each exercise.
+function filterMethods(qs, useGroups) {
+  $("method-filters").hidden = !useGroups;
+  if (!useGroups) return qs;
+  function update(id, items, field, allLabel, label) {
+    const control = $(id), previous = control.value, counts = new Map();
+    for (const q of items) counts.set(q[field], (counts.get(q[field]) || 0) + 1);
+    const options = [new Option(allLabel + " · " + items.length + " 题", "")];
+    for (const [value, count] of counts)
+      options.push(new Option(label(value) + " · " + count + " 题", value));
+    control.replaceChildren(...options);
+    if (counts.has(previous)) control.value = previous;
+    control.disabled = !items.length;
+    return control.value ? items.filter(q => q[field] === control.value) : items;
+  }
+  qs = update("knowledge", qs, "knowledge", "全部知识点", key => bank.notes[key].title);
+  return update("method", qs, "method", "全部考法", name => name);
+}
 function render() {
+  const step = activeStep();
+  if (step) $("origin").value = "";
+  $("origin").disabled = !!step;
+  renderPlan(step);
+  $("workspace").hidden = step?.phase === "基础";
+  if ($("workspace").hidden) { list = []; save(); return; }
   const filtered=bank.questions.filter(q=>!$("origin").value || q.origin===$("origin").value);
   const chapters = [...new Set(bank.questions.map(q => q.chapter))];
-  if (![all, review, ...chapters].includes(store.scope)) store.scope = all;
+  if (!step && ![all, review, ...chapters].includes(store.scope)) store.scope = all;
   const scopeQs = scope => filtered.filter(q => scope === all || (scope === review ? store.records[q.id]?.status === "wrong" : q.chapter === scope));
   $("scopes").replaceChildren();
   for (const scope of [all, review, ...chapters]) {
@@ -80,7 +203,9 @@ function render() {
     btn.setAttribute("aria-current", String(scope === store.scope));
     $("scopes").append(btn);
   }
-  list = store.scope === review ? filtered.filter(q => store.queue?.includes(q.id)) : scopeQs(store.scope);
+  list = step ? step.ids.map(id => bank.byId.get(id))
+    : store.scope === review ? filtered.filter(q => store.queue?.includes(q.id)) : scopeQs(store.scope);
+  list = filterMethods(list, !step && store.scope !== review && bank.questions.some(q => q.method));
   const index = Math.max(0, list.findIndex(q => q.id === store.cursor[store.scope]));
   $("jump").replaceChildren(...list.map((q, i) => new Option(String(i + 1), q.id)));
   $("prev").disabled = index === 0;
@@ -90,35 +215,40 @@ function render() {
   card.replaceChildren();
   if (list.length) {
     const q = list[index];
-    if (store.scope === review && store.pendingReview?.includes(q.id)) {
+    if (store.scope === review && store.pendingReview?.includes(q.id) && store.records[q.id]) {
       Object.assign(store.records[q.id], {submitted:false, draft:""});
       store.pendingReview = store.pendingReview.filter(id => id !== q.id);
     }
     store.cursor[store.scope] = q.id;
     $("jump").value = q.id;
     drawQuestion(card, q);
-  } else card.append(element("p", "当前范围和来源下暂无题目。"));
+  } else card.append(element("p", store.scope === review && !$("origin").value ? "本课暂无错题。" : "当前范围和来源下暂无题目。"));
   save();
 }
 function drawQuestion(card, q) {
-  const r = store.records[q.id] ??= {draft:"", submitted:false};
-  const page=q.pdfPage ? " · 题册 PDF 第 "+q.pdfPage+" 页（题组起页）" : "";
-  const source = element("p", `${q.id} · ${q.kind} · ${q.source}${page}`);
+  const test = activeTest();
+  // Start each test with blank controls. Keep past answers until a new answer is submitted.
+  const fresh = test && store.records[q.id]?.attempt !== test.started;
+  if (fresh) test.drafts ??= {};
+  const r = fresh ? (test.drafts[q.id] ??= {draft:"", submitted:false, attempt:test.started})
+    : (store.records[q.id] ??= {draft:"", submitted:false});
+  const page=q.pdfPage ? " · 题册第 "+q.pdfPage+" 页" + (q.method ? "" : "（题组起页）") : "";
+  const blind = test && !r.submitted;
+  const source = element("p", [q.id, q.kind, !blind && q.role, !blind && q.source].filter(Boolean).join(" · ") + page);
   source.className = "source";
-  card.append(element("h2", q.title), source, formatted(q.stem));
-  const diagram = courseId === "course-k-45000" && {
+  card.append(element("h2", blind ? "限时自测" : q.title), source, formatted(q.stem));
+  const diagrams = courseId === "course-k-45000" && {
     "P-45259-1": ["rectangle-convolution.html", "习题 2-11(a) 矩形卷积交互图", 440],
     "P-45270-1": ["exponential-convolution.html", "指数与阶跃卷积：积分面积与输出", 565],
     "P-45275-1": ["fourier-explorer.html?mode=carrier", "载波调制与频谱搬移", 575],
     "P-45276-1": ["fourier-explorer.html?mode=pulses", "双矩形频谱与复平面相量相加", 1280],
     "P-45277-1": ["convolution-operator.html", "矩形卷积、两次求导与系统输出", 620]
-  }[q.id];
+  };
   const distribution = courseId === "probability" && /^P-440(?:8[4-9]|9[0-8])-1$/.test(q.id);
-  if (diagram || distribution) {
+  const diagram = distribution ? ["distributions.html?question=" + q.id, "概率分布交互图", 565] : diagrams && [q.id, ...(q.aliases || [])].map(id => diagrams[id]).find(Boolean);
+  if (diagram && !blind) {
     const graph = element("iframe");
-    const [src, title, height] = distribution
-      ? ["distributions.html?question=" + q.id, "Probability distribution explorer", 565]
-      : diagram;
+    const [src, title, height] = diagram;
     graph.src = src;
     graph.title = title;
     graph.style.cssText = "display:block;width:100%;border:0;height:" + height + "px";
@@ -127,7 +257,12 @@ function drawQuestion(card, q) {
   const choice = q.type === "single_choice" || q.type === "multi_choice";
   const submit = button("提交答案", () => {
     r.submitted = true;
+    if (fresh) {
+      store.records[q.id] = r;
+      delete test.drafts[q.id];
+    }
     if (choice) r.status = normalizeChoice(r.draft) === normalizeChoice(q.answer) ? "known" : "wrong";
+    if (test && choice) test.results[q.id] ??= r.status;
     render();
   }, true);
   if (choice) {
@@ -173,28 +308,31 @@ function drawQuestion(card, q) {
       const marks = element("div");
       marks.className = "actions";
       for (const [status, label] of [["known","已掌握"],["wrong","需重练"]]) {
-        const mark = button(label, () => { r.status = status; render(); }, r.status === status);
+        const mark = button(label, () => {
+          r.status = status;
+          if (test) test.results[q.id] = status;
+          render();
+        }, r.status === status);
         mark.setAttribute("aria-pressed", String(r.status === status));
         marks.append(mark);
       }
       box.append(marks);
     }
-    box.append(button("重新作答", () => { r.draft = ""; r.submitted = false; render(); }));
+    if (!test) box.append(button("重新作答", () => { r.draft = ""; r.submitted = false; render(); }));
     card.append(box);
     card.append(aiPanel(q, courseId, bank.title, r.draft));
   }
+  if (blind) return;
   for(const key of q.keys ?? [q.knowledge]){
-  const note = bank.notes[key];
-  if(!note)continue;
-  const details = element("details");
-  details.append(element("summary", "查看对应知识点 · " + note.title));
-  details.ontoggle = () => { if (details.open && details.childElementCount === 1) details.append(formatted(note.text)); };
-  card.append(details);
+    const note = bank.notes[key];
+    if (note) card.append(knowledgeDetails(note, "查看对应知识点 · "));
   }
 }
 function go(id) { store.cursor[store.scope] = id; render(); }
 $("jump").onchange = e => go(e.target.value);
 $("origin").onchange = render;
+$("knowledge").onchange = () => { $("method").value = ""; render(); };
+$("method").onchange = render;
 for (const [id, step] of [["prev",-1],["next",1]]) {
   $(id).onclick = () => go(list[$("jump").selectedIndex + step].id);
 }
@@ -217,34 +355,62 @@ async function start() {
     link.href=profile.href;
   }
   if(!requested){await showMap(catalog);return;}
-  const course = catalog.find(c => c.id === requested) ?? catalog[0];
+  const course = catalog.find(c => c.id === requested || c.previousIds?.includes(requested));
+  if (!course) {
+    $("summary").textContent = "这个课程链接已失效，请从导图重新选择。";
+    await showMap(catalog);
+    return;
+  }
   courseId = course.id;
   if(!account.active()){
     location.replace(loginLink());return;
   }
   bank = await json("data/" + course.file);
   bank.notes = await lecture(course);
-  let ref=params.get("ref");
+  const aliasIds = new Map(bank.questions.flatMap(q => (q.aliases || []).map(id => [id, q.id])));
+  const noteIds = new Map(Object.entries(bank.notes).flatMap(([key, note]) => (note.aliases || []).map(id => [id, key])));
+  const originalRef = params.get("ref");
+  const related = Object.hasOwn(bank.historicalRefs || {}, originalRef) ? bank.historicalRefs[originalRef] : null;
+  let ref = related || originalRef;
+  if (related) {
+    const notice = element("p", "旧题 " + originalRef + " 已归入" +
+      (bank.notes[related] ? "知识点 " : "代表题 ") + related + "。练习成绩仍按原题号保留。");
+    notice.className = "history-link";
+    $("workspace").before(notice);
+  }
+  ref = aliasIds.get(ref) || noteIds.get(ref) || ref;
   if(ref && !bank.notes[ref] && !bank.questions.some(q=>q.id===ref)){
     if(bank.notes["reading-"+ref])ref="reading-"+ref;
-    else ref=bank.questions.find(q=>q.id.startsWith(ref+"-"))?.id ?? ref;
+    else ref=bank.questions.find(q=>[q.id, ...(q.aliases || [])].some(id=>id.startsWith(ref+"-")))?.id ?? ref;
   }
-  const topic=params.get("topic") ?? (bank.notes[ref]?ref:null);
+  const requestedTopic = related ? null : params.get("topic");
+  const topic=noteIds.get(requestedTopic) ?? requestedTopic ?? (bank.notes[ref]?ref:null);
   if(topic){
     const rows=await outline(course);
     const wanted=new Set([topic]);
     for(const row of rows)if(wanted.has(row.parent))wanted.add(row.id);
     bank.questions=bank.questions.filter(q=>(q.keys??[q.knowledge]).some(k=>wanted.has(k)));
+    if (bank.studyPlan) {
+      const back = element("a", "返回这门课的两天学习路线");
+      back.href = "?course=" + encodeURIComponent(courseId);
+      $("workspace").before(back);
+      delete bank.studyPlan;
+    }
   }
+  bank.byId = new Map(bank.questions.map(q => [q.id, q]));
   store = {scope:all, records:{}, cursor:{}, queue:[]};
-  await Promise.all([learning.load(courseId),learning.load("")]);
-  Object.assign(store,learning.read(courseId,"position","resume")||{});
+  const courseIds = [courseId, ...(course.previousIds || [])];
+  await Promise.all([...courseIds, ""].map(id => learning.load(id)));
+  const saved = (kind, id) => courseIds.map(key => learning.read(key,kind,id)).find(Boolean);
+  Object.assign(store,structuredClone(saved("position","resume")||{}));
   for(const q of bank.questions){
-    const record=learning.read(courseId,"answer",q.id);
+    const record=[q.id, ...(q.aliases || [])].map(id=>saved("answer",id) || store.records?.[id]).find(Boolean);
     if(record)store.records[q.id]=structuredClone(record);
   }
   store.cursor=structuredClone(store.cursor||{});
-  store.queue=Array.from(store.queue||[]);
+  for (const scope of Object.keys(store.cursor)) store.cursor[scope] = aliasIds.get(store.cursor[scope]) || store.cursor[scope];
+  store.queue=[...new Set((store.queue || []).map(id => aliasIds.get(id) || id))];
+  if (store.pendingReview) store.pendingReview=[...new Set(store.pendingReview.map(id => aliasIds.get(id) || id))];
   if(topic || ref)store.scope=all;
   if(ref && bank.questions.some(q=>q.id===ref))store.cursor[all]=ref;
   $("title").textContent = course.title;

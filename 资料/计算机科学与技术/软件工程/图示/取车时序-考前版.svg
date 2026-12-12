@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="332" viewBox="0 0 890 332" role="img"><title>按取车成功情景简化的时序图，时间从上向下。</title>
+<rect width="890" height="332" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#315779"/></marker></defs>
+<g font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#18385a">
+<rect x="17.0" y="9.0" width="126" height="44" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="80" y="37.65" font-size="19" fill="#18385a">客户</text>
+<path d="M80 53 V322" stroke="#315779" stroke-width="2.3" fill="none" stroke-dasharray="7 5"/>
+<rect x="194.0" y="9.0" width="126" height="44" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="257" y="37.65" font-size="19" fill="#18385a">工作人员</text>
+<path d="M257 53 V322" stroke="#315779" stroke-width="2.3" fill="none" stroke-dasharray="7 5"/>
+<rect x="381.0" y="9.0" width="126" height="44" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="444" y="37.65" font-size="19" fill="#18385a">申请表</text>
+<path d="M444 53 V322" stroke="#315779" stroke-width="2.3" fill="none" stroke-dasharray="7 5"/>
+<rect x="562.0" y="9.0" width="126" height="44" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="625" y="37.65" font-size="19" fill="#18385a">工作记录</text>
+<path d="M625 53 V322" stroke="#315779" stroke-width="2.3" fill="none" stroke-dasharray="7 5"/>
+<rect x="747.0" y="9.0" width="126" height="44" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="810" y="37.65" font-size="19" fill="#18385a">车辆</text>
+<path d="M810 53 V322" stroke="#315779" stroke-width="2.3" fill="none" stroke-dasharray="7 5"/>
+<path d="M80 92 H257" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<rect x="107" y="69" width="122" height="20" fill="#ffffff"/>
+<text x="168" y="85" font-size="17" fill="#18385a">请求取车</text>
+<path d="M257 129 H444" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<rect x="289" y="106" width="122" height="20" fill="#ffffff"/>
+<text x="350" y="122" font-size="17" fill="#18385a">核对取车通知</text>
+<path d="M444 166 H257" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="289" y="143" width="122" height="20" fill="#ffffff"/>
+<text x="350" y="159" font-size="17" fill="#18385a">核对通过</text>
+<path d="M80 203 H257" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<rect x="107" y="180" width="122" height="20" fill="#ffffff"/>
+<text x="168" y="196" font-size="17" fill="#18385a">付款</text>
+<path d="M257 240 H625" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<rect x="380" y="217" width="122" height="20" fill="#ffffff"/>
+<text x="441" y="233" font-size="17" fill="#18385a">填写工作记录</text>
+<path d="M257 277 H810" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<rect x="472" y="254" width="122" height="20" fill="#ffffff"/>
+<text x="533" y="270" font-size="17" fill="#18385a">修改车辆状态</text>
+<path d="M257 314 H80" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<rect x="107" y="291" width="122" height="20" fill="#ffffff"/>
+<text x="168" y="307" font-size="17" fill="#18385a">通知取车</text>
+</g></svg>

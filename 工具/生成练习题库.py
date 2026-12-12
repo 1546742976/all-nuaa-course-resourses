@@ -1,4 +1,4 @@
-"""从课程 Markdown 生成静态练习数据。仅使用 Python 标准库。"""
+"""从课程 Markdown 和 PDF 书签生成静态练习数据。"""
 import argparse
 import json
 import re
@@ -126,6 +126,15 @@ def probability(folder):
 
 def management_sample():
     folder = MATERIAL / "管理学" / "管理学"
+    from 课程网站 import Course
+    from 考前题册 import read_book, import_book
+    book = read_book(folder / "题目与解答.md")
+    if book:
+        course = Course(folder, "sample", WEB / "data")
+        course.lecture((folder / "讲义.md").read_text("utf-8-sig"))
+        import_book(course, book)
+        q = next(iter(course.questions.values()))
+        return dict(title=folder.name, notes={k: course.notes[k] for k in q["keys"]}, questions=[q])
     notes = read_notes(folder)
     text = ANCHOR.sub('', (folder / "题目与解答.md").read_text("utf8"))
     group, body = next(sections(text, r'^### (P-\d+)｜(.+)$'))

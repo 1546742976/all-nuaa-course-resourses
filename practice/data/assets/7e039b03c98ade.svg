@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="285" viewBox="0 0 900 285" role="img"><title>程控电话的调用结构，连线表示直接调用。</title>
+<rect width="900" height="285" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#315779"/></marker></defs>
+<g font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#18385a">
+<rect x="352.5" y="14.0" width="195" height="48" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="450" y="44.65" font-size="19" fill="#18385a">程控电话系统</text>
+<rect x="108.0" y="99.0" width="170" height="48" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="193" y="129.65" font-size="19" fill="#18385a">得到合法号码</text>
+<rect x="558.0" y="99.0" width="170" height="48" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="643" y="129.65" font-size="19" fill="#18385a">分类处理</text>
+<path d="M450 62 V79 H193 V98 M450 79 H643 V98" stroke="#315779" stroke-width="2.3" fill="none"/>
+<rect x="33.0" y="197.0" width="142" height="50" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="104" y="228.65" font-size="19" fill="#18385a">得到电话号码</text>
+<rect x="210.0" y="197.0" width="142" height="50" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="281" y="228.65" font-size="19" fill="#18385a">检查号码</text>
+<rect x="395.0" y="197.0" width="142" height="50" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="466" y="228.65" font-size="19" fill="#18385a">内线处理</text>
+<rect x="572.0" y="197.0" width="142" height="50" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="643" y="228.65" font-size="19" fill="#18385a">市话处理</text>
+<rect x="749.0" y="197.0" width="142" height="50" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="820" y="228.65" font-size="19" fill="#18385a">长话处理</text>
+<path d="M193 147 V171 H104 V197 M193 171 H281 V197 M643 147 V197 M466 197 V171 H820 V197" stroke="#315779" stroke-width="2.3" fill="none"/>
+<text x="453" y="276" font-size="17" fill="#18385a">下层的发送信息模块省略</text>
+</g></svg>

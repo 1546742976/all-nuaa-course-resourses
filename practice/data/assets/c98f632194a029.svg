@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 500" role="img" aria-labelledby="title desc">
-<title id="title">电视机目标规划的工时范围</title><desc id="desc">横轴彩色电视机数量，纵轴黑白电视机数量。前两级最优区域为第一象限中两条直线x加y等于40和50之间的区域。需求参考线分别为x等于24与y等于30。候选点20、30与24、26在50线，后者加权缺口更小。</desc><rect width="950" height="500" fill="white"/>
-<polygon points="80,180 80,120 380,420 320,420" fill="#dcefeb"/>
-<g stroke="#1b365d" fill="none" stroke-width="3"><line x1="80" y1="420" x2="435" y2="420"/><line x1="80" y1="420" x2="80" y2="62"/></g><g fill="#1b365d"><polygon points="435,420 423,414 423,426"/><polygon points="80,62 74,74 86,74"/></g>
-<g stroke="#006d77" fill="none" stroke-width="3"><line x1="80" y1="180" x2="320" y2="420"/><line x1="80" y1="120" x2="380" y2="420"/></g>
-<g stroke="#9e2a2b" fill="none" stroke-width="2"><line x1="224" y1="80" x2="224" y2="420"/><line x1="80" y1="240" x2="410" y2="240"/></g>
-<g fill="#1b365d"><circle cx="200" cy="240" r="6"/><circle cx="224" cy="264" r="7"/></g>
-<g font-family="Microsoft YaHei,sans-serif" fill="#1b365d" font-size="21"><text x="415" y="452">x_c</text><text x="43" y="65">x_b</text><text x="62" y="447">0</text><text x="191" y="228">H</text><text x="232" y="281">E</text><text x="475" y="85" font-size="23" fill="#006d77">前两级目标都达到时：</text><text x="475" y="119">40 ≤ x_c + x_b ≤ 50</text><text x="475" y="155">浅色区域：保留的生产方案</text><text x="475" y="205" fill="#9e2a2b">参考需求：彩色 24，黑白 30</text><text x="475" y="259">H = (20, 30)：加权缺口 8</text><text x="475" y="296">E = (24, 26)：加权缺口 4</text><text x="475" y="351">彩色、黑白各一台耗时 1 小时</text></g></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="286" viewBox="0 0 900 286" role="img"><title>鸟的类关系。空心三角指向一般类，菱形放在整体端。</title>
+<rect width="900" height="286" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#315779"/></marker></defs>
+<g font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#18385a">
+<rect x="369.0" y="14.0" width="130" height="50" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="434" y="45.65" font-size="19" fill="#18385a">动物</text>
+<rect x="369.0" y="108.0" width="130" height="50" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="434" y="139.65" font-size="19" fill="#18385a">鸟</text>
+<rect x="369.0" y="214.0" width="130" height="50" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="434" y="245.65" font-size="19" fill="#18385a">大雁</text>
+<rect x="64.0" y="214.0" width="130" height="50" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="129" y="245.65" font-size="19" fill="#18385a">雁群</text>
+<rect x="683.0" y="108.0" width="130" height="50" fill="#f4f6fb" stroke="#435577" stroke-width="2.5" rx="7"/>
+<text x="748" y="139.65" font-size="19" fill="#18385a">翅膀</text>
+<path d="M434 107 V85 M434 213 V179 M499 133 H683 M194 239 H369" stroke="#315779" stroke-width="2.3" fill="none"/>
+<polygon points="434,65 422,85 446,85" stroke="#315779" stroke-width="2.5" fill="#fff"/><polygon points="434,159 422,179 446,179" stroke="#315779" stroke-width="2.5" fill="#fff"/>
+<polygon points="499,133 515,122 531,133 515,144" stroke="#315779" stroke-width="2" fill="#315779"/><polygon points="194,239 210,228 226,239 210,250" stroke="#315779" stroke-width="2.5" fill="#fff"/>
+<text x="533" y="116" font-size="20" fill="#18385a">1</text>
+<text x="660" y="116" font-size="20" fill="#18385a">2</text>
+</g></svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="270" viewBox="0 0 880 270" role="img"><title>棋局简化状态转移，粗体含义按当前轮到行棋的一方命名。</title>
+<rect width="880" height="270" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#315779"/></marker></defs>
+<g font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#18385a">
+<rect x="253.0" y="30.0" width="178" height="56" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="342" y="64.65" font-size="19" fill="#18385a">轮到白方</text>
+<rect x="253.0" y="179.0" width="178" height="56" fill="#e6f5f3" stroke="#19786d" stroke-width="2.5" rx="10"/>
+<text x="342" y="213.65" font-size="19" fill="#18385a">轮到黑方</text>
+<rect x="675.0" y="15.0" width="156" height="48" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="753" y="45.65" font-size="19" fill="#18385a">黑方胜</text>
+<rect x="675.0" y="108.0" width="156" height="48" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="753" y="138.65" font-size="19" fill="#18385a">平局</text>
+<rect x="675.0" y="201.0" width="156" height="48" fill="#e9f3ff" stroke="#365978" stroke-width="2.5" rx="1"/>
+<text x="753" y="231.65" font-size="19" fill="#18385a">白方胜</text>
+<circle cx="112" cy="58" r="10" fill="#17385b"/>
+<path d="M122 58 H251" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="179" y="44" font-size="17" fill="#18385a">开始</text>
+<path d="M278 86 V178" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="200" y="138" font-size="18" fill="#18385a">白方走子</text>
+<path d="M406 179 V87" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="474" y="131" font-size="18" fill="#18385a">黑方走子</text>
+<path d="M431 43 H674" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="550" y="32" font-size="17" fill="#18385a">白方被将死</text>
+<path d="M431 219 H674" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="550" y="249" font-size="17" fill="#18385a">黑方被将死</text>
+<path d="M431 70 H590 V118 H674" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<path d="M431 192 H590 V146 H674" stroke="#315779" stroke-width="2.3" fill="none" marker-end="url(#arrow)"/>
+<text x="530" y="89" font-size="17" fill="#18385a">僵局</text>
+<text x="530" y="184" font-size="17" fill="#18385a">僵局</text>
+</g></svg>

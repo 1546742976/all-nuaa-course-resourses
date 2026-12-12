@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
-<title id="title">投资方案三的条件决策回推</title><desc id="desc">先投资100万元，自行改进四年。畅销概率0.7时购买技术的后六年期望净收益862万元优于继续改进的444万元；滞销概率0.3时继续改进的120万元优于购买技术的负380万元。期望净收益787.4万元。</desc><rect width="1100" height="430" fill="white"/>
-<g fill="none" stroke="#1b365d" stroke-width="3"><line x1="215" y1="205" x2="340" y2="108"/><line x1="215" y1="205" x2="340" y2="300"/><line x1="550" y1="108" x2="636" y2="108"/><line x1="550" y1="300" x2="636" y2="300"/></g>
-<g font-family="Microsoft YaHei, sans-serif" fill="#1b365d"><rect x="20" y="157" width="195" height="96" rx="8" fill="#f4f7fa" stroke="#1b365d" stroke-width="2"/><text x="42" y="191" font-size="23">先投资 100 万元</text><text x="42" y="225" font-size="23">自行改进四年</text>
-<rect x="340" y="65" width="210" height="86" rx="8" fill="#f0f7f7" stroke="#006d77" stroke-width="2"/><text x="360" y="101" font-size="23">前四年畅销</text><text x="360" y="132" font-size="21">概率 0.7</text>
-<rect x="340" y="257" width="210" height="86" rx="8" fill="#f4f7fa" stroke="#1b365d" stroke-width="2"/><text x="360" y="293" font-size="23">前四年滞销</text><text x="360" y="324" font-size="21">概率 0.3</text>
-<rect x="636" y="35" width="435" height="145" rx="8" fill="#f0f7f7" stroke="#006d77" stroke-width="2"/><text x="657" y="70" font-size="22">后六年比较（万元）</text><text x="657" y="105" font-size="22">购买：862　　不购买：444</text><text x="657" y="145" font-size="23" fill="#006d77">选择购买技术</text>
-<rect x="636" y="227" width="435" height="145" rx="8" fill="#f4f7fa" stroke="#1b365d" stroke-width="2"/><text x="657" y="262" font-size="22">后六年比较（万元）</text><text x="657" y="297" font-size="22">购买：−380　不购买：120</text><text x="657" y="337" font-size="23" fill="#006d77">选择继续改进</text>
-<text x="30" y="410" font-size="23">总期望：0.7 × (320 + 862) + 0.3 × (80 + 120) − 100 = 787.4 万元</text></g></svg>
