@@ -96,30 +96,101 @@ def pdf_index(folder, questions):
     if not path.exists():
         return None
     by_id, by_title = defaultdict(list), defaultdict(list)
+    eligible = {}
     for q in questions.values():
-        if q["source"] in ("期末填空与单选.md","讲义.md"):
+        if q["source"] in ("期末填空与单选.md", "讲义.md"):
             continue
+        eligible[q["id"]] = q
         gid = BOOK_ID.match(q["id"])
         if gid:
             by_id[gid[1].upper()].append(q)
         if q.get("solutionGroup"):
             by_id[q["solutionGroup"]].append(q)
-        by_title[compact(q["title"])].append(q)
+        # 补充题的 title 通常是讲义考点名，不是该题在 PDF 的书签。
+        # 不能因此把题目错误地映射到同名考点页；精确题号或 P 题组仍可匹配。
+        if not (q["source"].startswith("自编补充 · 讲义 ") or
+                q["source"].startswith("补充题册.md · 沿用网页题")):
+            by_title[compact(q["title"])].append(q)
     with pymupdf.open(path) as doc:
-        rows = [dict(page=i+1, headings=[], idsInText=sorted(set(re.findall(r"\b[PC]-\d+",p.get_text()))))
-                for i,p in enumerate(doc)]
-        mapped=set()
-        for level,title,page in doc.get_toc():
+        rows = [dict(page=i+1, headings=[], idsInText=sorted(set(re.findall(r"\b[PC]-\d+", page.get_text()))))
+                for i, page in enumerate(doc)]
+        mapped, recognized, specific = set(), set(), set()
+        parent = None
+        for level, title, page in doc.get_toc():
             if not 1 <= page <= len(rows):
                 continue
-            gid=BOOK_ID.match(title.strip())
-            matches=by_id.get(gid[1].upper(),[]) if gid else by_title.get(compact(title),[])
-            item=dict(title=title,level=level,questions=[q["id"] for q in matches])
+            if parent and level <= parent[0]:
+                parent = None
+            gid = BOOK_ID.match(title.strip())
+            sub = re.match(r"^第\s*(\d+)\s*题(?:\b|[｜：:（(\s]|$)", title.strip())
+            qid = f"{parent[1]}-{sub[1]}" if parent and sub and level == parent[0] + 1 else None
+            child = eligible.get(qid) if qid else None
+            if child is not None and child not in parent[2]:
+                child = None
+            if child is not None:
+                matches = [child]
+                # 子题与题组跨页时，把 audit 的题号从题组标题移到该子题标题。
+                if page != parent[4]:
+                    parent[3]["questions"] = [x for x in parent[3]["questions"] if x != qid]
+                    item = dict(title=title, level=level, questions=[qid])
+                else:
+                    item = dict(title=title, level=level, questions=[])
+                child["pdfPage"] = page
+                specific.add(qid)
+                mapped.add(qid)
+            else:
+                exact = eligible.get(title.strip())
+                matches = [exact] if exact else (by_id.get(gid[1].upper(), []) if gid else by_title.get(compact(title), []))
+                item = dict(title=title, level=level, questions=[q["id"] for q in matches])
+                for q in matches:
+                    if exact:
+                        q["pdfPage"] = page
+                        specific.add(q["id"])
+                    else:
+                        q.setdefault("pdfPage", page)
+                    mapped.add(q["id"])
+                if gid:
+                    if matches:
+                        recognized.add(id(item))
+                    parent = (level, gid[1].upper(), matches, item, page)
             rows[page-1]["headings"].append(item)
-            for q in matches:
-                q.setdefault("pdfPage",page)
-                mapped.add(q["id"])
+        # 只修正有精确题号或子题书签的误匹配；保留独立的试题／解答书签。
+        for row in rows:
+            for heading in row["headings"]:
+                group = BOOK_ID.match(heading["title"].strip())
+                heading["questions"] = [qid for qid in heading["questions"]
+                    if qid not in specific or eligible[qid].get("pdfPage") == row["page"]
+                    or (group and eligible[qid].get("solutionGroup") == group[1].upper())]
         return dict(pages=rows,mappedWebQuestions=len(mapped),
-                    unmatchedWebQuestions=sorted({q["id"] for group in by_title.values() for q in group}-mapped),
+                    unmatchedWebQuestions=sorted(set(eligible)-mapped),
                     unmatchedNumberedHeadings=[dict(page=r["page"],title=h["title"]) for r in rows
-                        for h in r["headings"] if BOOK_ID.match(h["title"]) and not h["questions"]])
+                        for h in r["headings"] if BOOK_ID.match(h["title"]) and not h["questions"] and id(h) not in recognized])
+
+
+def bind_supplement_pdf(folder, questions, pdf):
+    """补充题加入后仅按精确题号书签关联 PDF；未出现书签的题不猜页码。"""
+    if pdf is None:
+        return 0
+    supplements = {qid: q for qid, q in questions.items()
+        if q["source"].startswith("自编补充 · 讲义 ")
+        or q["source"].startswith("补充题册.md · 沿用网页题")}
+    matches = defaultdict(list)
+    for row in pdf["pages"]:
+        for heading in row["headings"]:
+            qid = heading["title"].strip()
+            if qid in supplements:
+                matches[qid].append((row["page"], heading))
+    existing = {qid for row in pdf["pages"] for h in row["headings"] for qid in h["questions"]}
+    added = set()
+    for qid, positions in matches.items():
+        if len({page for page, _ in positions}) != 1:
+            continue  # 同题号书签出现在不同页，不能猜测哪一页。
+        page, heading = positions[0]
+        supplements[qid]["pdfPage"] = page
+        if qid not in heading["questions"]:
+            heading["questions"].append(qid)
+        if qid not in existing:
+            added.add(qid)
+    pdf["mappedWebQuestions"] += len(added)
+    pdf["unmatchedWebQuestions"] = [qid for qid in pdf["unmatchedWebQuestions"] if qid not in added]
+    return len(added)
