@@ -66,6 +66,13 @@ def validate(c, audit):
     bank = load(c["file"])
     questions = bank["questions"]
     validate_plan(c, bank, notes, audit)
+    from 考点分布 import final_map, final_metadata
+    folder = ROOT / "资料" / c["discipline"] / c["title"]
+    finals = final_map(folder, notes, questions)
+    assert bool(c.get("finalTitle")) == bool(finals), (cid, "热点图入口")
+    if finals:
+        assert load(cid + "-final.json") == finals, (cid, "热点图与整理记录不一致")
+        assert all(c.get(k) == v for k, v in final_metadata(folder).items()), (cid, "热点图课程名称")
     ids = {q["id"] for q in questions}
     assert len(ids) == len(questions) == c["count"], (cid, "题量或题号重复")
     parents = {row["id"]: row["parent"] for row in outline}

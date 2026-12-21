@@ -42,6 +42,9 @@ def main():
             with pymupdf.open(folder / file) as doc:
                 links.append(link(folder, file, f'{label} · {len(doc)} 页'))
         links.append(link(folder, '整理记录.md', '来源与缺口'))
+        if info.get("finalTitle"):
+            title = info["finalTitle"] + "（" + title + "）" if title == "数字电子技术" else info["finalTitle"]
+            links.append(f'<a href="https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap={quote(info["id"])}">期末考点热点图（联网）</a>')
         courses.append(f'''<article data-subject="{escape(topic)}"><div><small>{escape(topic)}</small>
 <h2>{escape(title)}</h2><p>第一天 {numbers[0]} 题　第二天 {numbers[1]} 题　全册 {info["count"]} 题</p></div>
 <nav>{"".join(links)}</nav><details><summary>按知识点跳到讲义页 · {len(items)} 项</summary>

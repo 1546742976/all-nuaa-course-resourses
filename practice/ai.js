@@ -2,7 +2,12 @@
 
 const aiSessions = new Map();
 let aiCredential = {endpoint:"", key:""};
-account.signal.addEventListener("abort",()=>{aiSessions.clear();aiCredential={endpoint:"",key:""}});
+const aiRequests = new Set();
+window.addEventListener("pagehide", () => {
+  for (const request of aiRequests) request.abort();
+  aiCredential = {endpoint:"", key:""};
+  for (const input of document.querySelectorAll('.ai-panel input[type="password"]')) input.value = "";
+});
 
 function aiMarkdown(text) {
   // Leave literal code alone. Convert only explicitly marked math.
@@ -85,8 +90,9 @@ function aiPanel(q, course, title, draft) {
     }
     state.busy=true;state.message="正在生成…";draw();
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),120000);
+    aiRequests.add(controller);
     try {
-      const res=await fetch(aiEndpoint(config.endpoint),{method:"POST",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:AbortSignal.any([account.signal,controller.signal]),
+      const res=await fetch(aiEndpoint(config.endpoint),{method:"POST",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:controller.signal,
         headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},
         body:JSON.stringify({model:config.model,messages,stream:false})});
       if(!res.ok)throw Error(res.status===401 || res.status===403?"服务拒绝访问，请检查密钥和模型权限。":"接口返回 HTTP "+res.status+"，请检查地址、模型或额度后重试。");
@@ -99,7 +105,7 @@ function aiPanel(q, course, title, draft) {
       learning.set(course,"ai",q.id,{explanation:state.explanation,turns:state.turns});
     }catch(err){
       state.message=err.name==="AbortError"?"请求超时，请重试。":err instanceof TypeError?"连接失败，请检查网络、接口地址及服务商的跨域设置。":err.message;
-    }finally{clearTimeout(timer);state.busy=false;state.repaint();}
+    }finally{aiRequests.delete(controller);clearTimeout(timer);state.busy=false;state.repaint();}
   }
   function draw(){
     panel.replaceChildren(element("h3","AI 讲解"),aiSettingsBox());

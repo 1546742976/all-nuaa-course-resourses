@@ -316,6 +316,7 @@ class Course:
                     self.add(f'{m[1]}-{i}-{number[1]}',m[1]+' 选择题',stem+'\n**答案：** '+keys[number[1]],m[1],'', '讲义.md')
 
 def generate(data, probability):
+    from 考点分布 import final_map, final_metadata
     data.mkdir(parents=True,exist_ok=True)
     (data/'assets').mkdir(exist_ok=True)
     catalog=[];audit=[]
@@ -413,6 +414,10 @@ def generate(data, probability):
         save(data/(cid+'.json'),payload)
         catalog.append(dict(id=cid,title=folder.name,discipline=folder.parent.name,file=cid+'.json',count=len(questions),
                             partial=bool(c.issues) or folder.name=='大学物理' or folder.name=='机械设计基础' or folder.name=='软件工程'))
+        heatmap = final_map(folder, c.notes, questions)
+        if heatmap:
+            save(data / (cid + '-final.json'), heatmap)
+            catalog[-1].update(final_metadata(folder))
         audit.append(dict(course=folder.name,files=c.files,pdf=pdf, supplementGroups=coverage,identified=len(questions)+len(c.issues),
                           published=len(questions),pending=c.issues,references=c.duplicates))
         if book:

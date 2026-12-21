@@ -46,6 +46,11 @@ async function choose(node, toggle=true){
     if(node.count){
       const link=element("a","开始练习 · "+node.count+" 题");link.href=url;info.append(link);
     }
+    if (c.finalTitle) {
+      const link = element("a", "期末考点热点图");
+      link.href = heatLink(c, node.key);
+      info.append(link);
+    }
     if(c.partial)info.append(element("p","部分内容仍在整理，已核对的题目可练习。"));
     if(node.key){
       const notes=await lecture(c);
@@ -97,7 +102,7 @@ async function searchMap(){
   if(query!==$("map-search").value.trim())return;
   for(const group of nodes)for(const node of group.children){
     const rows=await outline(node.course);
-    const hits=[...(node.title.includes(query)?[{title:node.title}]:[]),...rows.filter(r=>r.title.includes(query))];
+    const hits=[...([node.title, node.course.finalTitle, ...(node.course.searchNames || [])].some(name => name?.includes(query))?[{title:node.title}]:[]),...rows.filter(r=>r.title.includes(query))];
     for(const hit of hits){
       results.append(button(node.title+" · "+hit.title,async()=>{
         expanded.add(group.id);await prepare(node);let target=node;

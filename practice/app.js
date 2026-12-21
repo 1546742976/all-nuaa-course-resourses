@@ -150,7 +150,10 @@ function save() {
   const q=list?.find(q=>q.id===store.cursor[store.scope]);
   if(q && store.records[q.id])learning.set(courseId,"answer",q.id,store.records[q.id]);
   const {scope,cursor,queue,pendingReview,tests}=store;
-  learning.set(courseId,"position","resume",{scope,cursor,queue,pendingReview,tests});
+  // A topic opened from the heatmap is a subset. Keep the full course bookmark.
+  if (!new URLSearchParams(location.search).has("topic")) {
+    learning.set(courseId,"position","resume",{scope,cursor,queue,pendingReview,tests});
+  }
 }
 function selectScope(scope) {
   store.scope = scope;
@@ -345,15 +348,11 @@ async function start() {
   const catalog = await json("data/catalog.json");
   const params = new URLSearchParams(location.search);
   const requested = params.get("course");
-  const link=$("account-link");
-  link.href=loginLink();
-  await account.ready.catch(()=>{});
-  if(account.active()){
-    link.textContent=account.session.user.email;
-    const profile=new URL(link.href);
-    profile.searchParams.set("action","profile");
-    link.href=profile.href;
+  if (params.has("heatmap")) {
+    await showHeatmap(catalog, params);
+    return;
   }
+  addFinalsLinks(catalog, requested);
   if(!requested){await showMap(catalog);return;}
   const course = catalog.find(c => c.id === requested || c.previousIds?.includes(requested));
   if (!course) {
@@ -362,9 +361,6 @@ async function start() {
     return;
   }
   courseId = course.id;
-  if(!account.active()){
-    location.replace(loginLink());return;
-  }
   bank = await json("data/" + course.file);
   bank.notes = await lecture(course);
   const aliasIds = new Map(bank.questions.flatMap(q => (q.aliases || []).map(id => [id, q.id])));
@@ -400,7 +396,6 @@ async function start() {
   bank.byId = new Map(bank.questions.map(q => [q.id, q]));
   store = {scope:all, records:{}, cursor:{}, queue:[]};
   const courseIds = [courseId, ...(course.previousIds || [])];
-  await Promise.all([...courseIds, ""].map(id => learning.load(id)));
   const saved = (kind, id) => courseIds.map(key => learning.read(key,kind,id)).find(Boolean);
   Object.assign(store,structuredClone(saved("position","resume")||{}));
   for(const q of bank.questions){
@@ -412,16 +407,23 @@ async function start() {
   store.queue=[...new Set((store.queue || []).map(id => aliasIds.get(id) || id))];
   if (store.pendingReview) store.pendingReview=[...new Set(store.pendingReview.map(id => aliasIds.get(id) || id))];
   if(topic || ref)store.scope=all;
+  if (course.finalTitle) {
+    const back = element("a", "查看本课期末考点热点图");
+    back.className = "return-heat";
+    back.href = heatLink(course, topic || bank.byId.get(ref)?.knowledge);
+    $("summary").after(back);
+  }
   if(ref && bank.questions.some(q=>q.id===ref))store.cursor[all]=ref;
-  $("title").textContent = course.title;
-  $("summary").textContent = `${new Set(bank.questions.map(q => q.chapter)).size} 章 · ${bank.questions.length} 道题 · 进度与个人账号同步`;
-  $("course").replaceChildren(...catalog.map(c => new Option(c.title, c.id)));
+  $("title").textContent = course.finalTitle || course.title;
+  document.title = $("title").textContent + " · 课程练习";
+  $("summary").textContent = `${new Set(bank.questions.map(q => q.chapter)).size} 章 · ${bank.questions.length} 道题 · 进度保存在此浏览器`;
+  $("course").replaceChildren(...catalog.map(c => new Option(c.finalTitle || c.title, c.id)));
   $("course").value = courseId;
   $("course").hidden = catalog.length < 2;
   $("course").onchange = e => { location.search = "?course=" + encodeURIComponent(e.target.value); };
   $("workspace").hidden = false;
   if(topic && bank.questions.length && bank.notes[topic]?.text){
-    const detail=element("details");detail.open=!!params.get("ref");
+    const detail=element("details");detail.open=!!params.get("ref") && location.hash !== "#workspace";
     detail.append(element("summary",bank.notes[topic].title),formatted(bank.notes[topic].text));
     $("workspace").before(detail);
   }
@@ -434,5 +436,6 @@ async function start() {
     document.querySelector("main").append(content);return;
   }
   render();
+  if (location.hash === "#workspace") $("workspace").scrollIntoView({block:"start"});
 }
-start().catch(err => { $("summary").textContent = "课程或个人记录加载失败，请检查网络并刷新。"; console.error(err); });
+start().catch(err => { $("summary").textContent = "课程加载失败，请检查网络并刷新。"; console.error(err); });
