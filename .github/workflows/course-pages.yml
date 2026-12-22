@@ -29,6 +29,7 @@ jobs:
           mkdir site
           cp -r practice site/practice
           cp index.html site/
+          python3 工具/打包考前PDF.py
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

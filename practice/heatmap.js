@@ -285,9 +285,13 @@ async function showHeatmap(catalog, params) {
     const github = "https://github.com/1546742976/all-nuaa-course-resourses/";
     const books = element("div");
     books.className = "hm-books";
-    for (const [name, label] of [["讲义","讲义 PDF"], ["题目与解答","题册 PDF"]]) {
-      const link = element("a", label + " ↗");
-      link.href = github + "raw/main/资料/" + folder + "/" + name + ".pdf";
+    for (const [name, label, page] of [
+      ["讲义", "讲义", p.lecturePage],
+      ["题目与解答", "题册", p.exercisePage],
+    ]) {
+      const hasPage = Number.isInteger(page) && page > 0;
+      const link = element("a", label + " PDF" + (hasPage ? " · 第 " + page + " 页" : "") + " ↗");
+      link.href = "../资料/" + folder + "/" + name + ".pdf" + (hasPage ? "#page=" + page : "");
       link.target = "_blank";
       link.rel = "noopener";
       books.append(link);

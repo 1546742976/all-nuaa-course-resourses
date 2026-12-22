@@ -46,6 +46,7 @@ def final_map(folder, notes, questions):
     date = re.search(r"20\d\d-\d\d-\d\d", content)
     require(date, "缺少截止日期")
     links = {q["id"]: q["keys"] for q in questions}
+    pages = {q["id"]: q.get("pdfPage") for q in questions}
     points, topics, chapter = [], [], ""
     active = points
     for line in content.splitlines():
@@ -76,8 +77,11 @@ def final_map(folder, notes, questions):
             share = int(percent[:-1].replace(".", ""))
         else:
             require(percent == score == "—", f"{key} 未估考点不得参与分布")
+        lecture, exercise_page = notes[key].get("pdfPage"), pages[ref]
+        require(all(type(page) is int and page > 0 for page in (lecture, exercise_page)), f"{key} → {ref} 缺少 PDF 页码")
         active.append(dict(key=key, name=k[3], chapter=chapter, state=state, score=marks,
-                           share=share, source=source, detail=detail, ref=ref))
+                           share=share, source=source, detail=detail, ref=ref,
+                           lecturePage=lecture, exercisePage=exercise_page))
     expected = {k for k in notes if k.startswith("K-")}
     seen = {row["key"] for row in points}
     require(seen == expected, f"知识点不完整 {seen ^ expected}")
