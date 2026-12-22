@@ -3,6 +3,7 @@ import base64
 import binascii
 import json
 import re
+import wave
 from collections import Counter
 from pathlib import Path
 from 考前题册 import check_plan, DAYS, PHASES, read_book, history_links
@@ -59,6 +60,19 @@ def validate_plan(c, bank, notes, audit):
             assert q["role"] == ("带做", "独立练习", "综合提分")[idx], (cid, qid, "题目次序")
 
 
+def validate_listening(questions):
+    audio = DATA.parent / "audio" / "english-iv"
+    clips = {q["id"] for q in questions if q["analysis"].startswith("听力原文")}
+    assert clips and all(re.fullmatch(r"P-\d+", k) for k in clips), "听力题号错误"
+    assert clips == {p.stem for p in audio.glob("*.wav")}, "听力题与录音未一一对应"
+    for key in clips:
+        with wave.open(str(audio / (key + ".wav")), "rb") as f:
+            assert f.getnchannels() == 1 and f.getsampwidth() == 2, (key, "语音格式")
+            assert f.getnframes() > 2 * f.getframerate(), (key, "录音过短")
+            samples = f.readframes(f.getnframes())
+            assert len(samples) == 2 * f.getnframes() and any(samples), (key, "录音不完整")
+
+
 def validate(c, audit):
     cid = c["id"]
     notes = load(cid + "-notes.json")
@@ -66,6 +80,8 @@ def validate(c, audit):
     bank = load(c["file"])
     questions = bank["questions"]
     validate_plan(c, bank, notes, audit)
+    if cid == "english-iv":
+        validate_listening(questions)
     from 考点分布 import final_map, final_metadata
     folder = ROOT / "资料" / c["discipline"] / c["title"]
     finals = final_map(folder, notes, questions)

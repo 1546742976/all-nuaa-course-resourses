@@ -2,29 +2,43 @@
 
 先打开题册第 1 页，按当天路线查讲义和练习。题号后的数字是题册页码，解答紧跟题目。
 
-## 2026-12-13｜概率论与数理统计
+## 2026-12-22｜高等数学Ⅱ（1）（原目录 高等数学（上））
 
-40 个知识点 · 79 种考法 · 195 题 · 讲义 23 页 · 题册 47 页
+2025 秋 · 08101120 · 57 个知识点 · 97 种考法 · 238 题 · 讲义 11 页 · 题册 47 页
 
-[讲义 PDF](概率论与数理统计/讲义.pdf) · [题册 PDF](概率论与数理统计/题目与解答.pdf) · [讲义源稿](概率论与数理统计/讲义.md) · [题册源稿](概率论与数理统计/题目与解答.md) · [补充题册](概率论与数理统计/补充题册.md) · [整理记录](概率论与数理统计/整理记录.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1)
+期末课堂回顾，26 项可估。先算幂级数的半径与两端，再做判敛、求和、变限求导和对称积分。前半学期缺回放，极限与微分仍要按上册复习。
 
-## 2026-12-13｜高等数学（上）
+[讲义 PDF](高等数学（上）/讲义.pdf) · [题册 PDF](高等数学（上）/题目与解答.pdf) · [讲义源稿](高等数学（上）/讲义.md) · [题册源稿](高等数学（上）/题目与解答.md) · [补充题源](高等数学（上）/补充题册.md) · [整理记录](高等数学（上）/整理记录.md) · [期末考点分布](高等数学（上）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-43000) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-43000) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%EF%BC%88%E4%B8%8A%EF%BC%89)
 
-42 个知识点 · 81 种考法 · 201 题 · 讲义 10 页 · 题册 46 页
+## 2026-12-22｜概率论与数理统计Ⅱ
 
-[讲义 PDF](高等数学（上）/讲义.pdf) · [题册 PDF](高等数学（上）/题目与解答.pdf) · [讲义源稿](高等数学（上）/讲义.md) · [题册源稿](高等数学（上）/题目与解答.md) · [补充题册](高等数学（上）/补充题册.md) · [整理记录](高等数学（上）/整理记录.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%EF%BC%88%E4%B8%8A%EF%BC%89)
+2026 秋 · 08102070 · 47 个知识点 · 86 种考法 · 209 题 · 讲义 24 页 · 题册 44 页
+
+期末课堂回顾，32 项可估。先练点估计、无偏性与区间，再配一次单总体检验。第三章要能画出积分区域，第五章要会把多个独立误差标准化。
+
+[讲义 PDF](概率论与数理统计/讲义.pdf) · [题册 PDF](概率论与数理统计/题目与解答.pdf) · [讲义源稿](概率论与数理统计/讲义.md) · [题册源稿](概率论与数理统计/题目与解答.md) · [补充题源](概率论与数理统计/补充题册.md) · [整理记录](概率论与数理统计/整理记录.md) · [期末考点分布](概率论与数理统计/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=probability) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=probability) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1)
+
+## 2026-12-22｜解析几何与线性代数
+
+2026 春 · 08130060 · 31 个知识点 · 31 种考法 · 69 题 · 讲义 7 页 · 题册 13 页
+
+期末课堂回顾，24 项可估。先按末课列出的六道计算题练一轮。方程组、坐标换基、正交投影与正交化、基本子空间、对角化判定、正交变换化二次型各做一组。
+
+[讲义 PDF](解析几何与线性代数/讲义.pdf) · [题册 PDF](解析几何与线性代数/题目与解答.pdf) · [讲义源稿](解析几何与线性代数/讲义.md) · [题册源稿](解析几何与线性代数/题目与解答.md) · [整理记录](解析几何与线性代数/整理记录.md) · [期末考点分布](解析几何与线性代数/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=geometry-linear-algebra) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=geometry-linear-algebra) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E8%A7%A3%E6%9E%90%E5%87%A0%E4%BD%95%E4%B8%8E%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0)
+
+## 2026-12-22｜高等数学Ⅱ（2）（原目录 高等数学（下））
+
+2026 春 · 08101630 · 39 个知识点 · 66 种考法 · 147 题 · 讲义 8 页 · 题册 27 页
+
+期末课堂回顾，31 项可估。把练习时间重点留给三重积分、格林补线、高斯补面、一阶线性方程和二阶常系数方程。积分算到最后仍会用到二重积分。
+
+[讲义 PDF](高等数学（下）/讲义.pdf) · [题册 PDF](高等数学（下）/题目与解答.pdf) · [讲义源稿](高等数学（下）/讲义.md) · [题册源稿](高等数学（下）/题目与解答.md) · [补充题源](高等数学（下）/补充题册.md) · [整理记录](高等数学（下）/整理记录.md) · [期末考点分布](高等数学（下）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-48000) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-48000) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%EF%BC%88%E4%B8%8B%EF%BC%89)
 
 ## 2026-12-13｜微分几何
 
 15 个知识点 · 18 种考法 · 37 题 · 讲义 6 页 · 题册 10 页
 
 [讲义 PDF](微分几何/讲义.pdf) · [题册 PDF](微分几何/题目与解答.pdf) · [讲义源稿](微分几何/讲义.md) · [题册源稿](微分几何/题目与解答.md) · [补充题册](微分几何/补充题册.md) · [整理记录](微分几何/整理记录.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E5%BE%AE%E5%88%86%E5%87%A0%E4%BD%95)
-
-## 2026-12-13｜高等数学（下）
-
-27 个知识点 · 54 种考法 · 123 题 · 讲义 8 页 · 题册 26 页
-
-[讲义 PDF](高等数学（下）/讲义.pdf) · [题册 PDF](高等数学（下）/题目与解答.pdf) · [讲义源稿](高等数学（下）/讲义.md) · [题册源稿](高等数学（下）/题目与解答.md) · [补充题册](高等数学（下）/补充题册.md) · [整理记录](高等数学（下）/整理记录.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%EF%BC%88%E4%B8%8B%EF%BC%89)
 
 ## 2026-12-13｜高等代数
 

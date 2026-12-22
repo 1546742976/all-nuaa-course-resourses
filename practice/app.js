@@ -228,6 +228,34 @@ function render() {
   } else card.append(element("p", store.scope === review && !$("origin").value ? "本课暂无错题。" : "当前范围和来源下暂无题目。"));
   save();
 }
+function listeningPractice(q) {
+  const group = element("div");
+  group.className = "listening";
+  const label = element("label", "语速 ");
+  const speed = element("select");
+  for (const rate of [0.8, 1, 1.2]) speed.append(new Option(rate + "×", String(rate)));
+  speed.value = "1";
+  speed.setAttribute("aria-label", "听力语速");
+  label.append(speed);
+  const audio = element("audio");
+  audio.controls = true;
+  audio.preload = "metadata";
+  audio.setAttribute("aria-label", q.id + " 英语听力");
+  const note = element("small", "自编模拟听力 · 合成语音。提交后可查看原文和解析。");
+  audio.addEventListener("error", () => {
+    note.textContent = "音频载入失败。请刷新重试，或提交后查看听力原文。";
+  });
+  audio.src = "audio/english-iv/" + q.id + ".wav";
+  speed.onchange = () => { audio.playbackRate = Number(speed.value); };
+  audio.onratechange = () => {
+    const rate = String(audio.playbackRate);
+    if (![...speed.options].some(o => o.value === rate)) speed.append(new Option(rate + "×", rate));
+    speed.value = rate;
+  };
+  group.append(audio, label, note);
+  return group;
+}
+
 function drawQuestion(card, q) {
   const test = activeTest();
   // Start each test with blank controls. Keep past answers until a new answer is submitted.
@@ -240,6 +268,9 @@ function drawQuestion(card, q) {
   const source = element("p", [q.id, q.kind, !blind && q.role, !blind && q.source].filter(Boolean).join(" · ") + page);
   source.className = "source";
   card.append(element("h2", blind ? "限时自测" : q.title), source, formatted(q.stem));
+  if (courseId === "english-iv" && /^P-\d+$/.test(q.id) && q.analysis.startsWith("听力原文")) {
+    card.append(listeningPractice(q));
+  }
   const diagrams = courseId === "course-k-45000" && {
     "P-45259-1": ["rectangle-convolution.html", "习题 2-11(a) 矩形卷积交互图", 440],
     "P-45270-1": ["exponential-convolution.html", "指数与阶跃卷积：积分面积与输出", 565],
@@ -340,7 +371,7 @@ for (const [id, step] of [["prev",-1],["next",1]]) {
   $(id).onclick = () => go(list[$("jump").selectedIndex + step].id);
 }
 async function json(path) {
-  const res = await fetch(path);
+  const res = await fetch(path, {cache:"no-cache"});
   if (!res.ok) throw new Error(path);
   return res.json();
 }
@@ -408,7 +439,7 @@ async function start() {
   if (store.pendingReview) store.pendingReview=[...new Set(store.pendingReview.map(id => aliasIds.get(id) || id))];
   if(topic || ref)store.scope=all;
   if (course.finalTitle) {
-    const back = element("a", "查看本课期末考点热点图");
+    const back = element("a", "查看本课" + finalLabel(course));
     back.className = "return-heat";
     back.href = heatLink(course, topic || bank.byId.get(ref)?.knowledge);
     $("summary").after(back);

@@ -31,6 +31,7 @@ def main():
         if topic not in disciplines:
             disciplines.append(topic)
         title = info['title']
+        search = " ".join([title, *info.get('searchNames', [])])
         folder = ROOT / '资料' / topic / title
         plan = book['studyPlan']
         numbers = [sum(len(v['ids']) for v in plan[n+1:n+4]) for n in (0, 5)]
@@ -44,8 +45,11 @@ def main():
         links.append(link(folder, '整理记录.md', '来源与缺口'))
         if info.get("finalTitle"):
             title = info["finalTitle"] + "（" + title + "）" if title == "数字电子技术" else info["finalTitle"]
-            links.append(f'<a href="https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap={quote(info["id"])}">期末考点热点图（联网）</a>')
-        courses.append(f'''<article data-subject="{escape(topic)}"><div><small>{escape(topic)}</small>
+            mode = info.get("finalMode", "")
+            label = "结课任务" if "任务" in mode else "绪论测评" if "测评" in mode else "复习范围" if "待核" in mode else "期末考点热点图"
+            links.append(f'<a href="https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap={quote(info["id"])}">{label}（联网）</a>')
+            links.append(f'<a href="https://1546742976.github.io/all-nuaa-course-resourses/practice/?course={quote(info["id"])}">在线刷题</a>')
+        courses.append(f'''<article data-subject="{escape(topic)}" data-aliases="{escape(search)}"><div><small>{escape(topic)}</small>
 <h2>{escape(title)}</h2><p>第一天 {numbers[0]} 题　第二天 {numbers[1]} 题　全册 {info["count"]} 题</p></div>
 <nav>{"".join(links)}</nav><details><summary>按知识点跳到讲义页 · {len(items)} 项</summary>
 <section>{"".join(items)}</section></details></article>''')
@@ -70,10 +74,11 @@ __CARDS__
 </main><script>
 const q=document.querySelector('input'),subject=document.querySelector('select'),rows=[...document.querySelectorAll('article')];
 function filter(){
- const word=q.value.trim().toLowerCase();let count=0;
+ const normalize=s=>s.normalize("NFKC").toLowerCase().replace(/\\s+/g,"");
+ const word=normalize(q.value);let count=0;
  for(const row of rows){
-   const course=row.querySelector('h2').textContent.toLowerCase().includes(word);
-   const hits=[...row.querySelectorAll('section a')].filter(a=>{a.hidden=!course&&!a.textContent.toLowerCase().includes(word);return !a.hidden});
+   const course=normalize(row.querySelector('h2').textContent+' '+row.dataset.aliases).includes(word);
+   const hits=[...row.querySelectorAll('section a')].filter(a=>{a.hidden=!course&&!normalize(a.textContent).includes(word);return !a.hidden});
    row.hidden=!!(subject.value&&row.dataset.subject!==subject.value)||(!course&&!hits.length);
    row.querySelector('details').open=!course&&!row.hidden;
    if(!row.hidden)count++;

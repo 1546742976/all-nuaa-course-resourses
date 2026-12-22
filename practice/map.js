@@ -10,7 +10,7 @@ function cached(cache,key,url){
 }
 function outline(c){return cached(outlines,c.id,"data/"+c.id+"-outline.json")}
 function lecture(c){return cached(lectures,c.id,"data/"+c.id+"-notes.json")}
-function courseNode(c,color){return {id:c.id,title:c.title,course:c,color,level:2,count:c.count}}
+function courseNode(c,color){return {id:c.id,title:c.finalTitle || c.title,course:c,color,level:2,count:c.count}}
 async function prepare(node){
   if(node.level!==2 || node.children)return;
   const items=await outline(node.course), lookup=new Map();
@@ -47,7 +47,7 @@ async function choose(node, toggle=true){
       const link=element("a","开始练习 · "+node.count+" 题");link.href=url;info.append(link);
     }
     if (c.finalTitle) {
-      const link = element("a", "期末考点热点图");
+      const link = element("a", finalLabel(c));
       link.href = heatLink(c, node.key);
       info.append(link);
     }
@@ -98,13 +98,17 @@ function layout(focus){
 async function searchMap(){
   const query=$("map-search").value.trim(),results=$("map-results");results.replaceChildren();
   if(!query)return;
+  const normalize = name => name.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+  const word = normalize(query);
   await Promise.all(courses.map(outline));
   if(query!==$("map-search").value.trim())return;
   for(const group of nodes)for(const node of group.children){
     const rows=await outline(node.course);
-    const hits=[...([node.title, node.course.finalTitle, ...(node.course.searchNames || [])].some(name => name?.includes(query))?[{title:node.title}]:[]),...rows.filter(r=>r.title.includes(query))];
+    const names = [node.title, node.course.title, ...(node.course.searchNames || [])];
+    const hits = names.some(name => normalize(name).includes(word)) ? [{title:node.title}] : [];
+    hits.push(...rows.filter(r => normalize(r.title).includes(word)));
     for(const hit of hits){
-      results.append(button(node.title+" · "+hit.title,async()=>{
+      results.append(button(hit.id ? node.title+" · "+hit.title : node.title,async()=>{
         expanded.add(group.id);await prepare(node);let target=node;
         if(hit.id){
           const find=n=>n.key===hit.id?n:(n.children??[]).map(find).find(Boolean);
@@ -121,6 +125,7 @@ async function showMap(catalog){
   const groups=[...new Set(catalog.map(c=>c.discipline))];
   nodes=groups.map((name,i)=>({id:"group/"+name,title:name,level:1,color:colors[i%colors.length],children:catalog.filter(c=>c.discipline===name).map(c=>courseNode(c,colors[i%colors.length]))}));
   $("map").hidden=false;document.querySelector(".intro").hidden=true;
+  if (mapView.clientWidth < 620) zoom = Math.max(.54, mapView.clientWidth / 624);
   $("map-summary").textContent=groups.length+" 个学科 · "+catalog.length+" 门课程 · 大纲来自仓库讲义";
   $("search-form").onsubmit=e=>{e.preventDefault();searchMap()};
   for(const [id,step] of [["zoom-in",0.15],["zoom-out",-0.15]])$(id).onclick=()=>{zoom=Math.max(.4,Math.min(1.9,zoom+step));layout(selected?.id??"root")};

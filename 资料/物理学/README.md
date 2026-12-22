@@ -2,6 +2,38 @@
 
 先打开题册第 1 页，按当天路线查讲义和练习。题号后的数字是题册页码，解答紧跟题目。
 
+## 2026-12-22｜大学物理Ⅰ（1）
+
+2026 春 · 21101220 · 63 个知识点 · 94 种考法 · 215 题 · 讲义 11 页 · 题册 57 页
+
+期末课堂回顾，34 项可估。优先练热力学循环、带介质的导体、电场能、弯导线安培力和动生电动势。力学和相对论已经考过期中，期末仍会涉及。
+
+[讲义 PDF](大学物理/讲义.pdf) · [题册 PDF](大学物理/题目与解答.pdf) · [讲义源稿](大学物理/讲义.md) · [题册源稿](大学物理/题目与解答.md) · [补充题源](大学物理/补充题册.md) · [整理记录](大学物理/整理记录.md) · [期末考点分布](大学物理/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-2020) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-2020) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86)
+
+## 2026-12-22｜大学物理实验Ⅰ（1）
+
+2026 春 · 21201100 · 30 个知识点 · 30 种考法 · 61 题 · 讲义 6 页 · 题册 12 页
+
+绪论测评回顾，20 项可估。本班按绪论随堂测评和日常实验计分。先练测量分类、卡尺读数、修约、合成不确定度和逐差。图中占比仅用于回顾绪论测评。
+
+[讲义 PDF](大学物理实验Ⅰ（1）/讲义.pdf) · [题册 PDF](大学物理实验Ⅰ（1）/题目与解答.pdf) · [讲义源稿](大学物理实验Ⅰ（1）/讲义.md) · [题册源稿](大学物理实验Ⅰ（1）/题目与解答.md) · [整理记录](大学物理实验Ⅰ（1）/整理记录.md) · [绪论测评](大学物理实验Ⅰ（1）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-lab-i-1) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=physics-lab-i-1) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E5%AE%9E%E9%AA%8C%E2%85%A0%EF%BC%881%EF%BC%89)
+
+## 2026-12-22｜大学物理Ⅰ（2）
+
+2026 秋 · 21101570 · 30 个知识点 · 30 种考法 · 60 题 · 讲义 7 页 · 题册 12 页
+
+期末课堂回顾，30 项可估。先做初相与行波，再练劈尖厚度、缺级计数、测不准和势阱概率。数条纹时，先把可取的整数级次写出来。
+
+[讲义 PDF](大学物理Ⅰ（2）/讲义.pdf) · [题册 PDF](大学物理Ⅰ（2）/题目与解答.pdf) · [讲义源稿](大学物理Ⅰ（2）/讲义.md) · [题册源稿](大学物理Ⅰ（2）/题目与解答.md) · [整理记录](大学物理Ⅰ（2）/整理记录.md) · [期末考点分布](大学物理Ⅰ（2）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-i-2) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=physics-i-2) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E2%85%A0%EF%BC%882%EF%BC%89)
+
+## 2026-12-22｜低维科技与科学史漫谈
+
+2026 春 · 013K0010 · 28 个知识点 · 28 种考法 · 56 题 · 讲义 5 页 · 题册 12 页
+
+结课任务回顾。先完成两次选择题作业的概念复习，再按约 3000 字配图小论文的要求选题、查来源、梳理演进和核对图注。本课未设置卷面概率。
+
+[讲义 PDF](低维科技与科学史漫谈/讲义.pdf) · [题册 PDF](低维科技与科学史漫谈/题目与解答.pdf) · [讲义源稿](低维科技与科学史漫谈/讲义.md) · [题册源稿](低维科技与科学史漫谈/题目与解答.md) · [整理记录](低维科技与科学史漫谈/整理记录.md) · [结课任务](低维科技与科学史漫谈/整理记录.md#exam-distribution) · [复习与练习](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=low-dimensional-science) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=low-dimensional-science) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E4%BD%8E%E7%BB%B4%E7%A7%91%E6%8A%80%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%B2%E6%BC%AB%E8%B0%88)
+
 ## 2026-12-13｜物理光学
 
 23 个知识点 · 30 种考法 · 67 题 · 讲义 8 页 · 题册 16 页
@@ -19,13 +51,6 @@
 25 个知识点 · 25 种考法 · 52 题 · 讲义 8 页 · 题册 15 页
 
 [讲义 PDF](固体物理/讲义.pdf) · [题册 PDF](固体物理/题目与解答.pdf) · [讲义源稿](固体物理/讲义.md) · [题册源稿](固体物理/题目与解答.md) · [补充题册](固体物理/补充题册.md) · [整理记录](固体物理/整理记录.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%9B%BA%E4%BD%93%E7%89%A9%E7%90%86)
-
-## 2026-12-13｜大学物理
-
-53 个知识点 · 84 种考法 · 195 题 · 讲义 12 页 · 题册 57 页
-
-[讲义 PDF](大学物理/讲义.pdf) · [题册 PDF](大学物理/题目与解答.pdf) · [讲义源稿](大学物理/讲义.md) · [题册源稿](大学物理/题目与解答.md) · [补充题册](大学物理/补充题册.md) · [整理记录](大学物理/整理记录.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86)
-
 
 ## 大学物理下（电磁学）（原版）
 
