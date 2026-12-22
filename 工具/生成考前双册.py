@@ -74,6 +74,17 @@ def cover(title, source, exam, course, version, date, goals, compact=False):
         part = part.replace(r"\hspace{1em}\allowbreak ", r"\hspace{.65em}\allowbreak ")
         part = part.replace("先读指定知识点，再跟着第一题写一遍。练习和自测先遮住解答，写完再核对。","带做题跟着写，独立练习遮住解答。自测计时后再核对，错题先查条件再重做。")
         part = part.replace("__TITLE__",title).replace("__VERSION__",version).replace("__DATE__",date)
+        if "共用原文 · " in exam[1]:
+            part = part.replace("带做题跟着写，独立练习遮住解答。自测计时后再核对，错题先查条件再重做。",
+                                "先看对应阅读原文再作答，遮住解答。限时自测先做阅读，再完成两篇写作。")
+            labels = [qid for step in exam[0] for qid in step["ids"] if qid.startswith("P-")]
+            if labels and all(re.fullmatch(r"P-\d{6}", qid) and qid[:5] == labels[0][:5] for qid in labels):
+                prefix = labels[0][:5]
+                part = re.sub(r"(\\hyperref\[exercise-\d+\]\{)" + prefix, r"\1", part)
+                part = part.replace("编号后的数字是页码。基础栏查讲义，练习栏点击题号跳到本册对应页。",
+                                    "基础栏查讲义。练习题省略前缀 " + prefix + "，编号后的数字是页码。点击题号跳转。")
+                part = part.replace(r"\fontsize{9.4pt}{12pt}", r"\fontsize{9.2pt}{11pt}")
+                part = part.replace(r"\hspace{.65em}", r"\hspace{.55em}")
         return part + r"\clearpage" + "\n" + directory(source,True,compact)
     return (r"{\centering\LARGE\color{navy}\bfseries " + title + r"\par}" + "\n"
             + r"{\centering\small\color{inkgray}" + version + r"\qquad " + date + r"\par}"
@@ -88,7 +99,15 @@ def blocks(body, exam, keep_last=False, keep_topics=False):
     for bit in re.split(r'(?=\\(?:section\{|subsection\{|subsubsection\{|pdfbookmark\[2\]\{))',body):
         bit = bit.strip()
         if bit.startswith(r"\section{"):
-            prefix += bit + "\n"
+            if exam and r"\textbf{共用原文 " in bit:
+                shared = re.search(r"共用原文 .*?([A-Z]\d+)\}", bit)
+                if shared:
+                    bit = bit.replace(r"\textbf{共用原文 ", r"\phantomsection\label{passage-" + shared[1] + r"}\textbf{共用原文 ", 1)
+                # 一篇长文服务一组独立题。原文可分页，不能和第一题塞进同一个不可分页的框。
+                out.append(r"\clearpage\begingroup\linespread{1.04}\fontsize{10.6pt}{14pt}\selectfont" +
+                           "\n" + bit + "\n" + r"\endgroup\clearpage")
+            else:
+                prefix += bit + "\n"
         elif bit.startswith(r"\subsection{"):
             head = re.match(r'\\subsection\{(.+)\}',bit)[1]
             serial += 1
@@ -108,6 +127,11 @@ def blocks(body, exam, keep_last=False, keep_topics=False):
             # 转换器已将长表移至知识框之外。保留长表分页和重复表头，
             # 否则多页分位点表被压进一个不可分页的 minipage 会被裁掉。
             whole = prefix + bit
+            if exam and r"\textbf{共用原文 " in body:
+                whole = re.sub(r"(?m)^阅读 ([A-Z]\d+)。",
+                               lambda m: r"\hyperref[passage-" + m[1] + "]{阅读 " + m[1] + r"（第 \pageref*{passage-" + m[1] + "} 页）}。", whole)
+            if exam and len(re.findall(r"\b[a-zA-Z]{2,}\b", bit)) > 260:
+                whole = r"\linespread{1.03}\fontsize{10.4pt}{13.7pt}\selectfont " + whole
             if r"\begin{longtable}" in whole and whole.count(r"\\") >= 22:
                 whole = whole.replace(r"\begin{knowledgebox}[续]", r"\Needspace{110pt}\begin{knowledgebox}[续]")
                 out.append(r"\Needspace{180pt}" + whole)

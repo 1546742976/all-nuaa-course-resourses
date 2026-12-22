@@ -73,6 +73,47 @@ def validate_listening(questions):
             assert len(samples) == 2 * f.getnframes() and any(samples), (key, "录音不完整")
 
 
+def validate_ielts(bank):
+    """核对本班两套阅读、原词判分和第二天的校内百分制自测。"""
+    passages = bank.get("passages", {})
+    questions = {q["id"]: q for q in bank["questions"]}
+    distribution = {}
+    for name, passage in passages.items():
+        text = passage["text"]
+        labels = re.findall(r"^\*\*([A-Z])\*\*\s+", text, re.M)
+        assert labels and labels == list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"[:len(labels)]), (name, "阅读段落标记")
+        distribution[name] = 0
+    for qid, q in questions.items():
+        name = q.get("passage")
+        if not name:
+            assert not q.get("exactAnswer") and not re.match(r"阅读 R\d+。", q["stem"]), (qid, "缺共用原文")
+            continue
+        assert name in passages and q["chapter"] == passages[name]["title"], (qid, "题目与原文不对应")
+        assert q["stem"].startswith("阅读 " + name + "。"), (qid, "原文编号")
+        distribution[name] += 1
+        if q["type"] == "fill_blank":
+            answer = q.get("exactAnswer", "")
+            assert answer and answer in q["analysis"], (qid, "原词与解析不一致")
+            pattern = r"(?<!\w)" + re.escape(answer) + r"(?!\w)"
+            assert re.search(pattern, passages[name]["text"], re.I), (qid, "原文中缺完整答案")
+            if "ONE WORD ONLY" in q["stem"]:
+                assert len(answer.split()) == 1, (qid, "限填一个词")
+        else:
+            assert q["type"] in ("single_choice", "multi_choice") and q["answer"], (qid, "阅读题无法自动判分")
+            assert not q.get("exactAnswer"), (qid, "选项题混用原词")
+    expected = {f"R{i}": amount for i, amount in enumerate([13, 13, 14] * 2, 1)}
+    assert distribution == expected, ("两套阅读题量", distribution)
+    test = next(step for step in bank["studyPlan"] if step["day"] == "第二天" and step["phase"] == "限时自测")
+    items = [questions[qid] for qid in test["ids"]]
+    assert len(items) == 42, "自测须含 40 道阅读题和两篇写作"
+    assert [q.get("passage") for q in items[:40]] == ["R4"] * 13 + ["R5"] * 13 + ["R6"] * 14, "自测阅读顺序"
+    for i, q in enumerate(items[:40], 1):
+        assert q["title"] == f"自测·阅读 {i:02d}（1.5 分）", (q["id"], "阅读题序或单题分值")
+    for q, title, mark, size in zip(items[40:], ["小作文", "大作文"], [15, 25], [150, 250]):
+        assert q["title"] == f"自测·{title}（{mark} 分）", (q["id"], "作文分值")
+        assert f"Write at least {size} words." in q["stem"], (q["id"], "作文词数提示")
+
+
 def validate(c, audit):
     cid = c["id"]
     notes = load(cid + "-notes.json")
@@ -82,6 +123,8 @@ def validate(c, audit):
     validate_plan(c, bank, notes, audit)
     if cid == "english-iv":
         validate_listening(questions)
+    if cid == "ielts-integrated-1":
+        validate_ielts(bank)
     from 考点分布 import final_map, final_metadata
     folder = ROOT / "资料" / c["discipline"] / c["title"]
     finals = final_map(folder, notes, questions)

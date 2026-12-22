@@ -131,10 +131,20 @@ async function showHeatmap(catalog, params) {
       const mode = button(title, () => {
         if (keys === !grouped) return;
         const next = new URLSearchParams(location.search);
-        const current = next.get("point");
+        const current = selection?.key;
+        if (field === "scoreShare") next.set("metric", "score");
+        else next.delete("metric");
+        if (sortRank) next.set("sort", "rank");
+        else next.delete("sort");
         // 同一编号在两种视图可能代表不同内容，按实际归并关系切换。
         const topic = data.topics.points.find(p => keys ? p.key === current : p.members?.includes(current));
-        const target = keys ? topic?.members?.find(k => k === current) || topic?.members?.[0] : topic?.key;
+        // 回到逐点视图时优先恢复刚才查看的接法或步骤。
+        const previous = params.get("member");
+        const child = topic?.members?.includes(previous) ? previous :
+          topic?.members?.find(k => k === current) || topic?.members?.[0];
+        const target = keys ? child : topic?.key;
+        if (!keys && topic) next.set("member", current);
+        else next.delete("member");
         if (target) next.set("point", target);
         else next.delete("point");
         next.set("view", keys ? "keys" : "topics");
@@ -194,6 +204,16 @@ async function showHeatmap(catalog, params) {
       for (const value of [g.section, g.name, g.count, pct(g.scoreShare)]) tr.insertCell().textContent = value;
     }
     method.append(groups, element("p", "次数是独立考查机会，可对应整题、小问或评分步骤。组合题的分数在所考各点之间平分。原始候选与计算示例见本课整理记录。"));
+    if (data.model.rules?.length) {
+      const list = element("ul");
+      list.className = "hm-requirements";
+      for (const rule of data.model.rules) {
+        const item = element("li");
+        item.append(element("b", rule.kind), document.createTextNode("　" + rule.note + "（" + rule.source + "）"));
+        list.append(item);
+      }
+      method.append(element("strong", "逐条核对的课堂要求"), list);
+    }
     if (data.model.years.length) {
       method.append(element("p", "已参考 " + data.model.years.join("、") + "，两份旧卷的合计权重为 " +
         pct(data.model.historyWeight) + "。样本已用于估算，没有独立试卷用于检验。"));
@@ -351,6 +371,8 @@ async function showHeatmap(catalog, params) {
     caption.append(element("small", p.key), element("span", p.chapter));
     side.append(caption, element("h2", p.name));
     side.scrollTop = 0;
+    const members = p.members || [p.key];
+    const rules = (data.model?.rules || []).filter(rule => rule.keys.some(key => members.includes(key)));
     if (p.probability === null) {
       side.append(element("strong", p.state));
     } else {
@@ -365,7 +387,12 @@ async function showHeatmap(catalog, params) {
         metrics.append(box);
       }
       side.append(metrics);
-      if (p.probability === 1000) side.append(element("small","100% 仅指按上述拟卷假设都会考到。"));
+      if (p.probability === 1000) {
+        const stated = rules.some(r => r.kind === "明确考查" ||
+          (r.kind === "至少一项" && r.keys.every(k => members.includes(k))));
+        side.append(element("small", stated ? "按课堂要求计入每份拟卷。100% 以该要求为前提。" :
+          "100% 仅指按上述拟卷假设都会考到。"));
+      }
       if (Number.isInteger(p.pastHits)) {
         side.append(element("small", "另查往年卷，" + p.pastHits + " / " + data.model.years.length + " 份考到过。"));
       }
@@ -397,6 +424,13 @@ async function showHeatmap(catalog, params) {
       books.append(link);
     }
     side.append(books);
+    for (const rule of rules) {
+      const proof = element("div");
+      proof.className = "hm-evidence";
+      const heading = rule.kind === "至少一项" ? "组内至少考一项" : rule.kind;
+      proof.append(element("b", heading), element("span", rule.note), element("small", rule.source));
+      side.append(proof);
+    }
     if (p.score) {
       const scores = element("dl");
       const labels = ["讲授","例题","复现","强调"];
@@ -444,6 +478,7 @@ async function showHeatmap(catalog, params) {
     side.scrollTop = 0;
     const next = new URLSearchParams({heatmap:course.id, point:p.key});
     if (data.topics) next.set("view", grouped ? "topics" : "keys");
+    if (grouped && p.members?.includes(params.get("member"))) next.set("member", params.get("member"));
     if (showScores) next.set("metric","score");
     if (sortRank) next.set("sort","rank");
     if (location.protocol !== "file:") history.replaceState(null, "", "?" + next);

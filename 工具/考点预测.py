@@ -9,6 +9,7 @@ import re
 OTHER = "待分配"
 GROUP_HEADER = "板块|题组|次数|卷面占比|抽取方式|候选组合"
 PAPER_HEADER = "学年|是否纳入|卷面映射（按原题号依次列出分值及考点）"
+RULE_HEADER = "课堂要求|知识点编号|课次与分秒|课堂依据与边界"
 TOPIC_HEADER = "题型代表号|涵盖的知识点"
 
 def _check(test, message):
@@ -127,6 +128,29 @@ def forecast(text, points, topics=()):
             value = (1 - alpha) * value + alpha * historical / len(samples)
         return _rounded(prob), value, relevant, seen
 
+    # 先核对老师明确规定的范围。组内任选其一时，只要求并集必然出现。
+    rules = []
+    all_points = {p["key"]: p for p in points}
+    for kind, tokens, source, note in _table(text, RULE_HEADER):
+        _check(kind in ("明确考查", "至少一项", "明确排除", "范围说明"), kind)
+        _check(note and re.fullmatch(r"F\d+ \d+:[0-5]\d(?:、F\d+ \d+:[0-5]\d)*", source), source)
+        keys = _keys(tokens, all_points.keys())
+        _check(OTHER not in keys, "课堂要求不能使用待分配")
+        if kind == "明确排除":
+            for key in keys:
+                _check(key not in allowed and all_points[key].get("state") == "范围外", key + " 未按课堂说明排除")
+        elif kind in ("明确考查", "至少一项"):
+            _check(set(keys) <= allowed, tokens + " 漏列课堂考点")
+            if kind == "至少一项":
+                _check(len(keys) > 1, "至少一项需要多个备选考点")
+            sets = [{key} for key in keys] if kind == "明确考查" else [set(keys)]
+            for required in sets:
+                covered = any(all(required.intersection(combo) for combo, _ in choices)
+                              for _, _, _, _, choices in groups)
+                _check(covered, tokens + " 存在整卷漏考的候选组合")
+                _check(evaluate(required)[0] == 1000, tokens + " 历史混合与本场要求冲突")
+        rules.append(dict(kind=kind, keys=keys, source=source, note=note))
+
     def project(rows, membership):
         scores, chapters = {}, {}
         for row in rows:
@@ -182,4 +206,6 @@ def forecast(text, points, topics=()):
             groups=[dict(section=section, name=name, count=count, scoreShare=int(budget * 1000))
                     for section, name, count, budget, _ in groups],
             years=[year for year, use, _ in papers if use], historyWeight=_rounded(alpha))
+        if rules:
+            result["model"]["rules"] = rules
     return result

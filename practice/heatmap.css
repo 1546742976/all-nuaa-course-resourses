@@ -172,3 +172,8 @@ header .brand span{margin:0 5px}
 .hm-terms button[aria-pressed=true]:hover:not(:disabled){color:white;background:#12594e}
 #heatmap .hm-cell[data-level=none]:not(.hm-task){border-style:dashed}
 @media(max-width:370px){.hm-matrix,.hm-detail{padding:9px}.hm-pair>div{padding:6px}}
+.hm-requirements{padding-left:1.4em;margin:6px 0 0;max-width:72ch}
+.hm-requirements li+li{margin-top:.45em}
+.hm-evidence{display:grid;gap:4px;background:#f1f6f5;color:#163d46;border-left:3px solid #36776b;border-radius:0 6px 6px 0;padding:9px 11px;margin:12px 0;line-height:1.6;font-size:.9rem}
+.hm-evidence b,.hm-requirements b{color:#11594f}
+.hm-evidence small{font-size:.8rem;overflow-wrap:anywhere}

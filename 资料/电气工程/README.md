@@ -6,7 +6,7 @@
 
 2026 秋 · 03530020 · 58 个知识点 · 110 种考法 · 244 题 · 讲义 14 页 · 题册 77 页
 
-期末课堂回顾，27 项可估。先练变压器折算、谐振与三相等效，再练二端口匹配、正弦换路和状态方程。卷面计算要标参考方向、有效值与矩阵中的输入项。
+期末课堂回顾，27 项可估。先会从图列状态方程并写成矩阵，再练耦合、谐振与三相。非正弦按频率拆开，二端口先辨开路或短路，换路要让稳态函数和初值取在同一时刻。
 
 [讲义 PDF](电路理论基础/讲义.pdf) · [题册 PDF](电路理论基础/题目与解答.pdf) · [讲义源稿](电路理论基础/讲义.md) · [题册源稿](电路理论基础/题目与解答.md) · [补充题源](电路理论基础/补充题册.md) · [整理记录](电路理论基础/整理记录.md) · [期末考点分布](电路理论基础/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-705001) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-705001) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-705001&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B/%E7%94%B5%E8%B7%AF%E7%90%86%E8%AE%BA%E5%9F%BA%E7%A1%80)
 

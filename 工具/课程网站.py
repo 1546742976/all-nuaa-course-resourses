@@ -408,6 +408,8 @@ def generate(data, probability):
         payload = dict(title=folder.name,questions=questions)
         if book:
             payload['studyPlan'] = plan
+            if getattr(c, 'passages', None):
+                payload['passages'] = c.passages
             history, old_courses = history_links(folder, c.questions, c.notes)
             if history:
                 payload['historicalRefs'] = history

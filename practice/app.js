@@ -80,7 +80,7 @@ function testScale(step) {
   const points = new Map();
   let total = 0;
   for (const id of step.ids) {
-    const match = /^自测·.+（([1-9]\d*)\s*分）$/.exec(bank.byId.get(id)?.title || "");
+    const match = /^自测·.+（([1-9]\d*(?:\.5)?)\s*分）$/.exec(bank.byId.get(id)?.title || "");
     if (!match) return null;
     const value = Number(match[1]);
     total += value;
@@ -91,7 +91,7 @@ function testScale(step) {
 
 function pointsFor(test, id, limit) {
   const saved = test.scores?.[id];
-  if (Number.isInteger(saved) && saved >= 0 && saved <= limit) return saved;
+  if (Number.isInteger(saved * 2) && typeof saved === "number" && saved >= 0 && saved <= limit) return saved;
   return test.results[id] === "known" ? limit : 0;
 }
 
@@ -116,7 +116,21 @@ function testStatus(status, step, test) {
   if (scale) {
     const earned = marked.reduce((n, id) => n + pointsFor(test, id, scale.get(id)), 0);
     const progress = finish ? "本次得分 " : "已判 " + marked.length + " / " + ids.length + " 题，累计 ";
+    const sections = bank.passages ? [
+      ["阅读", ids.filter(id => bank.byId.get(id).passage)],
+      ["小作文", ids.filter(id => !bank.byId.get(id).passage && scale.get(id) === 15)],
+      ["大作文", ids.filter(id => !bank.byId.get(id).passage && scale.get(id) === 25)]
+    ] : [];
+    if (sections.length && sections.every(([, group]) => group.length)) {
+      const detail = sections.map(([name, group]) => {
+        const got = group.reduce((n,id) => n + pointsFor(test, id, scale.get(id)), 0);
+        const max = group.reduce((n,id) => n + scale.get(id), 0);
+        return name + " " + got + "/" + max;
+      });
+      status.append(element("span", detail.join(" · ")));
+    }
     const hint = finish ? (earned >= 85 ? "已达标。" : "可到错题重练回看失分题。")
+      : bank.passages ? "阅读每题 1.5 分，选项与原词自动判分。写作按题后细则自评。"
       : "单选自动判分，主观题按解析自评。";
     status.append(element("span", progress + earned + " / 100 分，目标 85 分。" + hint));
     if (finish) status.append(button("再测一次", () => startTest(step)));
@@ -245,6 +259,12 @@ function render() {
   $("next").disabled = index >= list.length - 1;
   $("position").textContent = list.length ? `${store.scope} · ${index + 1} / ${list.length}` : store.scope;
   const card = $("card");
+  const oldPassage = card.querySelector(".reading-panel");
+  if (oldPassage) {
+    const scroll = oldPassage.querySelector(".reading-text");
+    passageView.set(oldPassage.dataset.passage, {top: scroll.scrollTop, open: oldPassage.open});
+  }
+  card.classList.remove("reading-layout");
   card.replaceChildren();
   if (list.length) {
     const q = list[index];
@@ -286,7 +306,53 @@ function listeningPractice(q) {
   return group;
 }
 
+// 同篇换题和提交后保持阅读位置。原文只保存在本课题库中一次。
+const passageView = new Map();
+function readingQuestion(card, id, passage) {
+  const panel = element("details");
+  panel.className = "reading-panel";
+  const cacheKey = courseId + "/" + id;
+  panel.dataset.passage = cacheKey;
+  const cached = passageView.get(cacheKey);
+  panel.open = cached?.open ?? true;
+  const name = passage.title.split(" · ").at(-1);
+  const heading = element("summary", "原文 " + id + " · " + name);
+  const nav = element("div");
+  nav.className = "reading-nav";
+  nav.setAttribute("role", "group");
+  nav.setAttribute("aria-label", "跳至原文段落");
+  const text = formatted(passage.text);
+  text.classList.add("reading-text");
+  text.tabIndex = 0;
+  text.setAttribute("aria-label", "阅读原文 " + id);
+  for (const paragraph of text.querySelectorAll("p")) {
+    const letter = paragraph.querySelector("strong")?.textContent.trim();
+    if (!/^[A-Z]$/.test(letter || "")) continue;
+    const jump = button(letter, () => {
+      text.scrollTop += paragraph.getBoundingClientRect().top - text.getBoundingClientRect().top - 8;
+      for (const entry of nav.querySelectorAll("button")) entry.removeAttribute("aria-current");
+      jump.setAttribute("aria-current", "location");
+    });
+    jump.setAttribute("aria-label", "第 " + letter + " 段");
+    nav.append(jump);
+  }
+  panel.append(heading, nav, text);
+  const task = element("div");
+  task.className = "reading-task";
+  card.classList.add("reading-layout");
+  card.append(panel, task);
+  if (cached?.top) text.scrollTop = cached.top;
+  return task;
+}
+
+function compareWords(value) {
+  return value.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
 function drawQuestion(card, q) {
+  if (q.passage && bank.passages?.[q.passage]) {
+    card = readingQuestion(card, q.passage, bank.passages[q.passage]);
+  }
   const test = activeTest();
   // 自测保留交卷时的作答。错题重练和普通练习只改最近一次练习。
   const recorded = test?.answers?.[q.id];
@@ -337,6 +403,7 @@ function drawQuestion(card, q) {
       delete test.drafts[q.id];
     }
     if (choice) grade(normalizeChoice(r.draft) === normalizeChoice(q.answer) ? "known" : "wrong");
+    else if (q.exactAnswer) grade(compareWords(r.draft) === compareWords(q.exactAnswer) ? "known" : "wrong");
     render();
   }, true);
   if (choice) {
@@ -366,8 +433,32 @@ function drawQuestion(card, q) {
     input.setAttribute("aria-label", "我的答案");
     input.value = r.draft;
     input.readOnly = r.submitted;
-    input.oninput = () => { r.draft = input.value; save(); };
+    const target = /Write at least (150|250) words\./i.exec(q.stem);
+    const count = element("small");
+    if (q.exactAnswer) {
+      input.placeholder = "填英文原词，保留单复数";
+      input.className = "word-answer";
+      input.spellcheck = false;
+      input.autocomplete = "off";
+    } else if (target) {
+      input.className = "essay-answer";
+      input.lang = "en";
+      input.placeholder = "在这里写英文作文，草稿保存在当前设备";
+      count.className = "word-count";
+      count.setAttribute("aria-live", "polite");
+    }
+    const track = () => {
+      if (q.exactAnswer) submit.disabled = !input.value.trim();
+      if (target) {
+        const words = input.value.match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*|\d+(?:[,.]\d+)*%?/g) || [];
+        count.textContent = "约 " + words.length + " 词 · 至少 " + target[1] + " 词";
+        count.classList.toggle("enough", words.length >= Number(target[1]));
+      }
+    };
+    input.oninput = () => { r.draft = input.value; track(); save(); };
+    track();
     card.append(input);
+    if (target) card.append(count);
   }
   const actions = element("div");
   actions.className = "actions";
@@ -376,9 +467,9 @@ function drawQuestion(card, q) {
   else {
     const box = element("section");
     box.className = "feedback";
-    const heading = choice ? (r.status === "known" ? "回答正确" : "需重练") + " · 答案 " + q.answer : "参考解答";
+    const heading = choice || q.exactAnswer ? (r.status === "known" ? "回答正确" : "需重练") + " · 答案 " + (q.exactAnswer || q.answer) : "参考解答";
     box.append(element("h3", heading), formatted(q.analysis));
-    if (limit && choice) {
+    if (limit && (choice || q.exactAnswer)) {
       box.append(element("p", "本题得分 " + pointsFor(test, q.id, limit) + " / " + limit + " 分"));
     } else if (limit) {
       const field = element("label", "本题得分 ");
@@ -387,7 +478,7 @@ function drawQuestion(card, q) {
       const initial = new Option("请选择", "");
       initial.disabled = true;
       select.append(initial);
-      for (let n = 0; n <= limit; n++) select.append(new Option(n + " 分", String(n)));
+      for (let n = 0; n <= limit; n += Number.isInteger(limit) ? 1 : .5) select.append(new Option(n + " 分", String(n)));
       select.value = test.results[q.id] ? String(pointsFor(test, q.id, limit)) : "";
       select.onchange = () => {
         if (!select.value) return;
@@ -401,7 +492,7 @@ function drawQuestion(card, q) {
       };
       field.append(select, " / " + limit + " 分");
       box.append(field, element("p", "按上方得分点自评，未得满分的题会加入错题重练。"));
-    } else if (!choice) {
+    } else if (!choice && !q.exactAnswer) {
       const marks = element("div");
       marks.className = "actions";
       for (const [status, label] of [["known","已掌握"],["wrong","需重练"]]) {

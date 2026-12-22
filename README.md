@@ -4,7 +4,7 @@
 
 [打开考前速查](考前速查.html) · 用浏览器打开本地文件，搜课程或知识点可直达 PDF。无需登录。
 
-考前版覆盖 85 门课，含计算机组成原理。共 2640 个知识点、3365 组考法、7242 道练习。生物学目录保持原版。
+考前版覆盖 86 门课，含计算机组成原理。共 2677 个知识点、3431 组考法、7386 道练习。生物学目录保持原版。
 
 1. 打开题册第 1 页。按“基础”栏给出的编号和页码查讲义，只读当天所需的定义、公式和适用条件。
 2. 第一天用 2 小时打基础，4 小时跟着带做题写，1 小时独立做变式，30 分钟自测，30 分钟订正。
@@ -12,7 +12,7 @@
 
 [知识点汇编 PDF](知识点汇编.pdf) · [汇编源稿](知识点汇编.md) · [逐课题量和页数](各科题数.csv) · [本地练习页](practice/index.html) · [整理规范](AGENT.md)
 
-[线上刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/) · 全站收录 111 门课、9296 道题，包含原有课程。
+[线上刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/) · 全站收录 112 门课、9440 道题，包含原有课程。
 
 ## 学科导航
 
@@ -41,16 +41,18 @@
 
 [数电期末热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-94001) · [信号与线性系统Ⅲ期末热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-45000)
 
-[2026 秋 · 7 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20秋) · [2026 春 · 8 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20春) · [2025 秋 · 6 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2025%20秋)
+[2026 秋 · 8 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20秋) · [2026 春 · 8 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20春) · [2025 秋 · 6 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2025%20秋)
 
-从首页按学期选课。热点图已接入 21 门课。点章节看考点，点色块查飞天课次、讲解时间和对应练习。点“先练这些”直接做题。点讲义或题册的 PDF 链接可跳到当前考点和例题所在页。如果阅读器打开的是第一页，按链接标出的页码翻页。手机上展开分值和优先练习即可查看细项。
+从首页按学期选课。热点图已接入 22 门课。点章节看考点，点色块查飞天课次、讲解时间和对应练习。点“先练这些”直接做题。点讲义或题册的 PDF 链接可跳到当前考点和例题所在页。如果阅读器打开的是第一页，按链接标出的页码翻页。手机上展开分值和优先练习即可查看细项。
 
 **热点图看考到的概率。** 绿色越深，这个知识点在一份卷子上至少考一次的可能性越高。同卷能考多项，概率不相加。蓝色的“预测分值占比”单独看整卷预计给它多少分。按 100 分折算，含待分配部分合计 100%。总评、教师给的题型分数、任务评分单列。
 
 例如数电的 [555 施密特接法](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-94001&point=K-94115&view=keys)预计有 32% 的机会考到，[预计分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-94001&point=K-94115&view=keys&metric=score)为 1.6%。三种接法取一种来自课堂说明，具体分配来自拟卷假设。每门课可展开查看假设与依据。往期课程只按当时教学回顾，100% 只表示模型里每次都会考到。
 
 - [大学物理Ⅰ（2）不确定关系](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=physics-i-2&ref=P-808091#workspace)补充课件第 136 页的量纲与数量级核算。[整理记录](资料/物理学/大学物理Ⅰ（2）/整理记录.md#exam-distribution)附三份旧卷逐题对应，纳入两份分册可比的试卷。
-- 16 门课按期末复习，其中数电可切换题型和知识点视图。
+- 17 门课按期末复习，其中数电可切换题型和知识点视图。
+- [雅思综合 1](资料/外国语言文学/国际化英语（雅思综合1）/整理记录.md)按飞天课堂和外院教材公示单独收录，学习通未匹配。校内期末阅读 60 分、小作文 15 分、大作文 25 分。[先练一篇阅读](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=ielts-integrated-1&ref=P-800013#workspace)，原文可按段落跳转。第二天的限时自测共 42 题，阅读自动判分，写作按细则自评。训练材料均标出处或自编。
+- [雅思作文主题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=ielts-integrated-1&point=K-80032)按老师提到的三个方向等可能估计。“多样性”出现在单卷的机会为 33.3%，[预计分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=ielts-integrated-1&point=K-80032&metric=score)为 1.0%。只把切题部分归到主题，审题、论证、结构和语言分别计分。
 - [思法](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=ethics-law)进入第二天的限时自测，按 22 题、100 分练习。单选自动判分，主观题可给部分分。[工程图学Ⅳ](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=engineering-graphics-iv)可查装配图、孔和配合的课堂讲评，题册配有自绘图。
 - [大学物理实验Ⅰ（1）](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-lab-i-1)只回顾绪论测评。实验平时成绩另计。
 - [外国美术史](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=art-history)、[低维科技与科学史漫谈](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=low-dimensional-science)、[职业规划](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=career-planning)按结课任务复习。[公民素质通论](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=civic-literacy)保留已讲内容与练习，考核范围待核。四门都不分配笔试概率。

@@ -104,9 +104,10 @@ def parse_item(course, item, body, key, method, chapter):
     before, marker, analysis = body[meta.end():].strip().partition("\n**解答**\n")
     aliases = re.search(r"^<!-- 原号 (.+?) -->$", body, re.M)
     mode = re.search(r"^<!-- 作答 (\w+)(?: ([A-H]+))? -->$", body, re.M)
+    exact = re.search(r"^<!-- 原词 ([A-Za-z]+(?:[ -][A-Za-z]+)*) -->$", body, re.M)
     kind = mode[1] if mode else "short_answer"
     answer = mode[2] if mode and mode[2] else ""
-    stem = re.sub(r"^<!-- (?:作答|原号) .+? -->$", "", before, flags=re.M).strip()
+    stem = re.sub(r"^<!-- (?:作答|原号|原词) .+? -->$", "", before, flags=re.M).strip()
     if not marker or not stem or not analysis.strip() or qid in course.questions:
         raise ValueError(f"{course.folder.name} 缺少题干、解答或重号 {qid}")
     options = []
@@ -123,6 +124,10 @@ def parse_item(course, item, body, key, method, chapter):
              origin="supplement" if meta[2].startswith("自编") else "original",
              stem=course.material(stem), analysis=course.material(analysis.strip()),
              options=options, answer=answer)
+    if exact:
+        if kind != "fill_blank" or exact[1] not in analysis:
+            raise ValueError(f"{qid} 原词题的答案与解答不一致")
+        q["exactAnswer"] = exact[1]
     if aliases:
         q["aliases"] = aliases[1].split()
     course.questions[qid] = q
@@ -135,12 +140,28 @@ def import_book(course, book):
         course.files.append("补充题册.md")
     grouped = defaultdict(list)
     for chapter, content in sections(text, re.compile(r"^## (.+)$", re.M)):
+        intro = TOPIC.split(content, maxsplit=1)[0].strip()
+        shared = re.fullmatch(r"\*\*共用原文 · ([A-Z]\d+)\*\*\s*\n([\s\S]+)", intro)
+        if "共用原文 · " in intro:
+            if not shared:
+                raise ValueError(f"{chapter[1]} 共用原文缺少编号或正文")
+            passages = course.__dict__.setdefault("passages", {})
+            if shared[1] in passages:
+                raise ValueError(f"共用原文编号重复 {shared[1]}")
+            passages[shared[1]] = dict(title=chapter[1], text=course.material(shared[2].strip()))
         for topic, group in sections(content, TOPIC):
             key, method = topic.groups()
             if (key, method) in grouped:
                 raise ValueError(f"考法重复 {key} {method}")
             for item, body in sections(group, ITEM):
                 parse_item(course, item, body, key, method, chapter[1])
+                if shared:
+                    q = course.questions[item[1]]
+                    if not q["stem"].startswith("阅读 " + shared[1] + "。"):
+                        raise ValueError(f"{item[1]} 引用的原文与章节不一致")
+                    if q.get("exactAnswer") and q["exactAnswer"].lower() not in shared[2].lower():
+                        raise ValueError(f"{item[1]} 答案不在原文中")
+                    q["passage"] = shared[1]
                 grouped[key, method].append(item[1])
     if len(course.questions) != len(re.findall(r"^#### ", text, re.M)):
         raise ValueError(f"{course.folder} 存在未分组题目")
