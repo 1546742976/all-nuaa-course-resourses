@@ -74,6 +74,27 @@ function startTest(step) {
   selectScope(key);
 }
 
+// 分值来自题册自测标题。只有整套题全部标分且合计为 100 时才启用。
+function testScale(step) {
+  if (step?.phase !== "限时自测" || !step.ids.length) return null;
+  const points = new Map();
+  let total = 0;
+  for (const id of step.ids) {
+    const match = /^自测·.+（([1-9]\d*)\s*分）$/.exec(bank.byId.get(id)?.title || "");
+    if (!match) return null;
+    const value = Number(match[1]);
+    total += value;
+    points.set(id, value);
+  }
+  return total === 100 ? points : null;
+}
+
+function pointsFor(test, id, limit) {
+  const saved = test.scores?.[id];
+  if (Number.isInteger(saved) && saved >= 0 && saved <= limit) return saved;
+  return test.results[id] === "known" ? limit : 0;
+}
+
 function testStatus(status, step, test) {
   const ids = step.ids;
   const marked = ids.filter(id => test.results[id]);
@@ -91,6 +112,16 @@ function testStatus(status, step, test) {
   tick();
   if (!test.finished) countdown = setInterval(tick, 1000);
   status.append(clock);
+  const scale = testScale(step);
+  if (scale) {
+    const earned = marked.reduce((n, id) => n + pointsFor(test, id, scale.get(id)), 0);
+    const progress = finish ? "本次得分 " : "已判 " + marked.length + " / " + ids.length + " 题，累计 ";
+    const hint = finish ? (earned >= 85 ? "已达标。" : "可到错题重练回看失分题。")
+      : "单选自动判分，主观题按解析自评。";
+    status.append(element("span", progress + earned + " / 100 分，目标 85 分。" + hint));
+    if (finish) status.append(button("再测一次", () => startTest(step)));
+    return;
+  }
   const message = finish
     ? "本次答对 " + correct + " / " + ids.length + " 题，按题数计 " + Math.round(correct / ids.length * 100) + "%。"
     : "已判 " + marked.length + " / " + ids.length + " 题。自评题提交后请标记掌握情况。";
@@ -125,7 +156,8 @@ function renderPlan(step) {
       else if (part.phase === "限时自测" && !store.tests?.[key]) startTest(part);
       else selectScope(key);
     });
-    const count = part.phase === "基础" ? part.ids.length + " 个考点"
+    const count = testScale(part) ? part.ids.length + " 题 · 100 分"
+      : part.phase === "基础" ? part.ids.length + " 个考点"
       : part.phase === "错题复盘" ? "重做错题" : part.ids.length + " 题";
     action.append(element("small", part.minutes + " 分钟 · " + count));
     if (part === step || (part.phase === "错题复盘" && store.scope === review))
@@ -263,9 +295,10 @@ function drawQuestion(card, q) {
     : (store.records[q.id] ??= {draft:"", submitted:false});
   const page=q.pdfPage ? " · 题册第 "+q.pdfPage+" 页" + (q.method ? "" : "（题组起页）") : "";
   const blind = test && !r.submitted;
+  const limit = test && testScale(activeStep())?.get(q.id);
   const source = element("p", [q.id, q.kind, !blind && q.role, !blind && q.source].filter(Boolean).join(" · ") + page);
   source.className = "source";
-  card.append(element("h2", blind ? "限时自测" : q.title), source, formatted(q.stem));
+  card.append(element("h2", blind && !limit ? "限时自测" : q.title), source, formatted(q.stem));
   if (courseId === "english-iv" && /^P-\d+$/.test(q.id) && q.analysis.startsWith("听力原文")) {
     card.append(listeningPractice(q));
   }
@@ -336,7 +369,31 @@ function drawQuestion(card, q) {
     box.className = "feedback";
     const heading = choice ? (r.status === "known" ? "回答正确" : "需重练") + " · 答案 " + q.answer : "参考解答";
     box.append(element("h3", heading), formatted(q.analysis));
-    if (!choice) {
+    if (limit && choice) {
+      box.append(element("p", "本题得分 " + pointsFor(test, q.id, limit) + " / " + limit + " 分"));
+    } else if (limit) {
+      const field = element("label", "本题得分 ");
+      const select = element("select");
+      select.setAttribute("aria-label", "本题得分");
+      const initial = new Option("请选择", "");
+      initial.disabled = true;
+      select.append(initial);
+      for (let n = 0; n <= limit; n++) select.append(new Option(n + " 分", String(n)));
+      select.value = test.results[q.id] ? String(pointsFor(test, q.id, limit)) : "";
+      select.onchange = () => {
+        if (!select.value) return;
+        const points = Number(select.value);
+        test.scores ??= {};
+        test.scores[q.id] = points;
+        r.status = points === limit ? "known" : "wrong";
+        test.results[q.id] = r.status;
+        save();
+        render();
+        $("card").querySelector('[aria-label="本题得分"]')?.focus({preventScroll: true});
+      };
+      field.append(select, " / " + limit + " 分");
+      box.append(field, element("p", "按上方得分点自评，未得满分的题会加入错题重练。"));
+    } else if (!choice) {
       const marks = element("div");
       marks.className = "actions";
       for (const [status, label] of [["known","已掌握"],["wrong","需重练"]]) {

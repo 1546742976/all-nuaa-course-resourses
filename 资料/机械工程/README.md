@@ -2,6 +2,14 @@
 
 先打开题册第 1 页，按当天路线查讲义和练习。题号后的数字是题册页码，解答紧跟题目。
 
+## 2026-12-22｜工程图学Ⅳ
+
+2025 秋 · 05101140 · 38 个知识点 · 38 种考法 · 77 题 · 讲义 7 页 · 题册 22 页
+
+期末课堂回顾，26 项可估。先看装配图，练阶梯孔、螺纹和配合填空，再拆画滑块与套筒。卷面、上机和平时作业分开准备。课堂明确不要求换面法和直角投影定理的性质。
+
+[讲义 PDF](工程图学Ⅳ/讲义.pdf) · [题册 PDF](工程图学Ⅳ/题目与解答.pdf) · [讲义源稿](工程图学Ⅳ/讲义.md) · [题册源稿](工程图学Ⅳ/题目与解答.md) · [整理记录](工程图学Ⅳ/整理记录.md) · [期末考点分布](工程图学Ⅳ/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=engineering-graphics-iv) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=engineering-graphics-iv) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%9C%BA%E6%A2%B0%E5%B7%A5%E7%A8%8B/%E5%B7%A5%E7%A8%8B%E5%9B%BE%E5%AD%A6%E2%85%A3)
+
 ## 2026-12-13｜理论力学
 
 23 个知识点 · 37 种考法 · 82 题 · 讲义 6 页 · 题册 23 页

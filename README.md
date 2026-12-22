@@ -4,7 +4,7 @@
 
 [打开考前速查](考前速查.html) · 用浏览器打开本地文件，搜课程或知识点可直达 PDF。无需登录。
 
-考前版覆盖 83 门课，含计算机组成原理。共 2546 个知识点、3230 组考法、6971 道练习。生物学目录保持原版。
+考前版覆盖 85 门课，含计算机组成原理。共 2623 个知识点、3307 组考法、7126 道练习。生物学目录保持原版。
 
 1. 打开题册第 1 页。按“基础”栏给出的编号和页码查讲义，只读当天所需的定义、公式和适用条件。
 2. 第一天用 2 小时打基础，4 小时跟着带做题写，1 小时独立做变式，30 分钟自测，30 分钟订正。
@@ -12,7 +12,7 @@
 
 [知识点汇编 PDF](知识点汇编.pdf) · [汇编源稿](知识点汇编.md) · [逐课题量和页数](各科题数.csv) · [本地练习页](practice/index.html) · [整理规范](AGENT.md)
 
-[线上刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/) · 全站收录 109 门课、9025 道题，包含原有课程。
+[线上刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/) · 全站收录 111 门课、9180 道题，包含原有课程。
 
 ## 学科导航
 
@@ -41,13 +41,14 @@
 
 [数电期末热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-94001) · [信号与线性系统Ⅲ期末热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-45000)
 
-[2026 秋 · 7 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20秋) · [2026 春 · 8 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20春) · [2025 秋 · 4 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2025%20秋)
+[2026 秋 · 7 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20秋) · [2026 春 · 8 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20春) · [2025 秋 · 6 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2025%20秋)
 
-从首页按学期选课。热点图已接入 19 门课。点章节看考点，点色块查飞天课次、讲解时间和对应练习。点“先练这些”直接做题。点讲义或题册的 PDF 链接可跳到当前考点和例题所在页。如果阅读器打开的是第一页，按链接标出的页码翻页。手机上展开分值和优先练习即可查看细项。
+从首页按学期选课。热点图已接入 21 门课。点章节看考点，点色块查飞天课次、讲解时间和对应练习。点“先练这些”直接做题。点讲义或题册的 PDF 链接可跳到当前考点和例题所在页。如果阅读器打开的是第一页，按链接标出的页码翻页。手机上展开分值和优先练习即可查看细项。
 
 课堂估计回答的是在已能估计的范围里随机取一问，主考点落在哪里。各门课的已估项分别合计 100%。这组百分比不代表整卷命中率。课程总评、卷面分值、任务书评分单独展示。往学期只回顾当时的教学证据，不能直接当作下一学期的考试范围。
 
-- 14 门课按期末复习，其中数电可切换题型和知识点视图。
+- 16 门课按期末复习，其中数电可切换题型和知识点视图。
+- [思法](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=ethics-law)进入第二天的限时自测，按 22 题、100 分练习。单选自动判分，主观题可给部分分。[工程图学Ⅳ](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=engineering-graphics-iv)可查装配图、孔和配合的课堂讲评，题册配有自绘图。
 - [大学物理实验Ⅰ（1）](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-lab-i-1)只回顾绪论测评。实验平时成绩另计。
 - [外国美术史](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=art-history)、[低维科技与科学史漫谈](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=low-dimensional-science)、[职业规划](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=career-planning)按结课任务复习。[公民素质通论](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=civic-literacy)保留已讲内容与练习，考核范围待核。四门都不分配笔试概率。
 - [大学英语 IV 听力练习](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=english-iv&ref=P-824001#workspace)有 10 段自编听力与本地合成语音。先听、作答，提交后再读原文和解析。
