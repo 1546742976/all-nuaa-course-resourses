@@ -2,14 +2,6 @@
 
 先打开题册第 1 页，按当天路线查讲义和练习。题号后的数字是题册页码，解答紧跟题目。
 
-## 2026-12-22｜高等数学Ⅱ（1）（原目录 高等数学（上））
-
-2025 秋 · 08101120 · 57 个知识点 · 97 种考法 · 238 题 · 讲义 11 页 · 题册 47 页
-
-期末课堂回顾，26 项可估。先算幂级数的半径与两端，再做判敛、求和、变限求导和对称积分。前半学期缺回放，极限与微分仍要按上册复习。
-
-[讲义 PDF](高等数学（上）/讲义.pdf) · [题册 PDF](高等数学（上）/题目与解答.pdf) · [讲义源稿](高等数学（上）/讲义.md) · [题册源稿](高等数学（上）/题目与解答.md) · [补充题源](高等数学（上）/补充题册.md) · [整理记录](高等数学（上）/整理记录.md) · [期末考点分布](高等数学（上）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-43000) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-43000) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%EF%BC%88%E4%B8%8A%EF%BC%89)
-
 ## 2026-12-22｜概率论与数理统计Ⅱ
 
 2026 秋 · 08102070 · 47 个知识点 · 86 种考法 · 209 题 · 讲义 24 页 · 题册 44 页
@@ -17,6 +9,14 @@
 期末课堂回顾，32 项可估。先练点估计、无偏性与区间，再配一次单总体检验。第三章要能画出积分区域，第五章要会把多个独立误差标准化。
 
 [讲义 PDF](概率论与数理统计/讲义.pdf) · [题册 PDF](概率论与数理统计/题目与解答.pdf) · [讲义源稿](概率论与数理统计/讲义.md) · [题册源稿](概率论与数理统计/题目与解答.md) · [补充题源](概率论与数理统计/补充题册.md) · [整理记录](概率论与数理统计/整理记录.md) · [期末考点分布](概率论与数理统计/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=probability) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=probability) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1)
+
+## 2026-12-22｜高等数学Ⅱ（1）（原目录 高等数学（上））
+
+2025 秋 · 08101120 · 57 个知识点 · 97 种考法 · 238 题 · 讲义 11 页 · 题册 47 页
+
+期末课堂回顾，26 项可估。先算幂级数的半径与两端，再做判敛、求和、变限求导和对称积分。前半学期缺回放，极限与微分仍要按上册复习。
+
+[讲义 PDF](高等数学（上）/讲义.pdf) · [题册 PDF](高等数学（上）/题目与解答.pdf) · [讲义源稿](高等数学（上）/讲义.md) · [题册源稿](高等数学（上）/题目与解答.md) · [补充题源](高等数学（上）/补充题册.md) · [整理记录](高等数学（上）/整理记录.md) · [期末考点分布](高等数学（上）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-43000) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-43000) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%EF%BC%88%E4%B8%8A%EF%BC%89)
 
 ## 2026-12-22｜解析几何与线性代数
 
