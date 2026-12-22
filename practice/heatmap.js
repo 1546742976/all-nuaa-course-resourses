@@ -105,7 +105,7 @@ async function showHeatmap(catalog, params) {
   try {
     data = await json("data/" + course.id + "-final.json");
   } catch (err) {
-    $("hm-status").textContent = "未能读取本课热点图，请刷新或切换课程。";
+    $("hm-status").replaceChildren("未能读取本课热点图。", button("重新加载", () => location.reload()));
     return;
   }
   if (requested && requested !== course.id && !course.previousIds?.includes(requested)) {

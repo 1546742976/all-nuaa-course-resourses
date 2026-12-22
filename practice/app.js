@@ -249,7 +249,7 @@ function render() {
   if (list.length) {
     const q = list[index];
     if (store.scope === review && store.pendingReview?.includes(q.id) && store.records[q.id]) {
-      Object.assign(store.records[q.id], {submitted:false, draft:""});
+      store.records[q.id] = {status:"wrong", submitted:false, draft:""};
       store.pendingReview = store.pendingReview.filter(id => id !== q.id);
     }
     store.cursor[store.scope] = q.id;
@@ -288,11 +288,19 @@ function listeningPractice(q) {
 
 function drawQuestion(card, q) {
   const test = activeTest();
-  // Start each test with blank controls. Keep past answers until a new answer is submitted.
-  const fresh = test && store.records[q.id]?.attempt !== test.started;
+  // 自测保留交卷时的作答。错题重练和普通练习只改最近一次练习。
+  const recorded = test?.answers?.[q.id];
+  const fresh = test && !recorded;
   if (fresh) test.drafts ??= {};
-  const r = fresh ? (test.drafts[q.id] ??= {draft:"", submitted:false, attempt:test.started})
-    : (store.records[q.id] ??= {draft:"", submitted:false});
+  const r = recorded ?? (fresh ? (test.drafts[q.id] ??= {draft:"", submitted:false, attempt:test.started})
+    : (store.records[q.id] ??= {draft:"", submitted:false}));
+  function grade(status) {
+    r.status = status;
+    if (!test) return;
+    test.results[q.id] = status;
+    // 自评改分不应覆盖后来单独订正的答案。
+    if (store.records[q.id]?.attempt === test.started) store.records[q.id].status = status;
+  }
   const page=q.pdfPage ? " · 题册第 "+q.pdfPage+" 页" + (q.method ? "" : "（题组起页）") : "";
   const blind = test && !r.submitted;
   const limit = test && testScale(activeStep())?.get(q.id);
@@ -323,11 +331,12 @@ function drawQuestion(card, q) {
   const submit = button("提交答案", () => {
     r.submitted = true;
     if (fresh) {
-      store.records[q.id] = r;
+      test.answers ??= {};
+      test.answers[q.id] = r;
+      store.records[q.id] = {...r};
       delete test.drafts[q.id];
     }
-    if (choice) r.status = normalizeChoice(r.draft) === normalizeChoice(q.answer) ? "known" : "wrong";
-    if (test && choice) test.results[q.id] ??= r.status;
+    if (choice) grade(normalizeChoice(r.draft) === normalizeChoice(q.answer) ? "known" : "wrong");
     render();
   }, true);
   if (choice) {
@@ -385,8 +394,7 @@ function drawQuestion(card, q) {
         const points = Number(select.value);
         test.scores ??= {};
         test.scores[q.id] = points;
-        r.status = points === limit ? "known" : "wrong";
-        test.results[q.id] = r.status;
+        grade(points === limit ? "known" : "wrong");
         save();
         render();
         $("card").querySelector('[aria-label="本题得分"]')?.focus({preventScroll: true});
@@ -398,8 +406,7 @@ function drawQuestion(card, q) {
       marks.className = "actions";
       for (const [status, label] of [["known","已掌握"],["wrong","需重练"]]) {
         const mark = button(label, () => {
-          r.status = status;
-          if (test) test.results[q.id] = status;
+          grade(status);
           render();
         }, r.status === status);
         mark.setAttribute("aria-pressed", String(r.status === status));
@@ -407,7 +414,10 @@ function drawQuestion(card, q) {
       }
       box.append(marks);
     }
-    if (!test) box.append(button("重新作答", () => { r.draft = ""; r.submitted = false; render(); }));
+    if (!test) box.append(button("重新作答", () => {
+      store.records[q.id] = {status:r.status, draft:"", submitted:false};
+      render();
+    }));
     card.append(box);
     card.append(aiPanel(q, courseId, bank.title, r.draft));
   }
@@ -426,9 +436,23 @@ for (const [id, step] of [["prev",-1],["next",1]]) {
   $(id).onclick = () => go(list[$("jump").selectedIndex + step].id);
 }
 async function json(path) {
-  const res = await fetch(path, {cache:"no-cache"});
-  if (!res.ok) throw new Error(path);
-  return res.json();
+  // 只重试静态资料的临时故障。不存在或无权访问的文件直接报错。
+  for (let attempt = 0; ; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const res = await fetch(path, {cache:attempt ? "reload" : "no-cache", signal:controller.signal});
+      if (!res.ok) throw Object.assign(new Error(path), {status:res.status});
+      return await res.json();
+    } catch (err) {
+      const transient = err.status === 408 || err.status >= 500 ||
+        ["AbortError", "TypeError", "SyntaxError"].includes(err.name);
+      if (!transient || attempt >= 2) throw err;
+    } finally {
+      clearTimeout(timeout);
+    }
+    await new Promise(resolve => setTimeout(resolve, attempt ? 900 : 300));
+  }
 }
 async function start() {
   const catalog = await json("data/catalog.json");
@@ -447,8 +471,9 @@ async function start() {
     return;
   }
   courseId = course.id;
-  bank = await json("data/" + course.file);
-  bank.notes = await lecture(course);
+  const [questions, notes] = await Promise.all([json("data/" + course.file), lecture(course)]);
+  bank = questions;
+  bank.notes = notes;
   const aliasIds = new Map(bank.questions.flatMap(q => (q.aliases || []).map(id => [id, q.id])));
   const noteIds = new Map(Object.entries(bank.notes).flatMap(([key, note]) => (note.aliases || []).map(id => [id, key])));
   const originalRef = params.get("ref");
@@ -489,6 +514,14 @@ async function start() {
     const record=[q.id, ...(q.aliases || [])].map(id=>saved("answer",id) || store.records?.[id]).find(Boolean);
     if(record)store.records[q.id]=structuredClone(record);
   }
+  // 兼容旧进度。仅用同一次自测中仍保留的原答建立副本。
+  for (const test of Object.values(store.tests || {})) {
+    if (!test?.started) continue;
+    test.answers ??= {};
+    for (const [id, record] of Object.entries(store.records)) {
+      if (record?.submitted && record.attempt === test.started) test.answers[id] ??= {...record};
+    }
+  }
   store.cursor=structuredClone(store.cursor||{});
   for (const scope of Object.keys(store.cursor)) store.cursor[scope] = aliasIds.get(store.cursor[scope]) || store.cursor[scope];
   store.queue=[...new Set((store.queue || []).map(id => aliasIds.get(id) || id))];
@@ -525,4 +558,7 @@ async function start() {
   render();
   if (location.hash === "#workspace") $("workspace").scrollIntoView({block:"start"});
 }
-start().catch(err => { $("summary").textContent = "课程加载失败，请检查网络并刷新。"; console.error(err); });
+start().catch(err => {
+  $("summary").replaceChildren("课程加载失败，请检查网络。", button("重新加载", () => location.reload()));
+  console.error(err);
+});
