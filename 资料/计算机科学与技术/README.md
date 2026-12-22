@@ -2,21 +2,21 @@
 
 先打开题册第 1 页，按当天路线查讲义和练习。题号后的数字是题册页码，解答紧跟题目。
 
+## 2026-12-22｜C语言程序设计
+
+2026 春 · 91601020 · 34 个知识点 · 48 种考法 · 98 题 · 讲义 6 页 · 题册 34 页
+
+期末课堂回顾，31 项可估。练习分两轮。第一轮改一个输入值，手推分支、循环、数组和字符串。第二轮关掉答案，从空文件完成四道程序，用边界输入检查输出。
+
+[讲义 PDF](C语言程序设计/讲义.pdf) · [题册 PDF](C语言程序设计/题目与解答.pdf) · [讲义源稿](C语言程序设计/讲义.md) · [题册源稿](C语言程序设计/题目与解答.md) · [补充题源](C语言程序设计/补充题册.md) · [整理记录](C语言程序设计/整理记录.md) · [期末考点分布](C语言程序设计/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-9001) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-9001) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E4%B8%8E%E6%8A%80%E6%9C%AF/C%E8%AF%AD%E8%A8%80%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1)
+
 ## 2026-12-22｜计算机软件技术基础
 
-2026 秋 · 03302180 · 40 个知识点 · 40 种考法 · 80 题 · 讲义 8 页 · 题册 18 页
+2026 秋 · 03302180 · 40 个知识点 · 40 种考法 · 80 题 · 讲义 8 页 · 题册 17 页
 
 期末课堂估计，28 项可估。老师给出的卷面大致分配为数据结构 50%、软件工程 25%、操作系统 25%。先手推结构变化，再练从数据流图转成软件结构图，检查作用域有没有超出控制域。第一天练数据结构，第二天各阶段用一半时间练软件工程、一半练操作系统。
 
 [讲义 PDF](计算机软件技术基础/讲义.pdf) · [题册 PDF](计算机软件技术基础/题目与解答.pdf) · [讲义源稿](计算机软件技术基础/讲义.md) · [题册源稿](计算机软件技术基础/题目与解答.md) · [整理记录](计算机软件技术基础/整理记录.md) · [期末考点分布](计算机软件技术基础/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=software-basics) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=software-basics) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E4%B8%8E%E6%8A%80%E6%9C%AF/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%BD%AF%E4%BB%B6%E6%8A%80%E6%9C%AF%E5%9F%BA%E7%A1%80)
-
-## 2026-12-22｜C语言程序设计
-
-2026 春 · 91601020 · 30 个知识点 · 44 种考法 · 90 题 · 讲义 6 页 · 题册 33 页
-
-期末课堂回顾，28 项可估。练习分两轮。第一轮改一个输入值，手推分支、循环、数组和字符串。第二轮关掉答案，从空文件完成四道程序，用边界输入检查输出。
-
-[讲义 PDF](C语言程序设计/讲义.pdf) · [题册 PDF](C语言程序设计/题目与解答.pdf) · [讲义源稿](C语言程序设计/讲义.md) · [题册源稿](C语言程序设计/题目与解答.md) · [补充题源](C语言程序设计/补充题册.md) · [整理记录](C语言程序设计/整理记录.md) · [期末考点分布](C语言程序设计/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-9001) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-9001) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E4%B8%8E%E6%8A%80%E6%9C%AF/C%E8%AF%AD%E8%A8%80%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1)
 
 ## 2026-12-13｜人工智能导论
 

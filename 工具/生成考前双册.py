@@ -31,7 +31,11 @@ STYLE = r"""
 \renewcommand{\headrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height .45pt\hfill}}
 \newcommand{\chapindex}[1]{\par\addvspace{4pt}{\color{tealaccent}\bfseries #1}\par\nobreak}
 \newcommand{\pointindex}[3]{\par\noindent\hyperref[#1]{\textcolor{inkgray}{#2}\enspace #3\leaders\hbox to .75em{\hfil.\hfil}\hfill\enspace\textbf{\pageref*{#1}}}\par}
-\newenvironment{unitblock}{\par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{3.2pt}}{\end{minipage}\par}
+\tcbset{coursebreak/.style={breakable}}
+\newenvironment{unitblock}{%
+  \par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}%
+  \setlength{\parskip}{3.2pt}\tcbset{coursebreak/.style={breakable=false}}%
+}{\end{minipage}\par}
 \raggedbottom
 """
 
@@ -75,7 +79,7 @@ def cover(title, source, exam, course, version, date, goals, compact=False):
             + r"{\centering\small\color{inkgray}" + version + r"\qquad " + date + r"\par}"
             + r"\medskip{\color{tealaccent}\hrule}\medskip" + "\n" + directory(source,False,compact))
 
-def blocks(body, exam, keep_last=False):
+def blocks(body, exam, keep_last=False, keep_topics=False):
     """每个条目、题干与解答整体放置，将章名和考法标题放进首个条目。"""
     body = re.sub(r'\\Needspace\{\d+pt\}', '', body)
 
@@ -118,9 +122,26 @@ def blocks(body, exam, keep_last=False):
         # 对较短的末组题保留整组空间，避免最后一小题独占一页。
         last = max(i for i, block in enumerate(out) if r"\begin{typebox}" in block)
         out[last] = r"\Needspace{300pt}" + out[last]
+    elif not exam and keep_topics and len(out) >= 3:
+        # 避免讲义末页只有一个很短的知识框。
+        out[-3] = r"\Needspace{330pt}" + out[-3]
     return "\n".join(out)
 
-def render(course, name, version, date, goals, compact=False, keep_last=False):
+def check_boxes(doc):
+    """正文不能被随后绘制的通栏色块遮挡。文本层和书签仍然存在时也要检出。"""
+    for page in doc:
+        previous_text = []
+        for kind, (x0, y0, x1, y1) in page.get_bboxlog():
+            if kind == "fill-text":
+                previous_text.append((x0, y0, x1, y1))
+            elif kind == "fill-path" and x1 - x0 > page.rect.width * .70 and y1 - y0 > 4:
+                for left, top, right, bottom in previous_text:
+                    overlap = min(y1, bottom) - max(y0, top)
+                    if left < x1 - 2 and right > x0 + 2 and overlap > max(3.1, .26 * (bottom - top)):
+                        raise ValueError(f"第 {page.number + 1} 页有色块遮挡文字，检查纵坐标 {top:.1f} pt 附近")
+
+
+def render(course, name, version, date, goals, compact=False, keep_last=False, keep_topics=False):
     path=course/(name+".md")
     source=path.read_text(encoding="utf-8-sig")
     title=pdf.esc(source.splitlines()[0][2:])
@@ -145,11 +166,14 @@ def render(course, name, version, date, goals, compact=False, keep_last=False):
         raise RuntimeError(ctx["warnings"])
     assert not re.search(r'\\(?:input|include|write|openout|read|catcode|csname|directlua|usepackage|immediate)\b',body)
     head=pdf.PREAMBLE.partition(r"\begin{document}")[0].replace("__HEADER_L__",title).replace("__HEADER_R__",version)
+    # 整块移页的 minipage 内若再用 breakable，tcolorbox 会照上一页剩余的
+    # 高度反复切框。仅在 unitblock 内禁止二次切分，长表仍可自行跨页。
+    head=head.replace("enhanced,breakable,", "enhanced,coursebreak,").replace("headheight=15pt", "headheight=21pt")
     if "玕" in source:
         head += r"\newCJKfontfamily\rarehan{HaranoAjiMincho-Regular.otf}" + "\n"
     tex=(head + STYLE
          + r"\hypersetup{pdftitle={"+title+r"},pdfsubject={"+version+r"}}"+"\n"
-         +r"\begin{document}"+"\n"+cover(title,source,exam,course,version,date,goals,compact)+blocks(body,exam,keep_last)+"\n"+r"\end{document}")
+         +r"\begin{document}"+"\n"+cover(title,source,exam,course,version,date,goals,compact)+blocks(body,exam,keep_last,keep_topics)+"\n"+r"\end{document}")
     (work/"lecture.tex").write_text(tex,encoding="utf8")
     for i in range(3):
         p=subprocess.run(["xelatex","-no-shell-escape","-interaction=nonstopmode","-halt-on-error","lecture.tex"],
@@ -158,10 +182,13 @@ def render(course, name, version, date, goals, compact=False, keep_last=False):
         if p.returncode:
             raise RuntimeError(p.stdout.decode("utf8",errors="replace")[-1400:])
     report=(work/"lecture.log").read_text(encoding="utf-8",errors="replace")
+    if re.search(r"Package tcolorbox Warning:.*overfull", report, re.I):
+        raise ValueError(f"{name} 的内容框溢出，请检查 {work / 'lecture.log'}")
     for line in report.splitlines():
         if re.search(r'Overfull|Missing character|undefined references|multiply defined',line):
             print(line[:150])
     with pymupdf.open(work/"lecture.pdf") as doc:
+        check_boxes(doc)
         toc=doc.get_toc()
         print(name,"页数",len(doc),"书签",len(toc))
         expected=re.findall(r"^#### ([\w-]+)｜" if exam else r"^### (K-\d+)｜",source,re.M)
@@ -178,10 +205,12 @@ def main():
     ap.add_argument("--goal", nargs=2, default=("读懂条件，写出第一步", "独立做变式，限时自查"))
     ap.add_argument("--compact-index", action="store_true", help="减小目录行距，适用于目录仅溢出几行")
     ap.add_argument("--keep-last-group", action="store_true", help="为题册末组短题预留空间")
+    ap.add_argument("--keep-last-topics", action="store_true", help="为讲义末尾三个短条目预留空间")
     args = ap.parse_args()
     date = f"{args.date.year}年{args.date.month}月{args.date.day}日"
     for name in ([args.book] if args.book else ("讲义", "题目与解答")):
-        render(args.folder.resolve(), name, pdf.esc(args.version), date, args.goal, args.compact_index, args.keep_last_group)
+        render(args.folder.resolve(), name, pdf.esc(args.version), date, args.goal, args.compact_index,
+               args.keep_last_group, args.keep_last_topics)
 
 
 if __name__ == "__main__":

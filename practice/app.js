@@ -49,7 +49,7 @@ function button(text, action, primary = false) {
   if (primary) el.className = "primary";
   return el;
 }
-let bank, store, courseId, list;
+let bank, store, courseId, list, positionKey;
 const all = "整科练习", review = "错题重练";
 let planDay, countdown;
 const phaseName = step => step.day + " · " + step.phase;
@@ -150,10 +150,8 @@ function save() {
   const q=list?.find(q=>q.id===store.cursor[store.scope]);
   if(q && store.records[q.id])learning.set(courseId,"answer",q.id,store.records[q.id]);
   const {scope,cursor,queue,pendingReview,tests}=store;
-  // A topic opened from the heatmap is a subset. Keep the full course bookmark.
-  if (!new URLSearchParams(location.search).has("topic")) {
-    learning.set(courseId,"position","resume",{scope,cursor,queue,pendingReview,tests});
-  }
+  // 单个考点和整门课各自记住位置，答案仍按题号共用。
+  learning.set(courseId,"position",positionKey,{scope,cursor,queue,pendingReview,tests});
 }
 function selectScope(scope) {
   store.scope = scope;
@@ -428,7 +426,8 @@ async function start() {
   store = {scope:all, records:{}, cursor:{}, queue:[]};
   const courseIds = [courseId, ...(course.previousIds || [])];
   const saved = (kind, id) => courseIds.map(key => learning.read(key,kind,id)).find(Boolean);
-  Object.assign(store,structuredClone(saved("position","resume")||{}));
+  positionKey = topic ? "topic:" + topic : "resume";
+  Object.assign(store,structuredClone(saved("position",positionKey)||{}));
   for(const q of bank.questions){
     const record=[q.id, ...(q.aliases || [])].map(id=>saved("answer",id) || store.records?.[id]).find(Boolean);
     if(record)store.records[q.id]=structuredClone(record);
@@ -437,7 +436,7 @@ async function start() {
   for (const scope of Object.keys(store.cursor)) store.cursor[scope] = aliasIds.get(store.cursor[scope]) || store.cursor[scope];
   store.queue=[...new Set((store.queue || []).map(id => aliasIds.get(id) || id))];
   if (store.pendingReview) store.pendingReview=[...new Set(store.pendingReview.map(id => aliasIds.get(id) || id))];
-  if(topic || ref)store.scope=all;
+  if(ref)store.scope=all;
   if (course.finalTitle) {
     const back = element("a", "查看本课" + finalLabel(course));
     back.className = "return-heat";
