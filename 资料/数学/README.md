@@ -4,27 +4,27 @@
 
 ## 2026-12-22｜高等数学Ⅱ（1）（原目录 高等数学（上））
 
-2025 秋 · 08101120 · 63 个知识点 · 105 种考法 · 254 题 · 讲义 11 页 · 题册 50 页
+2025 秋 · 08101120 · 63 个知识点 · 107 种考法 · 258 题 · 讲义 11 页 · 题册 51 页
 
 期末课堂回顾，26 项可估。先算幂级数的半径与两端，再做判敛、求和、变限求导和对称积分。前半学期缺回放，极限与微分仍要按上册复习。
 
-[讲义 PDF](高等数学（上）/讲义.pdf) · [题册 PDF](高等数学（上）/题目与解答.pdf) · [讲义源稿](高等数学（上）/讲义.md) · [题册源稿](高等数学（上）/题目与解答.md) · [补充题源](高等数学（上）/补充题册.md) · [整理记录](高等数学（上）/整理记录.md) · [期末考点分布](高等数学（上）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-43000) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-43000) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%EF%BC%88%E4%B8%8A%EF%BC%89)
+[讲义 PDF](高等数学（上）/讲义.pdf) · [题册 PDF](高等数学（上）/题目与解答.pdf) · [讲义源稿](高等数学（上）/讲义.md) · [题册源稿](高等数学（上）/题目与解答.md) · [补充题源](高等数学（上）/补充题册.md) · [整理记录](高等数学（上）/整理记录.md) · [期末考点分布](高等数学（上）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-43000) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-43000) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-43000&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%EF%BC%88%E4%B8%8A%EF%BC%89)
 
 ## 2026-12-22｜解析几何与线性代数
 
-2026 春 · 08130060 · 31 个知识点 · 33 种考法 · 73 题 · 讲义 6 页 · 题册 14 页
+2026 春 · 08130060 · 31 个知识点 · 35 种考法 · 77 题 · 讲义 7 页 · 题册 15 页
 
 期末课堂回顾，24 项可估。先按末课列出的六道计算题练一轮。方程组、坐标换基、正交投影与正交化、基本子空间、对角化判定、正交变换化二次型各做一组。
 
-[讲义 PDF](解析几何与线性代数/讲义.pdf) · [题册 PDF](解析几何与线性代数/题目与解答.pdf) · [讲义源稿](解析几何与线性代数/讲义.md) · [题册源稿](解析几何与线性代数/题目与解答.md) · [整理记录](解析几何与线性代数/整理记录.md) · [期末考点分布](解析几何与线性代数/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=geometry-linear-algebra) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=geometry-linear-algebra) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E8%A7%A3%E6%9E%90%E5%87%A0%E4%BD%95%E4%B8%8E%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0)
+[讲义 PDF](解析几何与线性代数/讲义.pdf) · [题册 PDF](解析几何与线性代数/题目与解答.pdf) · [讲义源稿](解析几何与线性代数/讲义.md) · [题册源稿](解析几何与线性代数/题目与解答.md) · [整理记录](解析几何与线性代数/整理记录.md) · [期末考点分布](解析几何与线性代数/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=geometry-linear-algebra) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=geometry-linear-algebra) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=geometry-linear-algebra&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E8%A7%A3%E6%9E%90%E5%87%A0%E4%BD%95%E4%B8%8E%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0)
 
 ## 2026-12-22｜高等数学Ⅱ（2）（原目录 高等数学（下））
 
-2026 春 · 08101630 · 40 个知识点 · 71 种考法 · 157 题 · 讲义 8 页 · 题册 29 页
+2026 春 · 08101630 · 40 个知识点 · 72 种考法 · 159 题 · 讲义 8 页 · 题册 29 页
 
 期末课堂回顾，32 项可估。把练习时间重点留给三重积分、格林补线、高斯补面、一阶线性方程和二阶常系数方程。积分算到最后仍会用到二重积分。
 
-[讲义 PDF](高等数学（下）/讲义.pdf) · [题册 PDF](高等数学（下）/题目与解答.pdf) · [讲义源稿](高等数学（下）/讲义.md) · [题册源稿](高等数学（下）/题目与解答.md) · [补充题源](高等数学（下）/补充题册.md) · [整理记录](高等数学（下）/整理记录.md) · [期末考点分布](高等数学（下）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-48000) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-48000) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%EF%BC%88%E4%B8%8B%EF%BC%89)
+[讲义 PDF](高等数学（下）/讲义.pdf) · [题册 PDF](高等数学（下）/题目与解答.pdf) · [讲义源稿](高等数学（下）/讲义.md) · [题册源稿](高等数学（下）/题目与解答.md) · [补充题源](高等数学（下）/补充题册.md) · [整理记录](高等数学（下）/整理记录.md) · [期末考点分布](高等数学（下）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-48000) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-48000) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-48000&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%EF%BC%88%E4%B8%8B%EF%BC%89)
 
 ## 2026-12-22｜概率论与数理统计Ⅱ
 
@@ -32,7 +32,7 @@
 
 期末课堂回顾，32 项可估。先练点估计、无偏性与区间，再配一次单总体检验。第三章要能画出积分区域，第五章要会把多个独立误差标准化。
 
-[讲义 PDF](概率论与数理统计/讲义.pdf) · [题册 PDF](概率论与数理统计/题目与解答.pdf) · [讲义源稿](概率论与数理统计/讲义.md) · [题册源稿](概率论与数理统计/题目与解答.md) · [补充题源](概率论与数理统计/补充题册.md) · [整理记录](概率论与数理统计/整理记录.md) · [期末考点分布](概率论与数理统计/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=probability) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=probability) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1)
+[讲义 PDF](概率论与数理统计/讲义.pdf) · [题册 PDF](概率论与数理统计/题目与解答.pdf) · [讲义源稿](概率论与数理统计/讲义.md) · [题册源稿](概率论与数理统计/题目与解答.md) · [补充题源](概率论与数理统计/补充题册.md) · [整理记录](概率论与数理统计/整理记录.md) · [期末考点分布](概率论与数理统计/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=probability) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=probability) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=probability&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1)
 
 ## 2026-12-13｜微分几何
 

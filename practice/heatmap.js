@@ -84,7 +84,7 @@ async function showHeatmap(catalog, params) {
   $("heat-link").setAttribute("aria-current", "page");
   document.querySelector(".intro").hidden = true;
   root.hidden = false;
-  root.innerHTML = '<div class="hm-title"><div><small>期末复习</small><h1>考点概率分布热点图</h1></div>' +
+  root.innerHTML = '<div class="hm-title"><div><small>期末复习</small><h1>考点出现概率热点图</h1></div>' +
     '<select id="hm-course" aria-label="热点图课程"></select></div><p id="hm-status" role="status">正在读取课堂证据…</p>';
   if (!course) {
     $("hm-status").textContent = "还没有已核对的期末课堂记录。可从学科导图直接练习。";
@@ -111,52 +111,96 @@ async function showHeatmap(catalog, params) {
   if (requested && requested !== course.id && !course.previousIds?.includes(requested)) {
     $("hm-status").before(element("p", "原课程暂无课堂估计，当前展示" + course.finalTitle + "。"));
   }
-  const grouped = data.topics && params.get("view") !== "keys";
+  // 旧版把每问的相对权重放在 share 中，不能拿来填任一指标。
+  if (!data.points?.length || !data.chapters || data.points.some(p => !("probability" in p) || !("scoreShare" in p))) {
+    $("hm-status").replaceChildren("课程数据仍是旧版。", button("重新加载", () => location.reload()));
+    return;
+  }
+  const grouped = Boolean(data.topics && params.get("view") === "topics");
+  const forecast = grouped ? data.topics : data;
+  const available = Boolean(forecast.total && data.model);
+  const metric = available && params.get("metric") === "score" ? "score" : "probability";
+  const switching = element("div");
+  switching.className = "hm-switching";
   if (data.topics) {
     const modes = element("div");
     modes.className = "hm-modes";
     modes.setAttribute("role", "group");
     modes.setAttribute("aria-label", "统计口径");
-    for (const [title, keys] of [["按题型看",false],["逐知识点看",true]]) {
+    for (const [title, keys] of [["逐知识点看",true],["按题型看",false]]) {
       const mode = button(title, () => {
         if (keys === !grouped) return;
-        location.search = heatLink(course) + (keys ? "&view=keys" : "");
+        const next = new URLSearchParams(location.search);
+        const current = next.get("point");
+        // 同一编号在两种视图可能代表不同内容，按实际归并关系切换。
+        const topic = data.topics.points.find(p => keys ? p.key === current : p.members?.includes(current));
+        const target = keys ? topic?.members?.find(k => k === current) || topic?.members?.[0] : topic?.key;
+        if (target) next.set("point", target);
+        else next.delete("point");
+        next.set("view", keys ? "keys" : "topics");
+        location.search = next;
       });
       mode.setAttribute("aria-pressed", String(keys === !grouped));
       modes.append(mode);
     }
-    const hint = grouped
-      ? "同一种考法只计一次。例如 555 三种接法算一类。"
-      : "每个知识点单独计算。请在当前视图内比较。";
-    modes.append(element("span", hint));
-    $("hm-status").after(modes);
+    switching.append(modes);
   }
-  const {points, total} = grouped ? data.topics : data;
-  const ranked = points.filter(p => p.share !== null).sort((a,b) => b.share - a.share);
+  const {points, unassigned} = forecast;
+  const rankable = points.filter(p => p.probability !== null);
   const pct = n => (n / 10).toFixed(1) + "%";
-  const max = ranked[0]?.share || 1;
+  const isTask = points.some(p => p.state === "任务");
+  const quiz = course.finalMode?.includes("测评");
+  const scope = quiz ? "绪论测评" : "期末";
+  const review = course.finalMode?.includes("回顾");
+  const status = $("hm-status");
+  const selectedLabel = grouped ? "题型" : "知识点";
+  root.querySelector(".hm-title small").textContent = [course.finalTerm, course.finalMode].filter(Boolean).join(" · ");
+  if (available) {
+    const tabs = element("div");
+    tabs.className = "hm-metrics";
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "显示指标");
+    for (const [key, title] of [["probability", "考到的概率"], ["score", "预测分值占比"]]) {
+      const item = button(title, () => setMetric(key));
+      item.dataset.metric = key;
+      tabs.append(item);
+    }
+    switching.prepend(tabs);
+    status.before(switching);
+  }
   const chapters = new Map();
   for (const p of points) {
     if (!chapters.has(p.chapter)) chapters.set(p.chapter, []);
     chapters.get(p.chapter).push(p);
   }
-  const status = $("hm-status");
-  const isTask = points.some(p => p.state === "任务");
-  const quiz = course.finalMode?.includes("测评");
-  if (quiz) root.querySelector("h1").textContent = "绪论测评考点分布";
-  if (course.finalMode?.includes("回顾") && !quiz && ranked.length) {
-    root.querySelector("h1").textContent = "期末考点分布回顾";
-  }
-  document.title = course.finalTitle + " · " + root.querySelector("h1").textContent;
-  root.querySelector(".hm-title small").textContent = [course.finalTerm, course.finalMode].filter(Boolean).join(" · ");
-  if (!ranked.length) {
+  if (!available) {
     root.querySelector("h1").textContent = isTask ? "结课任务与练习" : "期末复习范围";
     document.title = course.finalTitle + " · " + root.querySelector("h1").textContent;
     status.textContent = data.date + " 更新 · " + points.length + " 项。" +
-      (isTask ? "按任务要求核对，未对每项分配考试概率。" : "现有课堂证据不足，暂不估计占比。");
-  } else {
-    status.textContent = data.date + " 更新 · 课堂证据估计 " + ranked.length + " / " +
-      points.length + " 项。在已估范围随机取一问，百分比表示各主考点的相对占比，不能当作整卷命中率或分值。";
+      (isTask ? "按任务要求自查，不估算考试概率和卷面分值。" : "期末范围待核，暂不估算概率和分值。");
+  }
+  if (data.model) {
+    const method = element("details");
+    method.className = "hm-method";
+    method.append(element("summary", "查看课堂依据、拟卷假设和分值明细"),
+      element("strong", "课堂与材料依据"), element("p", data.model.evidence),
+      element("strong", "整理时采用的假设"), element("p", data.model.assumptions));
+    const groups = element("table");
+    const row = groups.createTHead().insertRow();
+    for (const title of ["板块", "考查内容", "次数", "合计占分"]) row.append(element("th", title));
+    const body = groups.createTBody();
+    for (const g of data.model.groups) {
+      const tr = body.insertRow();
+      for (const value of [g.section, g.name, g.count, pct(g.scoreShare)]) tr.insertCell().textContent = value;
+    }
+    method.append(groups, element("p", "次数是独立考查机会，可对应整题、小问或评分步骤。组合题的分数在所考各点之间平分。原始候选与计算示例见本课整理记录。"));
+    if (data.model.years.length) {
+      method.append(element("p", "已参考 " + data.model.years.join("、") + "，两份旧卷的合计权重为 " +
+        pct(data.model.historyWeight) + "。样本已用于估算，没有独立试卷用于检验。"));
+    } else {
+      method.append(element("p", "没有同版完整实卷用于验证。出现率 100% 表示按本页假设一定出现。"));
+    }
+    status.after(method);
   }
   if (data.summary || data.rubric || data.outlineShares || data.examStructure || data.assessment || data.questionsText || data.priority) {
     const guide = element("div");
@@ -209,40 +253,46 @@ async function showHeatmap(catalog, params) {
       compact.addEventListener("change", () => { fold.open = !compact.matches; });
       guide.append(fold);
     }
-    status.after(guide);
+    (root.querySelector(".hm-method") || status).after(guide);
   }
   const jumpBar = element("div");
   jumpBar.className = "hm-chapters";
   jumpBar.setAttribute("aria-label", "按章节定位");
   jumpBar.setAttribute("role", "group");
   const targets = new Map();
-  const totals = [...chapters].map(([title, rows]) => ({
-    title, share: rows.reduce((n,p) => n + (p.share ?? 0), 0),
-    label: rows.some(p => p.state === "任务") ? "任务" : new Set(rows.map(p => p.state)).size === 1 ? rows[0].state : "未估"
-  }));
-  const peak = Math.max(...totals.map(t => t.share), 1);
-  for (const {title,share,label} of totals) {
-    const [num, name] = title.split(" · ");
-    const chip = button("", () => {
-      if (sortRank) draw(false);
-      const target = targets.get(title);
-      target.scrollIntoView({block:"start"});
-      target.querySelector(".hm-cell")?.focus({preventScroll:true});
-    });
-    const value = share ? pct(share) : label;
-    chip.append(element("span",num), element("b",value));
-    chip.dataset.level = share ? Math.max(1, Math.round(share / peak * 5)) : "none";
-    chip.title = name || title;
-    chip.setAttribute("aria-label", "定位到" + title + "，" + value);
-    jumpBar.append(chip);
+  let showScores, field, ranked, sortRank;
+  function drawChapters() {
+    jumpBar.replaceChildren();
+    for (const chapter of forecast.chapters) {
+      const title = chapter.chapter;
+      const rows = chapters.get(title);
+      const [num, name] = title.split(" · ");
+      const chip = button("", () => {
+        if (sortRank) draw(false);
+        const target = targets.get(title);
+        target.scrollIntoView({block:"start"});
+        target.querySelector(".hm-cell")?.focus({preventScroll:true});
+      });
+      const states = new Set(rows.map(p => p.state));
+      const fallback = states.has("任务") ? "任务" : states.size === 1 ? rows[0].state : "未估";
+      const amount = chapter[field];
+      const value = amount === null ? fallback : pct(amount);
+      chip.append(element("span",num), element("b",value));
+      chip.dataset.level = amount === null ? "none" : String(Math.ceil(amount / 200));
+      chip.title = name || title;
+      chip.setAttribute("aria-label", "定位到" + title + "，" + value);
+      jumpBar.append(chip);
+    }
   }
-  if (totals.length) root.append(jumpBar);
+  const chapterLabel = element("p");
+  chapterLabel.className = "hm-jump-label";
+  root.append(chapterLabel, jumpBar);
   const shell = element("div");
   shell.className = "hm-layout";
   shell.innerHTML = '<section class="hm-matrix" aria-label="章节与知识点">' +
     '<div class="hm-toolbar"><div role="group" aria-label="排列方式"><button id="hm-by-chapter">按章节</button>' +
-    '<button id="hm-by-rank">按占比</button></div><div class="hm-scale" aria-label="颜色越深，占比越高">' +
-    '低<i></i><i></i><i></i><i></i><i></i>高<span>虚线为未计入项</span></div></div>' +
+    '<button id="hm-by-rank">按概率</button></div><div class="hm-scale" aria-label="颜色越深，考到的概率越高">' +
+    '0%<i></i><i></i><i></i><i></i><i></i>100%<span>虚线为未估项</span></div></div>' +
     '<div id="hm-rows"></div></section>';
   const side = element("section");
   side.className = "hm-detail";
@@ -252,10 +302,43 @@ async function showHeatmap(catalog, params) {
   root.append(shell);
   const byChapter = $("hm-by-chapter"), byRank = $("hm-by-rank");
   const narrow = window.matchMedia("(max-width: 810px)");
-  if (!ranked.length) shell.querySelector(".hm-toolbar").hidden = true;
-  let selection = points.find(p => p.key === params.get("point")) || ranked[0] ||
-    points.find(p => p.key === data.priority?.[0]) || points.find(p => p.state === "任务") || points[0];
-  let sortRank = Boolean(ranked.length && params.get("sort") === "share");
+  const peak = key => rankable.reduce((a,b) => !a || b[key] > a[key] ? b : a, null);
+  let selection = points.find(p => p.key === params.get("point")) ||
+    peak(metric === "score" ? "scoreShare" : "probability") || points.find(p => p.key === data.priority?.[0]) ||
+    points.find(p => p.state === "任务") || points[0];
+  sortRank = available && ["rank","share","probability","score"].includes(params.get("sort"));
+  function setMetric(which) {
+    showScores = which === "score";
+    field = showScores ? "scoreShare" : "probability";
+    root.dataset.metric = which;
+    ranked = [...rankable].sort((a,b) => b[field] - a[field]);
+    byRank.textContent = showScores ? "按分值" : "按概率";
+    shell.querySelector(".hm-toolbar").hidden = !available;
+    const scale = shell.querySelector(".hm-scale");
+    scale.hidden = showScores;
+    let help = shell.querySelector(".hm-score-legend");
+    if (!help) {
+      help = element("small", "条长按本课最高占比为满格");
+      help.className = "hm-score-legend";
+      scale.after(help);
+    }
+    help.hidden = !showScores;
+    switching.querySelectorAll("[data-metric]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.metric === which)));
+    if (available) {
+      const title = scope + (showScores ? "分值占比预测" : selectedLabel + "出现概率热点图");
+      root.querySelector("h1").textContent = title;
+      document.title = course.finalTitle + " · " + title;
+      const reserved = unassigned ? "其中 " + pct(unassigned) + " 尚未分到具体" + selectedLabel + "。" : "";
+      status.textContent = (showScores
+        ? "预计这个" + selectedLabel + "能占整卷多少分？按 100 分折算，含待分配部分共 100%。" + reserved
+        : "一份卷子里，这个" + selectedLabel + "至少考一次的可能性。同卷能考多项，概率不相加。") +
+        " 已估 " + ranked.length + " / " + points.length + " 项 · " + data.date +
+        (review ? " 课堂回顾，按当时安排估算。" : " 课堂资料估算。");
+    }
+    chapterLabel.textContent = !available ? "按章定位" : showScores ? "各章预计分值占比 · 只合计已分配部分" : "每章至少考到一个已估" + selectedLabel + "的概率";
+    drawChapters();
+    draw(sortRank);
+  }
   const cells = new Map();
   function choose(p, userAction = false) {
     if (!p) return;
@@ -268,9 +351,26 @@ async function showHeatmap(catalog, params) {
     caption.append(element("small", p.key), element("span", p.chapter));
     side.append(caption, element("h2", p.name));
     side.scrollTop = 0;
-    const value = element("strong", p.share === null ? p.state : pct(p.share));
-    value.className = "hm-value";
-    side.append(value, element("p", p.detail));
+    if (p.probability === null) {
+      side.append(element("strong", p.state));
+    } else {
+      const metrics = element("div");
+      metrics.className = "hm-pair";
+      for (const [label, key] of [["至少考一次", "probability"], ["预测分值占比", "scoreShare"]]) {
+        const box = element("div");
+        box.dataset.field = key;
+        const number = element("strong", pct(p[key]));
+        if (key === field) number.className = "hm-value";
+        box.append(element("small", label), number);
+        metrics.append(box);
+      }
+      side.append(metrics);
+      if (p.probability === 1000) side.append(element("small","100% 仅指按上述拟卷假设都会考到。"));
+      if (Number.isInteger(p.pastHits)) {
+        side.append(element("small", "另查往年卷，" + p.pastHits + " / " + data.model.years.length + " 份考到过。"));
+      }
+    }
+    side.append(element("p", p.detail));
     const actions = element("div");
     actions.className = "hm-actions";
     const practice = element("a", "练这道题 · " + p.ref + " →");
@@ -305,14 +405,27 @@ async function showHeatmap(catalog, params) {
         group.append(element("dt", labels[i]), element("dd", String(score)));
         scores.append(group);
       });
-      side.append(scores, element("small","本项权重 " + p.score.reduce((s,v)=>s+v,0) + " ÷ 已估总权重 " + total + "。取整会使同权项相差 0.1 个百分点。"));
-    } else {
-      side.append(element("small", "未计入总权重，未给百分比。"));
+      side.append(scores, element("small","以上是课堂证据分，只用于估计题组内的出题机会。"));
+    } else if (!isTask) {
+      side.append(element("small", "没有给这项填概率或分值，具体原因见上方说明。"));
     }
     const more = element("details");
-    more.append(element("summary", ranked.length ? "占比怎么算" : "范围与来源"), element("p",
-      !ranked.length ? "点击下方整理记录，可查看核对的课次、任务文件和练习范围。" :
-      "讲清方法、完整演例、不同日期再次使用各计 1。强调重点计 1，明确联系本次考试计 2，强调项最多计 2。每问只算一个主考点，已估项合计 100%。章节占比只含当前已估项。"));
+    more.append(element("summary", p.score ? "这个考点怎么算" : "范围与来源"));
+    if (p.score) {
+      more.append(element("p","每次考查可选一个题目组合。把每次都没考到的概率相乘，再用 1 减去结果。一次考多点只分一次分数。"));
+      for (const [name, count, chance] of p.exposure) {
+        more.append(element("p", name + " · " + count + " 次，每次约 " + pct(chance) + "。"));
+      }
+      if (p.members) {
+        more.append(element("p", "合并 " + p.members.join("、") + "，同卷出现只记一次。"));
+      }
+      if (data.model.historyWeight) {
+        more.append(element("p","上述课堂估计占 " + pct(1000 - data.model.historyWeight) +
+          "。其余按往年卷的出现次数和分值计算。"));
+      }
+      more.append(element("p","分值按各题的分数和抽取机会求平均，再除以整卷总分。按百分卷折合约 " +
+        (p.scoreShare / 10).toFixed(1) + " 分，已经计入没考到时的零分。"));
+    }
     const record = element("a","查看完整整理记录 ↗");
     record.href = github + "blob/main/资料/" + folder + "/整理记录.md#exam-distribution";
     more.append(record);
@@ -329,20 +442,22 @@ async function showHeatmap(catalog, params) {
       if (userAction) cell.scrollIntoView({block:"start"});
     } else if (side.parentElement !== shell) shell.append(side);
     side.scrollTop = 0;
-    const next = heatLink(course) + "&point=" + encodeURIComponent(p.key) + (data.topics && !grouped ? "&view=keys" : "") + (sortRank ? "&sort=share" : "");
-    history.replaceState(null, "", next);
+    const next = new URLSearchParams({heatmap:course.id, point:p.key});
+    if (data.topics) next.set("view", grouped ? "topics" : "keys");
+    if (showScores) next.set("metric","score");
+    if (sortRank) next.set("sort","rank");
+    if (location.protocol !== "file:") history.replaceState(null, "", "?" + next);
   }
   function section(name, items) {
     const row = element("section");
     targets.set(name, row);
     const head = element("h2", name);
-    const known = items.filter(p => p.share !== null);
-    if (known.length) {
-      const share = known.reduce((n,p)=>n+p.share,0);
+    const chapter = forecast.chapters.find(c => c.chapter === name);
+    if (chapter && chapter[field] !== null) {
       const bar = element("span");
       bar.className = "hm-bar";
-      bar.style.setProperty("--share", pct(share));
-      head.append(bar, element("strong", pct(share)));
+      bar.style.setProperty("--share", pct(chapter[field]));
+      head.append(bar, element("strong", pct(chapter[field])));
     }
     const grid = element("div");
     grid.className = "hm-grid";
@@ -351,8 +466,18 @@ async function showHeatmap(catalog, params) {
       cell.className = "hm-cell";
       cell.dataset.key = p.key;
       if (p.state === "任务") cell.classList.add("hm-task");
-      cell.dataset.level = p.share === null ? "none" : String(Math.max(1, Math.round(p.share * 5 / max)));
-      cell.append(element("span",p.name), element("b",p.share === null ? p.state : pct(p.share)));
+      const amount = p[field];
+      const value = amount === null ? p.state : pct(amount);
+      cell.dataset.level = amount === null ? "none" : String(Math.ceil(amount / 200));
+      cell.append(element("span",p.name), element("b", value));
+      cell.setAttribute("aria-label", p.name + "，" + (amount === null ? "" : showScores ? "预测分值占比 " : "至少考一次 ") + value);
+      if (showScores && amount !== null) {
+        const band = element("i");
+        band.className = "hm-line";
+        band.setAttribute("aria-hidden","true");
+        band.style.setProperty("--length", (100 * amount / ranked[0].scoreShare) + "%");
+        cell.append(band);
+      }
       cells.set(p.key, cell);
       grid.append(cell);
     }
@@ -366,17 +491,18 @@ async function showHeatmap(catalog, params) {
     byRank.setAttribute("aria-pressed",String(rank));
     $("hm-rows").replaceChildren();
     cells.clear();
+    targets.clear();
     if (!rank) {
       for (const [name, items] of chapters) section(name, items);
     } else {
       if (ranked.length) section("由高到低", ranked);
-      if (points.length !== ranked.length) section("未计入分布", points.filter(p => p.share === null));
+      if (points.length !== ranked.length) section("未计入分布", points.filter(p => p.probability === null));
     }
     choose(selection);
   }
   byChapter.onclick = () => draw(false);
   byRank.onclick = () => draw(true);
   narrow.addEventListener("change", () => draw(sortRank));
-  draw(sortRank);
+  setMetric(metric);
   if (params.has("point")) cells.get(selection?.key)?.scrollIntoView({block:"center"});
 }

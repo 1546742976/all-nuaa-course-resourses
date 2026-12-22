@@ -8,7 +8,7 @@
 
 期末课堂回顾，26 项可估。先看装配图，练阶梯孔、螺纹和配合填空，再拆画滑块与套筒。卷面、上机和平时作业分开准备。课堂明确不要求换面法和直角投影定理的性质。
 
-[讲义 PDF](工程图学Ⅳ/讲义.pdf) · [题册 PDF](工程图学Ⅳ/题目与解答.pdf) · [讲义源稿](工程图学Ⅳ/讲义.md) · [题册源稿](工程图学Ⅳ/题目与解答.md) · [整理记录](工程图学Ⅳ/整理记录.md) · [期末考点分布](工程图学Ⅳ/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=engineering-graphics-iv) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=engineering-graphics-iv) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%9C%BA%E6%A2%B0%E5%B7%A5%E7%A8%8B/%E5%B7%A5%E7%A8%8B%E5%9B%BE%E5%AD%A6%E2%85%A3)
+[讲义 PDF](工程图学Ⅳ/讲义.pdf) · [题册 PDF](工程图学Ⅳ/题目与解答.pdf) · [讲义源稿](工程图学Ⅳ/讲义.md) · [题册源稿](工程图学Ⅳ/题目与解答.md) · [整理记录](工程图学Ⅳ/整理记录.md) · [期末考点分布](工程图学Ⅳ/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=engineering-graphics-iv) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=engineering-graphics-iv) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=engineering-graphics-iv&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E6%9C%BA%E6%A2%B0%E5%B7%A5%E7%A8%8B/%E5%B7%A5%E7%A8%8B%E5%9B%BE%E5%AD%A6%E2%85%A3)
 
 ## 2026-12-13｜理论力学
 

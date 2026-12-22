@@ -4,17 +4,17 @@
 
 ## 2026-12-22｜电路II（下）（原目录 电路理论基础）
 
-2026 秋 · 03530020 · 58 个知识点 · 108 种考法 · 240 题 · 讲义 13 页 · 题册 76 页
+2026 秋 · 03530020 · 58 个知识点 · 110 种考法 · 244 题 · 讲义 14 页 · 题册 77 页
 
 期末课堂回顾，27 项可估。先练变压器折算、谐振与三相等效，再练二端口匹配、正弦换路和状态方程。卷面计算要标参考方向、有效值与矩阵中的输入项。
 
-[讲义 PDF](电路理论基础/讲义.pdf) · [题册 PDF](电路理论基础/题目与解答.pdf) · [讲义源稿](电路理论基础/讲义.md) · [题册源稿](电路理论基础/题目与解答.md) · [补充题源](电路理论基础/补充题册.md) · [整理记录](电路理论基础/整理记录.md) · [期末考点分布](电路理论基础/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-705001) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-705001) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B/%E7%94%B5%E8%B7%AF%E7%90%86%E8%AE%BA%E5%9F%BA%E7%A1%80)
+[讲义 PDF](电路理论基础/讲义.pdf) · [题册 PDF](电路理论基础/题目与解答.pdf) · [讲义源稿](电路理论基础/讲义.md) · [题册源稿](电路理论基础/题目与解答.md) · [补充题源](电路理论基础/补充题册.md) · [整理记录](电路理论基础/整理记录.md) · [期末考点分布](电路理论基础/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-705001) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-705001) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-705001&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B/%E7%94%B5%E8%B7%AF%E7%90%86%E8%AE%BA%E5%9F%BA%E7%A1%80)
 
 ## 2026-12-22｜数字电路与系统设计（数字电子技术）
 
 2026 秋 · 03302160 · 36 个知识点 · 46 种考法 · 109 题 · 讲义 11 页 · 题册 33 页
 
-[讲义 PDF](数字电子技术/讲义.pdf) · [题册 PDF](数字电子技术/题目与解答.pdf) · [讲义源稿](数字电子技术/讲义.md) · [题册源稿](数字电子技术/题目与解答.md) · [补充题册](数字电子技术/补充题册.md) · [整理记录](数字电子技术/整理记录.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B/%E6%95%B0%E5%AD%97%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF) · [期末考点分布](数字电子技术/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-94001) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-94001)
+[讲义 PDF](数字电子技术/讲义.pdf) · [题册 PDF](数字电子技术/题目与解答.pdf) · [讲义源稿](数字电子技术/讲义.md) · [题册源稿](数字电子技术/题目与解答.md) · [补充题册](数字电子技术/补充题册.md) · [整理记录](数字电子技术/整理记录.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B/%E6%95%B0%E5%AD%97%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF) · [期末考点分布](数字电子技术/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-94001) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-94001&metric=score) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-94001)
 
 ## 2026-12-22｜信号与线性系统Ⅲ
 
@@ -22,7 +22,7 @@
 
 前五章 168 题。梅森公式和 z 变换另列 19 道拓展题，不占两天复习时间。
 
-[期末考点分布与期中讲评](信号与线性系统/整理记录.md#exam-distribution) · [讲义 PDF](信号与线性系统/讲义.pdf) · [题册 PDF](信号与线性系统/题目与解答.pdf) · [讲义源稿](信号与线性系统/讲义.md) · [题册源稿](信号与线性系统/题目与解答.md) · [母题索引](信号与线性系统/母题索引.md) · [整理记录](信号与线性系统/整理记录.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B/%E4%BF%A1%E5%8F%B7%E4%B8%8E%E7%BA%BF%E6%80%A7%E7%B3%BB%E7%BB%9F)
+[期末考点分布与期中讲评](信号与线性系统/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-45000) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-45000&metric=score) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-45000) · [讲义 PDF](信号与线性系统/讲义.pdf) · [题册 PDF](信号与线性系统/题目与解答.pdf) · [讲义源稿](信号与线性系统/讲义.md) · [题册源稿](信号与线性系统/题目与解答.md) · [母题索引](信号与线性系统/母题索引.md) · [整理记录](信号与线性系统/整理记录.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B/%E4%BF%A1%E5%8F%B7%E4%B8%8E%E7%BA%BF%E6%80%A7%E7%B3%BB%E7%BB%9F)
 
 ## 2026-12-13｜高电压工程
 

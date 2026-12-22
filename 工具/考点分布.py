@@ -1,6 +1,8 @@
 """从整理记录生成热点图。百分比以千分之一为单位保存，避免浮点累加偏差。"""
 import re
 
+from 考点预测 import forecast
+
 # 别名只用于显示和搜索，历史目录与公开课程编号不变。
 TITLES = {
     "数字电子技术": ("数字电路与系统设计", ["数电", "数字逻辑"]),
@@ -50,6 +52,7 @@ def final_map(folder, notes, questions):
     links = {q["id"]: q["keys"] for q in questions}
     pages = {q["id"]: q.get("pdfPage") for q in questions}
     points, topics, chapter = [], [], ""
+    printed = []
     active = points
     for line in content.splitlines():
         if line.startswith("#### "):
@@ -62,61 +65,45 @@ def final_map(folder, notes, questions):
         if not re.match(r"^\|\s*\[K-", line):
             continue
         cells = [s.strip() for s in line.strip("|").split("|")]
-        require(len(cells) == 7 and chapter, line)
-        label, state, score, percent, source, detail, exercise = cells
+        require(len(cells) == 8 and chapter, line)
+        label, state, score, chance, share, source, detail, exercise = cells
         k = re.fullmatch(r"\[(K-\d+[a-z]?)\]\(讲义.md#([^)]+)\)\s+(.+)", label)
         p = re.fullmatch(r"\[([\w-]+)\]\((?:题目与解答|补充题册)\.md#([\w-]+)\)", exercise)
         require(k and p and k[1].lower() == k[2] and p[1].lower() == p[2], line)
         key, ref = k[1], p[1]
         require(key in notes and not any(row["key"] == key for row in active) and key in links.get(ref, []), f"{key} → {ref} 关联失效或重复")
         require(detail and source and state in {"估计", "待估", "范围外", "拓展", "任务"}, line)
-        marks, share = None, None
+        marks = None
         if state == "估计":
             require(re.search(r"F\d+ \d+:[0-5]\d", source), f"{key} 缺少录课定位")
             require(re.fullmatch(r"1\s*\+\s*[01]\s*\+\s*[01]\s*\+\s*[012]", score), line)
-            require(re.fullmatch(r"\d+\.\d%", percent), line)
+            require(all(re.fullmatch(r"\d{1,3}\.\d%", v) for v in (chance, share)), line)
             marks = list(map(int, score.split("+")))
-            share = int(percent[:-1].replace(".", ""))
         else:
-            require(percent == score == "—", f"{key} 未估考点不得参与分布")
+            require(chance == share == score == "—", f"{key} 未估考点不得填百分比")
+        printed.append((active, len(active), chance, share))
         lecture, exercise_page = notes[key].get("pdfPage"), pages[ref]
         require(all(type(page) is int and page > 0 for page in (lecture, exercise_page)), f"{key} → {ref} 缺少 PDF 页码")
         active.append(dict(key=key, name=k[3], chapter=chapter, state=state, score=marks,
-                           share=share, source=source, detail=detail, ref=ref,
+                           source=source, detail=detail, ref=ref,
                            lecturePage=lecture, exercisePage=exercise_page))
     expected = {k for k in notes if k.startswith("K-")}
     seen = {row["key"] for row in points}
     require(seen == expected, f"知识点不完整 {seen ^ expected}")
-    def distribution(rows):
-        scored = [p for p in rows if p["score"]]
-        total = sum(sum(p["score"]) for p in scored)
-        if scored:
-            require(sum(p["share"] for p in scored) == 1000, "估计占比合计须等于 100.0%")
-            def valid_rounding(pairs):
-                up, down = [], []
-                for weight, share in pairs:
-                    whole, rem = divmod(weight * 1000, total)
-                    if share == whole:
-                        down.append(rem)
-                    elif rem and share == whole + 1:
-                        up.append(rem)
-                    else:
-                        return False
-                return not up or not down or min(up) >= max(down)
+    result = dict(date=date[0], **forecast(content, points, topics))
+    if result.get("model"):
+        for label, name in (("结构依据", "evidence"), ("拟卷假设", "assumptions")):
+            value = field(content, label)
+            require(value, f"未列明{label}")
+            result["model"][name] = value
 
-            # 记录可先按章分配末位，再在每章内按余数分配。
-            chapters = {}
-            for p in scored:
-                chapters.setdefault(p["chapter"], []).append((sum(p["score"]), p["share"]))
-            chapter_totals = [(sum(w for w, _ in pairs), sum(s for _, s in pairs))
-                              for pairs in chapters.values()]
-            global_ok = valid_rounding((sum(p["score"]), p["share"]) for p in scored)
-            grouped_ok = (valid_rounding(chapter_totals) and
-                          all(valid_rounding(pairs) for pairs in chapters.values()))
-            require(global_ok or grouped_ok, "权重、占比或最大余数分配有误")
-        return dict(total=total, points=rows)
+    def fmt(value):
+        return "—" if value is None else f"{value // 10}.{value % 10}%"
 
-    result = dict(date=date[0], **distribution(points))
+    for rows, i, chance, share in printed:
+        p = rows[i]
+        require((chance, share) == (fmt(p["probability"]), fmt(p["scoreShare"])),
+                f"{p['key']} 整卷出现概率或预计分值占比与题组计算不符")
     # 课堂证据、教师口述的卷面分值、任务书评分三者分别呈现。
     summary = field(content, "复习提示")
     if summary:
@@ -146,8 +133,6 @@ def final_map(folder, notes, questions):
                 pairs.append([pair[1], int(pair[2])])
             require(sum(value for _, value in pairs) == 100 and len({key for key, _ in pairs}) == len(pairs), label)
             result[name] = pairs
-    if topics:
-        result["topics"] = distribution(topics)
     return result
 
 

@@ -12,27 +12,27 @@
 
 ## 2026-12-22｜大学物理Ⅰ（1）
 
-2026 春 · 21101220 · 69 个知识点 · 105 种考法 · 237 题 · 讲义 12 页 · 题册 61 页
+2026 春 · 21101220 · 69 个知识点 · 107 种考法 · 241 题 · 讲义 13 页 · 题册 62 页
 
 期末课堂回顾，40 项可估。优先练热力学循环、带介质的导体、电场能、弯导线安培力和动生电动势。力学和相对论已经考过期中，期末仍会涉及。
 
-[讲义 PDF](大学物理/讲义.pdf) · [题册 PDF](大学物理/题目与解答.pdf) · [讲义源稿](大学物理/讲义.md) · [题册源稿](大学物理/题目与解答.md) · [补充题源](大学物理/补充题册.md) · [整理记录](大学物理/整理记录.md) · [期末考点分布](大学物理/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-2020) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-2020) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86)
+[讲义 PDF](大学物理/讲义.pdf) · [题册 PDF](大学物理/题目与解答.pdf) · [讲义源稿](大学物理/讲义.md) · [题册源稿](大学物理/题目与解答.md) · [补充题源](大学物理/补充题册.md) · [整理记录](大学物理/整理记录.md) · [期末考点分布](大学物理/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-2020) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-k-2020) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-2020&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86)
 
 ## 2026-12-22｜大学物理Ⅰ（2）
 
-2026 秋 · 21101570 · 39 个知识点 · 45 种考法 · 90 题 · 讲义 9 页 · 题册 17 页
+2026 秋 · 21101570 · 39 个知识点 · 48 种考法 · 96 题 · 讲义 9 页 · 题册 19 页
 
 期末课堂回顾，38 项可估。先做滑轮、初相、反射和驻波。光学先分清几何光程与额外相变，光栅斜入射令零级直行验符号。量子部分先看阈值、测不准，再按边界和归一条件求概率。
 
-[讲义 PDF](大学物理Ⅰ（2）/讲义.pdf) · [题册 PDF](大学物理Ⅰ（2）/题目与解答.pdf) · [讲义源稿](大学物理Ⅰ（2）/讲义.md) · [题册源稿](大学物理Ⅰ（2）/题目与解答.md) · [整理记录](大学物理Ⅰ（2）/整理记录.md) · [期末考点分布](大学物理Ⅰ（2）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-i-2) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=physics-i-2) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E2%85%A0%EF%BC%882%EF%BC%89)
+[讲义 PDF](大学物理Ⅰ（2）/讲义.pdf) · [题册 PDF](大学物理Ⅰ（2）/题目与解答.pdf) · [讲义源稿](大学物理Ⅰ（2）/讲义.md) · [题册源稿](大学物理Ⅰ（2）/题目与解答.md) · [整理记录](大学物理Ⅰ（2）/整理记录.md) · [期末考点分布](大学物理Ⅰ（2）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-i-2) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=physics-i-2) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-i-2&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E2%85%A0%EF%BC%882%EF%BC%89)
 
 ## 2026-12-22｜大学物理实验Ⅰ（1）
 
-2026 春 · 21201100 · 34 个知识点 · 34 种考法 · 69 题 · 讲义 6 页 · 题册 13 页
+2026 春 · 21201100 · 34 个知识点 · 35 种考法 · 71 题 · 讲义 6 页 · 题册 14 页
 
 绪论测评回顾，20 项可估。本班按绪论随堂测评和日常实验计分。先练测量分类、卡尺读数、修约、合成不确定度和逐差。图中占比仅用于回顾绪论测评。
 
-[讲义 PDF](大学物理实验Ⅰ（1）/讲义.pdf) · [题册 PDF](大学物理实验Ⅰ（1）/题目与解答.pdf) · [讲义源稿](大学物理实验Ⅰ（1）/讲义.md) · [题册源稿](大学物理实验Ⅰ（1）/题目与解答.md) · [整理记录](大学物理实验Ⅰ（1）/整理记录.md) · [绪论测评](大学物理实验Ⅰ（1）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-lab-i-1) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=physics-lab-i-1) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E5%AE%9E%E9%AA%8C%E2%85%A0%EF%BC%881%EF%BC%89)
+[讲义 PDF](大学物理实验Ⅰ（1）/讲义.pdf) · [题册 PDF](大学物理实验Ⅰ（1）/题目与解答.pdf) · [讲义源稿](大学物理实验Ⅰ（1）/讲义.md) · [题册源稿](大学物理实验Ⅰ（1）/题目与解答.md) · [整理记录](大学物理实验Ⅰ（1）/整理记录.md) · [绪论测评](大学物理实验Ⅰ（1）/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-lab-i-1) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=physics-lab-i-1) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-lab-i-1&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E7%89%A9%E7%90%86%E5%AD%A6/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E5%AE%9E%E9%AA%8C%E2%85%A0%EF%BC%881%EF%BC%89)
 
 ## 2026-12-13｜物理光学
 
