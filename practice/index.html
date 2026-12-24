@@ -6,12 +6,26 @@
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="practice.css?v=20261222-9">
 <link rel="stylesheet" href="heatmap.css?v=20261222-9">
+<link rel="stylesheet" href="compare.css?v=20261225-1">
 <header>
   <a class="brand" href="./">NUAA <span>/</span> 课程资料库</a>
   <a id="map-link" href="./">学科导图</a>
   <a id="heat-link" href="?heatmap">期末考点热点图</a>
+  <a id="compare-link" href="?compare">考点与分值对照</a>
 </header>
 <main>
+  <section id="comparison" aria-labelledby="compare-title" hidden>
+    <h1 id="compare-title">各科考点与分值对照表</h1>
+    <p>点知识点直接刷题，点百分比查看依据。<strong class="probability">绿色</strong>是单卷至少考到一次的概率，<strong class="scoreShare">蓝色</strong>是预计占整卷的分值比例。</p>
+    <p>两列分别排名。多个考点可以同时出现。全卷分值含待分配部分合计 100%。数值按课堂材料估算，100% 只表示在给定假设下每卷都会出现。</p>
+    <div class="cmp-filter">
+      <label>学期<select id="compare-term"></select></label>
+      <label>课程<select id="compare-course"></select></label>
+      <button id="compare-reset" type="button">重置筛选</button>
+      <span id="compare-status" role="status"></span>
+    </div>
+    <div id="compare-list"></div>
+  </section>
   <section id="heatmap" aria-label="期末考点概率分布热点图" hidden></section>
   <section id="map" hidden>
     <h1>学科导图</h1><p id="map-summary"></p>
@@ -49,9 +63,10 @@
 </main>
 <script src="vendor/markdown-it/markdown-it.min.js"></script>
 <script src="vendor/katex/katex.min.js"></script>
-<script src="heatmap.js?v=20261222-9"></script>
+<script src="heatmap.js?v=20261225-1"></script>
+<script src="compare.js?v=20261225-1"></script>
 <script src="learning.js"></script>
 <script src="map.js?v=20261222-3"></script>
 <script src="ai.js"></script>
-<script src="app.js?v=20261222-9"></script>
+<script src="app.js?v=20261225-1"></script>
 </html>

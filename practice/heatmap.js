@@ -47,6 +47,7 @@ function addFinalsLinks(catalog, requested) {
   links.className = "hm-links";
   bar.append(tabs, links);
   function selectTerm(term) {
+    $("compare-link").href = comparisonLink("", term);
     for (const item of tabs.querySelectorAll("button")) {
       item.setAttribute("aria-pressed", String(item.dataset.term === term));
     }
@@ -101,6 +102,7 @@ async function showHeatmap(catalog, params) {
   $("hm-course").value = course.id;
   $("hm-course").onchange = e => { location.search = heatLink({id:e.target.value}); };
   $("heat-link").href = heatLink(course);
+  $("compare-link").href = comparisonLink(course.id, course.finalTerm);
   let data;
   try {
     data = await json("data/" + course.id + "-final.json");

@@ -549,6 +549,10 @@ async function start() {
   const catalog = await json("data/catalog.json");
   const params = new URLSearchParams(location.search);
   const requested = params.get("course");
+  if (params.has("compare")) {
+    showComparison(catalog, params);
+    return;
+  }
   if (params.has("heatmap")) {
     await showHeatmap(catalog, params);
     return;
@@ -623,6 +627,15 @@ async function start() {
     back.className = "return-heat";
     back.href = heatLink(course, topic || bank.byId.get(ref)?.knowledge);
     $("summary").after(back);
+    const fromTable = params.get("from") === "compare";
+    const returnId = fromTable && !params.has("single") ? "" : courseId;
+    $("compare-link").href = comparisonLink(returnId, fromTable ? params.get("term") : course.finalTerm);
+    if (fromTable) {
+      const returnLink = element("a", "← 返回考点与分值对照表");
+      returnLink.href = $("compare-link").href;
+      returnLink.className = "return-heat";
+      document.querySelector("#workspace .paper").prepend(returnLink);
+    }
   }
   if(ref && bank.questions.some(q=>q.id===ref))store.cursor[all]=ref;
   $("title").textContent = course.finalTitle || course.title;

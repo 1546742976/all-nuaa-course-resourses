@@ -1,0 +1,55 @@
+/* 对照表的两种条形图都按整卷 100% 绘制。 */
+#comparison {color:#19384a}
+#comparison h1 {font-size:clamp(1.55rem,3vw,2.15rem);margin:0 0 10px}
+#comparison p {font-size:.925rem;color:#475e68;line-height:1.65;margin:8px 0}
+#comparison a {color:#126356;text-decoration:none;text-underline-offset:3px}
+#comparison a:hover {text-decoration:underline}
+#comparison :focus-visible {outline:3px solid #cb7714;outline-offset:3px}
+#comparison .probability {--ink:#086249;--bar:#208462;--track:#e1f1e9;color:var(--ink)}
+#comparison .scoreShare {--ink:#1d539d;--bar:#497ec7;--track:#e5eefc;color:var(--ink)}
+.cmp-filter,.cmp-head,.cmp-links,.cmp-foot,.cmp-starters {display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cmp-filter {margin:20px 0 14px;align-items:flex-end}
+.cmp-filter label {display:grid;gap:5px;font-size:.85rem;font-weight:600;color:#47606c;min-width:0}
+.cmp-filter select,.cmp-filter button {height:42px;max-width:100%;min-width:0;font-size:.95rem;font-weight:500;color:#153b43}
+.cmp-filter select {padding-right:24px;text-overflow:ellipsis}
+#compare-status {margin:0 0 10px auto;color:#47606c;font-size:.9rem}
+#compare-list {display:grid;gap:16px}
+#compare-list article {border:1px solid #d4dfdc;background:white;min-width:0;border-radius:14px;padding:clamp(15px,2vw,24px);overflow-wrap:anywhere}
+.cmp-head {justify-content:space-between}
+.cmp-head h2 {margin:4px 0 0;line-height:1.35}
+.cmp-links a {border-radius:7px;background:#eaf5f2;padding:7px 12px;font-weight:600;font-size:.88rem}
+.cmp-ranks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;margin:18px 0 16px}
+.cmp-rank h3 {font-size:.96rem;margin:0 0 6px}
+.cmp-rank ol {list-style:none;padding:0;margin:0}
+.cmp-rank li {display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:10px;line-height:1.55;margin-top:6px}
+.cmp-rank li::after {content:"";grid-column:1/-1;height:5px;border-radius:4px;background:linear-gradient(to right,var(--bar) var(--amount),var(--track) var(--amount))}
+#comparison .cmp-practice {color:#16384c;font-weight:550;display:inline-block;padding:5px 0}
+#comparison .cmp-practice:hover {color:#096553}
+#comparison .cmp-practice::after {content:" ↗";color:#4b7678;font-size:.84em}
+#comparison .cmp-value {color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;padding:5px 0}
+.cmp-starters {margin:12px 0;color:#086249;gap:6px 20px}
+.cmp-foot {font-size:.84rem;color:#516873;margin-top:10px;gap:4px 14px}
+#comparison details {padding:0;border-radius:0;background:none;border-top:1px solid #e0e9e6;margin-top:12px}
+#comparison summary {color:#096256;padding-top:12px;font-size:.94rem}
+#comparison table {width:100%;border-collapse:collapse;margin-top:10px;font-size:.925rem;line-height:1.5}
+#comparison :is(td,th) {padding:8px 5px;border-bottom:1px solid #e2ebe9;text-align:right}
+#comparison th {background:#f3f7f6}
+#comparison :is(td,th):first-child {text-align:left}
+#comparison :is(td,th):not(:first-child) {white-space:nowrap;width:18%}
+#comparison tr:hover {background:#f6f9f8}
+@media(max-width:760px) {
+  header{display:grid;grid-template-columns:auto auto auto;padding:12px 14px;gap:11px 9px}
+  header .brand{grid-column:1/-1}
+  header a:not(.brand){font-size:clamp(.79rem,3.7vw,.94rem);white-space:nowrap}
+  .cmp-ranks {grid-template-columns:minmax(0,1fr);gap:20px}
+  .cmp-filter {display:grid;grid-template-columns: minmax(104px,1fr) minmax(0,2fr)}
+  .cmp-filter select {padding:6px;width:100%}
+  .cmp-filter button {height:36px;font-size:.85rem}
+  .cmp-links {gap:6px}
+  .cmp-head h2 {font-size:1.14rem}
+  #comparison table {font-size:.83rem}
+  #comparison :is(td,th) {padding:6px 3px}
+  #comparison td .cmp-practice::after {display:none}
+}
+
+.paper > .return-heat {display:inline-block;margin-bottom:14px;font-size:.92rem}
