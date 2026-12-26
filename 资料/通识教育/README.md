@@ -2,6 +2,14 @@
 
 打开题册首页，按两天路线查讲义页码和题号。考核要求与课堂估计分开列出。
 
+## 2026-12-27｜安全用电
+
+2026 秋 · 21 个知识点 · 21 种考法 · 42 题 · 讲义 4 页 · 题册 11 页
+
+从触电回路、负荷和保护装置练到停用、撤离和求助。按公开安全规范编写，五课时正文待核。
+
+[讲义 PDF](安全用电/讲义.pdf) · [题册 PDF](安全用电/题目与解答.pdf) · [讲义源稿](安全用电/讲义.md) · [题册源稿](安全用电/题目与解答.md) · [整理记录](安全用电/整理记录.md) · [考点与依据](安全用电/整理记录.md#exam-distribution) · [互动考点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=electrical-safety) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=electrical-safety)
+
 ## 2026-12-22｜公民素质通论
 
 2025 秋 · 101D0160 · 34 个知识点 · 34 种考法 · 70 题 · 讲义 6 页 · 题册 16 页

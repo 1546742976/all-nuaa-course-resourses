@@ -4,15 +4,30 @@
 
 [打开考前速查](考前速查.html) · 用浏览器打开本地文件，搜课程或知识点可直达 PDF。无需登录。
 
-考前版覆盖 86 门课，含计算机组成原理。共 2677 个知识点、3440 组考法、7422 道练习。生物学目录保持原版。
+考前版覆盖 93 门课，含计算机组成原理。共 2923 个知识点、3697 组考法、7937 道练习。生物学目录保持原版。
 
 1. 打开题册第 1 页。按“基础”栏给出的编号和页码查讲义，只读当天所需的定义、公式和适用条件。
 2. 第一天用 2 小时打基础，4 小时跟着带做题写，1 小时独立做变式，30 分钟自测，30 分钟订正。
 3. 第二天用 30 分钟补基础，2 小时做题，2 小时 30 分钟做变式和综合题，2 小时限时自测，1 小时重做错题。自测时先遮住解答，以 85% 为练习目标。
 
-[知识点汇编 PDF](知识点汇编.pdf) · [汇编源稿](知识点汇编.md) · [逐课题量和页数](各科题数.csv) · [本地练习页](practice/index.html) · [整理规范](AGENT.md)
+[历史知识点汇编 PDF](知识点汇编.pdf) · [历史汇编源稿](知识点汇编.md) · [逐课题量和页数](各科题数.csv) · [本地练习页](practice/index.html) · [整理规范](AGENT.md)
 
-[线上刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/) · 全站收录 112 门课、9476 道题，包含原有课程。
+[线上刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/) · 全站收录 119 门课、9991 道题，包含原有课程。
+
+### 2026 秋新增与修订
+
+下列 8 门课共 294 个知识点、324 组考法、654 道题。题册第一页有两天路线，每题后附解答。本班期末范围缺少直接证据时，保留练习，不填写预测概率和分值。
+
+| 课程 | 讲义 | 题册 | 在线练习 |
+| --- | --- | --- | --- |
+| [机械设计基础](资料/机械工程/机械设计基础/整理记录.md) | [15 页](资料/机械工程/机械设计基础/讲义.pdf) | [55 页](资料/机械工程/机械设计基础/题目与解答.pdf) | [206 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-c-3400) |
+| [工程文档编制与管理](资料/管理学/工程文档编制与管理/整理记录.md) | [6 页](资料/管理学/工程文档编制与管理/讲义.pdf) | [17 页](资料/管理学/工程文档编制与管理/题目与解答.pdf) | [64 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=engineering-docs) |
+| [数字电子技术课程设计](资料/电气工程/数字电子技术课程设计/整理记录.md) | [5 页](资料/电气工程/数字电子技术课程设计/讲义.pdf) | [11 页](资料/电气工程/数字电子技术课程设计/题目与解答.pdf) | [44 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=digital-design-lab) |
+| [信号与线性系统Ⅲ（课内实验）](资料/电气工程/信号与线性系统Ⅲ（课内实验）/整理记录.md) | [5 页](资料/电气工程/信号与线性系统Ⅲ（课内实验）/讲义.pdf) | [15 页](资料/电气工程/信号与线性系统Ⅲ（课内实验）/题目与解答.pdf) | [52 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=signals-lab) |
+| [计算机实践](资料/计算机科学与技术/计算机实践/整理记录.md) | [6 页](资料/计算机科学与技术/计算机实践/讲义.pdf) | [15 页](资料/计算机科学与技术/计算机实践/题目与解答.pdf) | [70 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=computer-practicum) |
+| [大学物理实验Ⅰ（2）](资料/物理学/大学物理实验Ⅰ（2）/整理记录.md) | [11 页](资料/物理学/大学物理实验Ⅰ（2）/讲义.pdf) | [26 页](资料/物理学/大学物理实验Ⅰ（2）/题目与解答.pdf) | [122 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=physics-lab-1b) |
+| [形势与政策（2）](资料/马克思主义理论/形势与政策（2）/整理记录.md) | [5 页](资料/马克思主义理论/形势与政策（2）/讲义.pdf) | [13 页](资料/马克思主义理论/形势与政策（2）/题目与解答.pdf) | [54 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=policy-2) |
+| [安全用电](资料/通识教育/安全用电/整理记录.md) | [4 页](资料/通识教育/安全用电/讲义.pdf) | [11 页](资料/通识教育/安全用电/题目与解答.pdf) | [42 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=electrical-safety) |
 
 ## 学科导航
 
@@ -41,18 +56,18 @@
 
 [数电期末热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-94001) · [信号与线性系统Ⅲ期末热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-45000)
 
-[2026 秋 · 8 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20秋) · [2026 春 · 8 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20春) · [2025 秋 · 6 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2025%20秋)
+[2026 秋 · 16 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20秋) · [2026 春 · 8 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2026%20春) · [2025 秋 · 6 门](https://1546742976.github.io/all-nuaa-course-resourses/practice/?term=2025%20秋)
 
 [各科考点与分值对照表](https://1546742976.github.io/all-nuaa-course-resourses/practice/?compare)支持按学期和课程筛选。绿色和蓝色各列出前三项，展开“全部知识点”可逐行对照。点知识点直达对应题目，点百分比看课堂依据。无笔试估计的课程按任务要求或复习范围列出。
 
-从首页按学期选课。热点图已接入 22 门课。点章节看考点，点色块查飞天课次、讲解时间和对应练习。点“先练这些”直接做题。点讲义或题册的 PDF 链接可跳到当前考点和例题所在页。如果阅读器打开的是第一页，按链接标出的页码翻页。手机上展开分值和优先练习即可查看细项。
+从首页按学期选课。热点图已接入 30 门课。点章节看考点，点色块查来源和对应练习。有课堂证据的条目还标出课次与讲解时间。点“先练这些”直接做题。点讲义或题册的 PDF 链接可跳到当前考点和例题所在页。如果阅读器打开的是第一页，按链接标出的页码翻页。手机上展开分值和优先练习即可查看细项。
 
 **热点图看考到的概率。** 绿色越深，这个知识点在一份卷子上至少考一次的可能性越高。同卷能考多项，概率不相加。蓝色的“预测分值占比”单独看整卷预计给它多少分。按 100 分折算，含待分配部分合计 100%。总评、教师给的题型分数、任务评分单列。
 
 例如数电的 [555 施密特接法](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-94001&point=K-94115&view=keys)预计有 32% 的机会考到，[预计分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-k-94001&point=K-94115&view=keys&metric=score)为 1.6%。三种接法取一种来自课堂说明，具体分配来自拟卷假设。每门课可展开查看假设与依据。往期课程只按当时教学回顾，100% 只表示模型里每次都会考到。
 
 - [大学物理Ⅰ（2）不确定关系](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=physics-i-2&ref=P-808091#workspace)补充课件第 136 页的量纲与数量级核算。[整理记录](资料/物理学/大学物理Ⅰ（2）/整理记录.md#exam-distribution)附三份旧卷逐题对应，纳入两份分册可比的试卷。
-- 17 门课按期末复习，其中数电可切换题型和知识点视图。
+- 数电可切换题型和知识点视图。
 - [雅思综合 1](资料/外国语言文学/国际化英语（雅思综合1）/整理记录.md)按飞天课堂和外院教材公示单独收录，学习通未匹配。校内期末阅读 60 分、小作文 15 分、大作文 25 分。[先练一篇阅读](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=ielts-integrated-1&ref=P-800013#workspace)，原文可按段落跳转。第二天的限时自测共 42 题，阅读自动判分，写作按细则自评。训练材料均标出处或自编。
 - [雅思阅读专练 · 24 篇 / 317 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/ielts/)按单卷入选估计排序，支持选篇、逐题中译与原文定位、错题重练和本机续做。
 - [雅思作文主题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=ielts-integrated-1&point=K-80032)按老师提到的三个方向等可能估计。“多样性”出现在单卷的机会为 33.3%，[预计分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=ielts-integrated-1&point=K-80032&metric=score)为 1.0%。只把切题部分归到主题，审题、论证、结构和语言分别计分。
