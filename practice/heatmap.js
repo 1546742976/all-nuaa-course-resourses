@@ -103,6 +103,11 @@ async function showHeatmap(catalog, params) {
   $("hm-course").onchange = e => { location.search = heatLink({id:e.target.value}); };
   $("heat-link").href = heatLink(course);
   $("compare-link").href = comparisonLink(course.id, course.finalTerm);
+  if (course.id === "ielts-integrated-1") {
+    const reading = $("reading-collection");
+    $("heatmap").before(reading);
+    reading.hidden = false;
+  }
   let data;
   try {
     data = await json("data/" + course.id + "-final.json");

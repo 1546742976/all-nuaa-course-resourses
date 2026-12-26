@@ -66,3 +66,12 @@ textarea.essay-answer{min-height:260px;font:1.05rem/1.65 Georgia,"Times New Roma
  .reading-text.rich{max-height:37vh;padding:8px 12px}
  .reading-text p:last-child{min-height:calc(37vh - 42px)}
 }
+
+#reading-collection:not([hidden]) {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  padding:16px 20px; margin:0 0 20px; border:1px solid #b8ded1; border-radius:12px;
+  background:#ecfaf5; color:#365c56; font-size:.94rem; line-height:1.7;
+}
+#reading-collection strong { color:#143f3a; font-size:1.07rem }
+#reading-collection a { background:#08695e; color:white; border-radius:8px; padding:8px 16px; font-weight:bold; text-decoration:none }
+#reading-collection a:hover { background:#075249 }

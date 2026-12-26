@@ -12,6 +12,8 @@
 
 [讲义 PDF](国际化英语（雅思综合1）/讲义.pdf) · [题册 PDF](国际化英语（雅思综合1）/题目与解答.pdf) · [讲义源稿](国际化英语（雅思综合1）/讲义.md) · [题册源稿](国际化英语（雅思综合1）/题目与解答.md) · [整理记录](国际化英语（雅思综合1）/整理记录.md) · [期末考点分布](国际化英语（雅思综合1）/整理记录.md#exam-distribution) · [考点热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=ielts-integrated-1) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=ielts-integrated-1&metric=score) · [课堂例题改编](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=ielts-integrated-1&ref=P-800001#workspace) · [带原文阅读](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=ielts-integrated-1&ref=P-800013#workspace) · [写作与自评](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=ielts-integrated-1&ref=P-800110#workspace)
 
+[按篇刷教材阅读 · 24 篇 / 317 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/ielts/) · [从 4A 开始](https://1546742976.github.io/all-nuaa-course-resourses/practice/ielts/#4A-1)　按单卷入选估计排序，做完每题可看答案、中文翻译与原句定位。
+
 ## 2026-12-22｜大学英语IV
 
 2025 秋 · 12310070 · 26 个知识点 · 37 种考法 · 76 题 · 讲义 5 页 · 题册 19 页

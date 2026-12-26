@@ -6,6 +6,7 @@ import re
 import wave
 from collections import Counter
 from pathlib import Path
+from 雅思阅读专练 import validate as validate_ielts_reading
 from 考前题册 import check_plan, DAYS, PHASES, read_book, history_links
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -184,4 +185,6 @@ if __name__ == "__main__":
     assert [r["course"] for r in audits] == [c["title"] for c in courses], "核对记录与课程目录不一致"
     for course, audit in zip(courses, audits):
         validate(course, audit)
+    passages, extra = validate_ielts_reading(ROOT)
+    print(f"另有雅思阅读专练 {passages} 篇、{extra} 题，单独记录进度")
     print(f"通过：{len(courses)} 门课程、{sum(c['count'] for c in courses)} 道练习")

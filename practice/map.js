@@ -51,6 +51,12 @@ async function choose(node, toggle=true){
       link.href = heatLink(c, node.key);
       info.append(link);
     }
+    if (c.id === "ielts-integrated-1") {
+      const reading = element("a", "按篇刷阅读 · 24 篇 / 317 题");
+      reading.href = "ielts/";
+      reading.id = "map-ielts";
+      info.append(reading);
+    }
     if(c.partial)info.append(element("p","部分内容仍在整理，已核对的题目可练习。"));
     if(node.key){
       const notes=await lecture(c);

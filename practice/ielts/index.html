@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>雅思阅读 24 篇 · NUAA 课程资料库</title>
+  <link rel="stylesheet" href="reader.css?v=1">
+  <script defer src="../learning.js"></script>
+  <script defer src="passages.js?v=1"></script>
+  <script defer src="reader.js?v=1"></script>
+</head>
+<body>
+<header class="top"><nav aria-label="网站导航">
+  <a class="brand" href="../">NUAA <span>/</span> 课程资料库</a>
+  <a href="../?course=ielts-integrated-1">雅思综合 1</a>
+  <a href="../?heatmap=ielts-integrated-1">考点热点图</a>
+  <a href="#list" aria-current="page">阅读专练</a>
+</nav></header>
+<main>
+  <p id="storage-note" role="status"></p>
+  <div id="loading" role="alert">正在打开阅读专练… <a href="">重新加载</a></div>
+  <noscript>请在浏览器中允许 JavaScript 运行，才能进行逐题练习。</noscript>
+  <section id="library" hidden aria-labelledby="library-title">
+    <div class="hero">
+      <div>
+        <div class="overline">IELTS　/　ACADEMIC READING</div>
+        <h1 id="library-title">雅思阅读 <span>24 篇</span></h1>
+        <p>按期末入选概率估计排序。提交后查看答案、中译和原文定位。</p>
+      </div>
+      <section class="report" aria-label="我的进度">
+        <div id="progress"></div>
+        <progress id="all-progress" max="317" value="0" aria-label="总体进度"></progress>
+        <a class="primary" id="resume" href="#4A-1">从第一篇开始</a>
+      </section>
+    </div>
+    <details class="scope">
+      <summary>概率怎么算？题目和答案来自哪里？</summary>
+      <p>2026 秋雅思综合 1 课堂上，9 月 3 日 13:51 处讲了单卷题量，12 月 17 日 05:40 处说明从教材 24 篇里选 6 篇编 A、B 卷，每人做 3 篇。假设保留原题数，19 篇各 13 题的选 2 篇，5 篇各 14 题的选 1 篇。</p>
+      <p>每篇从权重 10 起算，讲授、讲题、另一授课日再次使用、往年卷同篇各加 1。用三篇权重之积给 855 种组合加权。含该篇的组合权重占比就是这里的单卷估计。未取整的估计合计 300%，与分值占比无关。往年仅核到 2024 年 A 卷首篇 7A，没有完整往年卷用于校准。实际选篇未公布。</p>
+      <p>配合李迟主编《国际英语水平测试雅思（IELTS）综合教程》复习。练习按纸书页码标注，阅读栏汇集本篇相关原句，全文及其他上下文请对照教材。NOT GIVEN 只列相关语句，核对时留意文中没有给出的条件。</p>
+      <p>20 篇参考了同题解析，1B、1C、2B、7B 按原文推答。未取得教材官方答案。1B-3 示例冲突、1C-6 和 7B-13 待核，完成后单独统计，不计正误。进度仅保存在当前浏览器。</p>
+    </details>
+    <div class="library-tools">
+      <div id="filters" role="group" aria-label="练习进度">
+        <button data-filter="all" aria-pressed="true">全部</button>
+        <button data-filter="todo" aria-pressed="false">未完成</button>
+        <button data-filter="miss" aria-pressed="false">错题</button>
+        <button data-filter="review" aria-pressed="false">待核</button>
+      </div>
+      <input id="search" type="search" autocomplete="off" placeholder="搜篇号、篇名或题型" aria-label="搜索篇目和题型">
+    </div>
+    <div class="columns" aria-hidden="true"><span>排名</span><span>篇目与题型</span><span>入选估计</span><span>本篇进度</span><span></span></div>
+    <div id="articles"></div>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+  <section id="session" hidden aria-labelledby="article-title">
+    <div class="route">
+      <a href="#list" class="L">‹ 全部篇目</a>
+      <label class="select-wrap"><span>切换篇目</span><select id="passage" aria-label="按概率切换篇目"></select></label>
+    </div>
+    <div class="headline">
+      <div><div class="name"><h1 id="article-title"></h1><span id="rank"></span></div><p id="english-title" lang="en"></p></div>
+      <div id="counts" aria-live="polite"></div>
+    </div>
+    <details class="grounds"><summary>查看本篇估计依据</summary><p id="reason"></p></details>
+    <nav id="switch" aria-label="阅读与作答">
+      <button id="read-tab" aria-controls="text-panel" aria-pressed="false">读原文节选</button>
+      <button id="write-tab" aria-controls="question-panel" aria-pressed="true">答题</button>
+    </nav>
+    <div id="split" data-view="write">
+      <section id="text-panel" class="pane" aria-label="阅读原文">
+        <div class="reading-header">
+          <div><h2>原文节选</h2><small id="book-page"></small></div>
+          <button id="source-page" hidden>看教材原页</button>
+          <button id="jump-hit" disabled>定位本题</button>
+        </div>
+        <div id="text-body" tabindex="0" lang="en" aria-label="按教材顺序排列的原句"></div>
+      </section>
+      <section id="question-panel" class="pane" aria-label="逐题作答">
+        <div id="steps" role="group" aria-label="题号"></div>
+        <div class="legend"><span class="good">已答对</span><span class="bad">错题</span><span class="pending">待核</span><span>空白为未答</span></div>
+        <form id="exercise"></form>
+        <section id="feedback" tabindex="-1" hidden aria-label="答案、翻译与原文定位"></section>
+        <footer id="actions"></footer>
+        <section id="finish" hidden></section>
+      </section>
+    </div>
+  </section>
+</main>
+<dialog id="book"><div id="book-head"><select id="book-select" aria-label="选取教材页"></select><button id="close-book">关闭</button></div><div id="book-view"></div></dialog>
+</body>
+</html>

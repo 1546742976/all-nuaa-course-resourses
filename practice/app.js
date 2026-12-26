@@ -566,6 +566,7 @@ async function start() {
     return;
   }
   courseId = course.id;
+  $("reading-collection").hidden = courseId !== "ielts-integrated-1";
   const [questions, notes] = await Promise.all([json("data/" + course.file), lecture(course)]);
   bank = questions;
   bank.notes = notes;

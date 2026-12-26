@@ -54,6 +54,7 @@
 - [大学物理Ⅰ（2）不确定关系](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=physics-i-2&ref=P-808091#workspace)补充课件第 136 页的量纲与数量级核算。[整理记录](资料/物理学/大学物理Ⅰ（2）/整理记录.md#exam-distribution)附三份旧卷逐题对应，纳入两份分册可比的试卷。
 - 17 门课按期末复习，其中数电可切换题型和知识点视图。
 - [雅思综合 1](资料/外国语言文学/国际化英语（雅思综合1）/整理记录.md)按飞天课堂和外院教材公示单独收录，学习通未匹配。校内期末阅读 60 分、小作文 15 分、大作文 25 分。[先练一篇阅读](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=ielts-integrated-1&ref=P-800013#workspace)，原文可按段落跳转。第二天的限时自测共 42 题，阅读自动判分，写作按细则自评。训练材料均标出处或自编。
+- [雅思阅读专练 · 24 篇 / 317 题](https://1546742976.github.io/all-nuaa-course-resourses/practice/ielts/)按单卷入选估计排序，支持选篇、逐题中译与原文定位、错题重练和本机续做。
 - [雅思作文主题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=ielts-integrated-1&point=K-80032)按老师提到的三个方向等可能估计。“多样性”出现在单卷的机会为 33.3%，[预计分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=ielts-integrated-1&point=K-80032&metric=score)为 1.0%。只把切题部分归到主题，审题、论证、结构和语言分别计分。
 - [思法](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=ethics-law)进入第二天的限时自测，按 22 题、100 分练习。单选自动判分，主观题可给部分分。[工程图学Ⅳ](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=engineering-graphics-iv)可查装配图、孔和配合的课堂讲评，题册配有自绘图。
 - [大学物理实验Ⅰ（1）](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=physics-lab-i-1)只回顾绪论测评。实验平时成绩另计。
