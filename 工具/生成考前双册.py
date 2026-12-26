@@ -51,8 +51,12 @@ def directory(source, exam, compact=False):
         items[-1] = (r"\setlength{\parskip}{.2pt}\linespread{1.02}\fontsize{9pt}{11pt}\selectfont"
                      r"\renewcommand{\chapindex}[1]{\par\addvspace{2pt}{\color{tealaccent}\bfseries #1}\par\nobreak}")
         # 双栏每栏超过 60 条时再收紧约 2% 的目录行距，给章标题留空间。
-        if exam and sum(s.startswith(("## ", "### ")) for s in source.splitlines()) > 120:
+        entries = sum(s.startswith(("## ", "### ")) for s in source.splitlines())
+        if exam and entries > 120:
             items[-1] = items[-1].replace(r"\linespread{1.02}", r"\linespread{1.00}")
+        # 机械设计等长目录需给每章标题的段前距和页脚留空。
+        if exam and entries > 122:
+            items[-1] = items[-1].replace(r"\fontsize{9pt}{11pt}", r"\fontsize{9pt}{10.6pt}")
     n = 0
     for text in source.splitlines():
         if text.startswith("## "):

@@ -4,9 +4,9 @@
 
 ## 2026-12-27｜机械设计基础
 
-2026 秋 · 05103400 · 70 个知识点 · 100 种考法 · 206 题 · 讲义 15 页 · 题册 55 页
+2026 秋 · 05103400 · 70 个知识点 · 106 种考法 · 218 题 · 讲义 16 页 · 题册 58 页
 
-先数运动副，练曲柄极位和轮系，再做轴承寿命与轴系改错。按南航历史 A 卷和两套课件复习，教材扩展已单列。
+按历史卷和课件练简答、计算、作图与改错。先查虚约束、斜齿轮和轮系，再查轴承挡边与轴系定位。
 
 [讲义 PDF](机械设计基础/讲义.pdf) · [题册 PDF](机械设计基础/题目与解答.pdf) · [讲义源稿](机械设计基础/讲义.md) · [题册源稿](机械设计基础/题目与解答.md) · [整理记录](机械设计基础/整理记录.md) · [考点与依据](机械设计基础/整理记录.md#exam-distribution) · [母题索引](机械设计基础/母题索引.md) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/tree/8df8377100917ac7073a1e086eaed90fee7b6b14/%E8%B5%84%E6%96%99/%E6%9C%BA%E6%A2%B0%E5%B7%A5%E7%A8%8B/%E6%9C%BA%E6%A2%B0%E8%AE%BE%E8%AE%A1%E5%9F%BA%E7%A1%80) · [互动考点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=course-c-3400) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=course-c-3400)
 
