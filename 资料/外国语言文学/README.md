@@ -27,3 +27,15 @@
 期末课堂回顾，27 项可估。先把 B 篇词表做双向自测，再练六段英译汉。说明书按术语表、标题和步骤逐条检查，课堂建议至少预留半小时。
 
 [讲义 PDF](科技英语翻译/讲义.pdf) · [题册 PDF](科技英语翻译/题目与解答.pdf) · [讲义源稿](科技英语翻译/讲义.md) · [题册源稿](科技英语翻译/题目与解答.md) · [整理记录](科技英语翻译/整理记录.md) · [期末考点分布](科技英语翻译/整理记录.md#exam-distribution) · [互动热点图](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=technical-translation) · [直接刷题](https://1546742976.github.io/all-nuaa-course-resourses/practice/?course=technical-translation) · [预测分值占比](https://1546742976.github.io/all-nuaa-course-resourses/practice/?heatmap=technical-translation&metric=score) · [历史](https://github.com/1546742976/all-nuaa-course-resourses/commits/main/%E8%B5%84%E6%96%99/%E5%A4%96%E5%9B%BD%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%A6/%E7%A7%91%E6%8A%80%E8%8B%B1%E8%AF%AD%E7%BF%BB%E8%AF%91)
+
+## 2025 级大一课程资料
+
+按资料提供者的年级归档。括号内为文件数，资料年份以文件标注为准。
+
+| 课程 | 资料类型 |
+| --- | --- |
+| [大学英语IV](大学英语IV/原始资料/2025级/) | [口语练习（2）](大学英语IV/原始资料/2025级/口语练习/) · [翻译技巧（1）](大学英语IV/原始资料/2025级/翻译技巧/) |
+| [Advance Reading](Advance%20Reading/原始资料/2025级/) | [小组访谈（9）](Advance%20Reading/原始资料/2025级/小组访谈/) · [模拟试卷（1）](Advance%20Reading/原始资料/2025级/模拟试卷/) · [翻译练习（2）](Advance%20Reading/原始资料/2025级/翻译练习/) · [课堂展示（1）](Advance%20Reading/原始资料/2025级/课堂展示/) |
+| [英语六级](英语六级/原始资料/2025级/) | [写作范文（1）](英语六级/原始资料/2025级/写作范文/) |
+
+[查看英语访谈作业的影视剧照使用说明](Advance%20Reading/原始资料/2025级/小组访谈/影视剧照/README.md)
